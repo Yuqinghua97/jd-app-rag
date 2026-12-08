@@ -163,7 +163,7 @@
     }).then(function (res) {
       yuSaveAuth(res.data.token, res.data.user);
       yuToast('注册成功，正在进入个人中心');
-      setTimeout(function () { location.href = 'mine.html'; }, 600);
+      setTimeout(function () { location.href = 'profile.html'; }, 600);
     }).catch(function (err) {
       tip.textContent = err.message || '注册失败';
       btn.disabled = false;

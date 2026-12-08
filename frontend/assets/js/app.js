@@ -19,7 +19,7 @@
     ft.innerHTML =
       '<p class="yu-footer__links">' +
         '<a href="index.html">首页</a>' +
-        '<a href="category.html">分类</a>' +
+        '<a href="list.html">分类</a>' +
         '<a href="search.html">搜索</a>' +
         '<a href="knowledge.html">知识库</a>' +
         '<a href="login.html">登录</a>' +
@@ -171,7 +171,7 @@
     var items = document.querySelectorAll('.yu-tabbar__item');
     var map = {
       home: 'index.html', explore: 'explore.html', message: 'message.html',
-      cart: 'cart.html', mine: 'mine.html'
+      cart: 'cart.html', mine: 'profile.html'
     };
     items.forEach(function (item) {
       var name = item.getAttribute('data-tab');
@@ -288,7 +288,7 @@
     document.body.appendChild(toast);
 
     /* 悬浮可拖动 AI 客服挂件（RAG 问答）：仅在指定页面注入 */
-    var YU_AI_PAGES = ['index.html', 'detail.html', 'category.html', 'search.html', 'mine.html', 'cart.html', 'explore.html', 'message.html'];
+    var YU_AI_PAGES = ['index.html', 'detail.html', 'list.html', 'search.html', 'profile.html', 'cart.html', 'explore.html', 'message.html'];
     var cur = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     if (YU_AI_PAGES.indexOf(cur) >= 0) {
       var s = document.createElement('script');

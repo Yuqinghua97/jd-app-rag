@@ -78,6 +78,7 @@
 (function(){
   initTabbar('home');
   var cats = [], curCat = null, page = 1, size = 9, total = 0;
+  var presetCat = +(new URLSearchParams(location.search).get('cat') || 0);
   var side = document.getElementById('yuCatSide'), grid = document.getElementById('yuCatGrid');
   var main = document.getElementById('yuCatMain'), pager = document.getElementById('yuCatPager');
   var banner = document.querySelector('.yu-cat__banner b');
@@ -86,10 +87,12 @@
   /* 效果1：GET /api/categories/list 渲染左侧分类 */
   yuApi('/categories/list').then(function(res){
     cats = res.data || [];
+    var cur = cats[0];
     side.innerHTML = cats.map(function(c,i){
-      return '<div class="yu-cat__side-item'+(i===0?' is-on':'')+'" data-i="'+i+'">'+c.name+'</div>';
+      if(c.id === presetCat) cur = c;
+      return '<div class="yu-cat__side-item'+(c.id === presetCat || (i===0 && !presetCat) ?' is-on':'')+'" data-i="'+i+'">'+c.name+'</div>';
     }).join('');
-    if(cats.length) loadProducts(cats[0], 1);
+    if(cats.length) loadProducts(cur, 1);
   }).catch(function(err){ yuToast(err.message || '分类加载失败'); });
 
   /* 效果2：GET /api/products/list?categoryId=&page=&size= 渲染商品 + 分页 */

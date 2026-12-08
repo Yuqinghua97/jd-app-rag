@@ -234,7 +234,7 @@ body{background:#f0f2f5}
     document.getElementById('yuAdminUser').textContent = (u.nickname || u.username) + '（' + u.role + '）';
     if (u.role !== 'admin') {
       yuToast('当前账号不是管理员，正在返回个人中心');
-      setTimeout(function () { location.href = 'mine.html'; }, 900);
+      setTimeout(function () { location.href = 'profile.html'; }, 900);
       return;
     }
     loadDash();
