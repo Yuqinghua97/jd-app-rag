@@ -130,6 +130,11 @@
             var err = new Error(data.msg || data.message || ('HTTP ' + r.status));
             err.code = data.code;
             err.status = r.status;
+            /* 统一鉴权拦截：401 清除登录态并跳转登录页（登录/注册页自身除外） */
+            if (r.status === 401 && !/login\.html|register\.html/i.test(location.pathname)) {
+              yuClearAuth();
+              location.href = 'login.html?redirect=' + encodeURIComponent(location.pathname.split('/').pop() + location.search);
+            }
             throw err;
           }
           return data;

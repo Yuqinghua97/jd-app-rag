@@ -106,6 +106,8 @@
   var agree = document.getElementById('yuAgree');
   var btn = document.getElementById('yuLoginBtn');
   var eye = document.getElementById('yuEye');
+  var redirectTo = new URLSearchParams(location.search).get('redirect');
+  if (redirectTo) yuToast('请先登录后继续访问');
 
   agree.addEventListener('click', function () { agree.classList.toggle('is-checked'); });
   document.getElementById('yuForget').addEventListener('click', function (e) {
@@ -136,8 +138,7 @@
       .then(function (res) {
         yuSaveAuth(res.data.token, res.data.user);
         yuToast('登录成功，欢迎 ' + (res.data.user.nickname || res.data.user.username));
-        var redirect = new URLSearchParams(location.search).get('redirect');
-        var target = redirect || (res.data.user.role === 'admin' ? 'admin.html' : 'profile.html');
+        var target = redirectTo || (res.data.user.role === 'admin' ? 'admin.html' : 'profile.html');
         setTimeout(function () { location.href = target; }, 500);
       })
       .catch(function (err) {
