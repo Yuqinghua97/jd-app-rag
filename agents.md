@@ -10,9 +10,9 @@
 ├── frontend/              # 表现层：原生 HTML/CSS/JS，由 express.static 托管
 │   ├── index.html         # 首页（含「智能客服」入口）
 │   ├── detail.html        # 商品详情
-│   ├── category.html      # 分类
+│   ├── list.html      # 分类
 │   ├── search.html        # 搜索
-│   ├── mine.html          # 我的
+│   ├── profile.html          # 我的
 │   ├── cart.html          # 购物车
 │   ├── knowledge.html     # ★ 知识库管理（RAG 文件上传模块，必做）
 │   ├── explore / message / admin / seckill / tejia / login.html

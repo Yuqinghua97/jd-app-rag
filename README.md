@@ -50,9 +50,9 @@ AI 部分采用**前后端分离**架构：Node.js + Express 中间层屏蔽 API
 ├── frontend/              # 前端页面（后端 express.static 托管）
 │   ├── index.html         # 首页（悬浮 AI 小球）
 │   ├── detail.html        # 商品详情（悬浮 AI 小球）
-│   ├── category.html      # 分类（悬浮 AI 小球）
+│   ├── list.html      # 分类（悬浮 AI 小球）
 │   ├── search.html        # 搜索（悬浮 AI 小球）
-│   ├── mine.html          # 我的（悬浮 AI 小球）
+│   ├── profile.html          # 我的（悬浮 AI 小球）
 │   ├── cart.html          # 购物车（悬浮 AI 小球）
 │   ├── knowledge.html     # ★ 知识库管理（上传/列表/删除，RAG 必做）
 │   ├── assets/
@@ -158,11 +158,11 @@ npm start        # 启动后端（同时托管前端）
 | 序号 | 页面文件 | 页面名称 | 层级 | 是否必选 | 主要功能 |
 |------|----------|----------|------|----------|----------|
 | 1 | index.html | 首页 | 一级 | 必选 | 导航、轮播、金刚区、推荐列表、页脚 |
-| 2 | category.html | 栏目/列表页（分类） | 二级 | 必选 | 分类筛选、卡片列表、分页 |
+| 2 | list.html | 栏目/列表页（分类） | 二级 | 必选 | 分类筛选、卡片列表、分页 |
 | 3 | detail.html | 内容/详情页 | 三级 | 必选 | URL 传参 id、详情内容、相关推荐 |
 | 4 | login.html | 登录页 | — | 必选 | 表单校验、登录接口、登录态保持 |
 | 5 | register.html | 注册页 | — | 必选 | 表单校验、注册接口、密码加密 |
-| 6 | mine.html | 个人中心（我的） | — | 必选 | 用户信息、收藏、设置、退出登录 |
+| 6 | profile.html | 个人中心（我的） | — | 必选 | 用户信息、收藏、设置、退出登录 |
 | 7 | search.html | 搜索结果页 | — | 自选 | 关键词搜索、销量/价格排序、分页 |
 | 8 | cart.html | 购物车 | — | 自选 | 商品数量增减、删除、结算栏 |
 | 9 | explore.html | 逛（视频流） | — | 自选 | 全屏视频流、点赞收藏、悬浮 AI 小球 |
@@ -210,3 +210,17 @@ git push -u origin main  # 推送到远程（按需执行）
 | Postman 集合 | `backend/postman_collection.json` | 可导入 Postman / Apifox 复测 |
 
 **验收口径**：实体 9 个（≥3）；接口 20+ 个（≥5），必含列表、详情、搜索；后台增删改查全部要求 `Authorization: Bearer` 登录且管理员角色；统一响应 `{ code, message, data }`，401/403 为 HTTP 状态码。
+
+## 十一、阶段 3 交付物（前台页面开发）
+
+| 交付物 | 文件 / 位置 | 说明 |
+|--------|-------------|------|
+| 阶段 3 报告 | `docs/stage3-report.md` | 目录结构、页面规范、还原路径、列表/详情、静态资源、表 3 交互与动画、验收自查 |
+| 六个必选页面 | `frontend/index.html`、`list.html`、`detail.html`、`login.html`、`register.html`、`profile.html` | 均含页头/主体/页脚、viewport、统一外部 CSS、文件头姓名学号 |
+| 公共样式 | `frontend/assets/css/yuqinghua.css` | 全站唯一 CSS（姓名全拼命名），Flex/Grid、动画关键帧 |
+| 公共脚本 | `frontend/assets/js/app.js` | 页脚注入、轮播、Tab、返回顶部、懒加载、接口封装、登录态 |
+| 页面结构规范 | `frontend/assets/{css,js,images,fonts}` | 前后端分离，资源分类存放，全部英文命名 |
+| 首页原型稿 | `docs/prototype-index.html` | 自绘线框：页头 → 搜索 → 轮播 → 金刚区 → 秒杀 → 推荐流 → 页脚 |
+| 页面截图 | `docs/screenshots/stage3-*.png` | 首页 / 列表 / 详情 / 登录 / 注册 / 个人中心 + 原型稿，共 7 张 |
+
+**本阶段完成情况**：原 `category.html`、`mine.html` 已按任务书重命名为 `list.html`、`profile.html` 并全局替换引用；列表页 Flex 分栏 + Grid 三列，接入 `page/size/total` 分页；详情页通过 `detail.html?id=` 读取 URL 参数调接口；静态资源 39 个本地图片、0 个外链；JavaScript 交互效果 10 个、CSS/Canvas 动画 6 处（详见阶段 3 报告第六节）。
