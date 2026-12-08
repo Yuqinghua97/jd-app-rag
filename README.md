@@ -1,0 +1,197 @@
+# 京东 APP 仿站（手机端 H5）+ LLM 应用设计（RAG 知识库问答）
+
+> 大连东软信息学院《高级网页设计 I》作品
+> 作者：于清华　学号：24002120419
+
+本项目在「京东 APP 手机端仿站」基础上，按《LLM 应用设计》实验要求，新增了一套
+**基于 RAG（检索增强生成）的智能客服问答系统**：支持上传本地 TXT / MD / PDF 构建专属知识库，
+在首页、商品详情等页面以**可拖动的悬浮圆形 AI 小球**形式随时发起问答，回答基于私有知识库并标注引用来源。
+
+---
+
+## 一、选题说明
+
+| 项目 | 内容 |
+|------|------|
+| 作品名称 | 京东 APP 手机端仿站 + 基于 RAG 的知识库智能客服 |
+| 运行端 | **移动端 H5**（414px 手机画布，Flex / Grid 自适应） |
+| 后端路径 | **路径 A**：Node.js + Express 自建后端 + 真实数据库（SQLite，`backend/data/jd.sqlite`） |
+| 技术选型 | 前端原生 HTML5 / CSS3 / JavaScript（ES6）；后端 Node.js + Express；数据库 SQLite（Node 内置 `node:sqlite`）；大模型硅基流动 `DeepSeek-V4-Flash` + `BAAI/bge-m3` |
+| 选题综述 | 在京东 APP 仿站基础上叠加 LLM 应用：本地知识库文件上传 → 解析切分 → 向量化 → 检索增强问答，由可拖动的悬浮 AI 小球承载 |
+
+---
+
+## 二、项目介绍
+
+前端使用**原生 HTML + CSS + JavaScript**（无第三方框架、无 CDN），仿照京东 APP 手机端界面，
+含首页、分类、商品详情、我的、购物车、消息、逛视频、后台管理等页面；所有图标使用内联 SVG，
+商品图片使用本地 SVG 占位图，不依赖网络资源。
+
+AI 部分采用**前后端分离**架构：Node.js + Express 中间层屏蔽 API Key 并解决跨域，调用硅基流动
+（SiliconFlow）的 `chat/completions` 与 `embeddings` 接口，实现知识库解析、向量化、检索与流式问答。
+
+---
+
+## 三、技术架构
+
+| 项目 | 说明 |
+|------|------|
+| 前端 | 原生 HTML5 / CSS3 / JavaScript（ES5/ES6） |
+| 后端 | Node.js + Express（端口 8325），dotenv 管理配置 |
+| 数据 | **路径 A：SQLite 真实数据库**（`backend/data/jd.sqlite`，Node 内置 `node:sqlite`，零额外安装）；商品/分类/用户/订单与 RAG 会话、知识库、向量全部入库 |
+| 大模型 | 对话：`deepseek-ai/DeepSeek-V4-Flash`；向量化：`BAAI/bge-m3`（1024 维） |
+| 图标 | 内联 SVG，无字体图标依赖 |
+| 第三方库（前端） | 无 |
+
+目录结构：
+
+```
+项目根/
+├── frontend/              # 前端页面（后端 express.static 托管）
+│   ├── index.html         # 首页（悬浮 AI 小球）
+│   ├── detail.html        # 商品详情（悬浮 AI 小球）
+│   ├── category.html      # 分类（悬浮 AI 小球）
+│   ├── search.html        # 搜索（悬浮 AI 小球）
+│   ├── mine.html          # 我的（悬浮 AI 小球）
+│   ├── cart.html          # 购物车（悬浮 AI 小球）
+│   ├── knowledge.html     # ★ 知识库管理（上传/列表/删除，RAG 必做）
+│   ├── assets/
+│   │   ├── css/yuqinghua.css  # 全站唯一公共样式（姓名全拼命名）
+│   │   ├── js/app.js
+│   │   ├── js/ai-widget.js # ★ 悬浮可拖动 AI 客服挂件
+│   │   └── js/knowledge.js
+│   └── data/               # 商品/分类/购物车等 JSON
+├── backend/                # 后端中间层
+│   ├── server.js           # 入口：托管前端 + /api 路由 + 日志
+│   ├── .env / .env.example # 密钥配置（.env 不提交）
+│   ├── config/ routes/ services/ db/ store/ utils/
+│   ├── yu_interface.md     # 接口清单
+│   └── yu_database.md      # 数据库设计（SQLite 建表 + 每表测试数据）
+├── agents.md               # 开发约定
+├── yuqinghua_prompt.md     # 提示词工程记录
+└── README.md
+```
+
+---
+
+## 四、命名规范
+
+- 前端 class/id 以姓的拼音 **yu** 开头（如 `yu-phone`、`yu-feed__item`、`yuApi`），JS 函数语义化（`yuApi`、`yuToast`）。
+- 后端接口统一 `/api` 前缀，响应统一 `{ code, msg, message, data }`（code=0 成功）。
+- 每个文件头注释含姓名、学号、时间；页面标题含姓名与学号。
+
+---
+
+## 五、环境与启动
+
+### 环境要求
+- Node.js ≥ 24
+- 可访问互联网（调用硅基流动 API）
+- 浏览器：Chrome / Edge
+
+### 启动步骤
+```bash
+cd backend
+npm install      # 安装 express / dotenv / cors / multer / pdf-parse
+npm start        # 启动后端（同时托管前端）
+```
+
+启动成功后终端会显示：
+```
+前端首页: http://localhost:8325/index.html
+接口前缀: http://localhost:8325/api
+对话模型: deepseek-ai/DeepSeek-V4-Flash
+向量模型: BAAI/bge-m3
+```
+
+浏览器访问 <http://localhost:8325/index.html>。
+
+> 首次启动会自动创建 SQLite 数据库 `backend/data/jd.sqlite`，并写入 15 件商品、8 个分类、50 笔订单及测试账号。
+> 测试账号：管理员 **admin / admin123**；普通用户 **demo / 123456**。后台入口 <http://localhost:8325/admin.html>。
+> 密钥已写入 `backend/.env`（变量 `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` / `EMBED_MODEL`）。
+> `.env` 已加入 `.gitignore`，不会被提交；更换 Key 只需修改 `.env`。
+
+---
+
+## 六、AI 功能清单（RAG 知识库问答）
+
+| 功能 | 说明 |
+|------|------|
+| 知识库文件上传 | `knowledge.html` 支持点击 / 拖拽上传 TXT / MD / PDF，显示上传进度与解析结果 |
+| 文本解析与切分 | PDF 用 pdf-parse 提取文本，按字符数（默认 500，重叠 80）切分为片段 |
+| 向量化与入库 | 调用硅基流动 `BAAI/bge-m3` 生成 1024 维向量，持久化存储 |
+| 检索增强问答 | 提问时先检索 Top-K（默认 4）相似片段，拼入提示词再生成回答 |
+| 引用来源标注 | 回答末尾标注 `[来源: 文件名]`，前端展示来源标签与相似度 |
+| 流式输出 | 聊天接口支持 SSE 流式推送，逐字渲染，可中断 |
+| 多轮上下文 | 会话持久化，保留最近 N 轮并按字符预算裁剪历史 |
+| 悬浮可拖动挂件 | 8 个页面（首页/详情/分类/搜索/我的/购物车/逛/消息）右下角红色圆形 AI 小球，可拖动、位置记忆，点击展开聊天面板 |
+| 登录注册 | 账号密码注册/登录，表单前后端双重校验，scrypt 加盐哈希，token 持久化保持登录态 |
+| 后台管理 | 管理后台支持商品/分类/用户 3 个实体的增删改查、关键词搜索、分页；未登录/非管理员访问接口返回 401/403 |
+| 数据可视化 | 后台仪表盘 Canvas 柱状图与分类分布，数据全部来自 `/api/admin/overview` 真实统计 |
+| 安全 | API Key 仅存后端，前端不接触；前后端请求/响应均留日志 |
+
+### 操作流程
+1. 打开 <http://localhost:8325/knowledge.html>，上传知识文件（已预置「京东售后服务政策」示例）。
+2. 打开首页 / 商品详情等页面，点击右下角红色 **AI 小球**（可拖动）。
+3. 输入问题（如「京东自营满多少包邮？」），即可获得基于知识库的流式回答与引用来源。
+
+### 交互与动画清单（对应评分点）
+
+| 类型 | 位置 | 说明 |
+|------|------|------|
+| CSS 过渡 transition | 全站按钮、分类切换、弹窗、Tab | hover/active 颜色与位移过渡 |
+| CSS 关键帧 animation | AI 悬浮球呼吸光晕、首页轮播、消息页骨架屏 | `@keyframes` 定义 |
+| Canvas 动画 | 后台仪表盘柱状图 | `requestAnimationFrame` 缓动绘制，数据来自接口 |
+| JS 效果 1 | AI 悬浮球 | 可拖动、位置记忆、点击展开 |
+| JS 效果 2 | 分类页 | 分类切换后重新请求接口、分页（上一页/下一页） |
+| JS 效果 3 | 搜索页 | 关键词搜索、销量/价格排序、分页 |
+| JS 效果 4 | 登录/注册 | 实时校验、密码强度条、登录态保持 |
+| JS 效果 5 | 后台管理 | 搜索、分页、弹窗增删改查 |
+| JS 效果 6 | 知识库 | 点击/拖拽上传、进度条、删除 |
+
+---
+
+## 七、页面清单
+
+> 前台页面共 13 个（满足「不少于 8 页」），后台管理页单独计算、不计入 8 页。
+
+| 序号 | 页面文件 | 页面名称 | 层级 | 是否必选 | 主要功能 |
+|------|----------|----------|------|----------|----------|
+| 1 | index.html | 首页 | 一级 | 必选 | 导航、轮播、金刚区、推荐列表、页脚 |
+| 2 | category.html | 栏目/列表页（分类） | 二级 | 必选 | 分类筛选、卡片列表、分页 |
+| 3 | detail.html | 内容/详情页 | 三级 | 必选 | URL 传参 id、详情内容、相关推荐 |
+| 4 | login.html | 登录页 | — | 必选 | 表单校验、登录接口、登录态保持 |
+| 5 | register.html | 注册页 | — | 必选 | 表单校验、注册接口、密码加密 |
+| 6 | mine.html | 个人中心（我的） | — | 必选 | 用户信息、收藏、设置、退出登录 |
+| 7 | search.html | 搜索结果页 | — | 自选 | 关键词搜索、销量/价格排序、分页 |
+| 8 | cart.html | 购物车 | — | 自选 | 商品数量增减、删除、结算栏 |
+| 9 | explore.html | 逛（视频流） | — | 自选 | 全屏视频流、点赞收藏、悬浮 AI 小球 |
+| 10 | message.html | 消息 | — | 自选 | 消息分类、Tab 切换 |
+| 11 | seckill.html | 京东秒杀 | — | 自选 | 倒计时、秒杀商品列表 |
+| 12 | tejia.html | 特价 | — | 自选 | 横滑卡片、返券信息 |
+| 13 | knowledge.html | 知识库管理（RAG） | — | 必做 | 文件上传、解析、列表、删除 |
+| 14 | admin.html | 后台管理 | 后台 | 单独计算 | 3 实体 CRUD、搜索、分页、仪表盘图表 |
+
+---
+
+## 八、文档与证据
+
+- 接口清单：`backend/yu_interface.md`
+- 数据库设计：`backend/yu_database.md`（SQLite 建表 + 每表测试数据）
+- 提示词工程记录：`yuqinghua_prompt.md`
+- 开发约定：`agents.md`
+- 后端终端会打印每次请求体与模型响应，浏览器控制台会打印请求与响应，便于取证截图。
+
+---
+
+## 九、Git 托管说明
+
+本地仓库已完成 `git init`，并按功能分次提交（提交信息使用 `feat:` / `fix:` / `docs:` 前缀），不做一次性提交：
+
+```bash
+git log --oneline        # 查看分功能提交记录
+git remote add origin <你的仓库地址>
+git push -u origin main  # 推送到远程（按需执行）
+```
+
+> 根目录 `.gitignore` 已排除 `node_modules/`、`.env`、`backend/data/`（SQLite 运行时文件）、`uploads/` 与日志，确保密钥与运行时数据不入库。
