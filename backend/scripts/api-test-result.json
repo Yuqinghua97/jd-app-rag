@@ -1,0 +1,942 @@
+{
+  "title": "京东 APP 仿站 阶段 2 接口测试报告",
+  "author": "于清华",
+  "studentId": "24002120419",
+  "time": "2026/12/8 21:58:30",
+  "base": "http://localhost:8325",
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "健康检查",
+      "method": "GET",
+      "path": "/api/health",
+      "requestBody": null,
+      "auth": "无",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "ok",
+        "message": "ok",
+        "data": {
+          "uptime": 1650,
+          "model": "deepseek-ai/DeepSeek-V4-Flash",
+          "embed": "BAAI/bge-m3",
+          "database": "SQLite (backend/data/jd.sqlite)"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "商品列表（分页）",
+      "method": "GET",
+      "path": "/api/products/list?page=1&size=10",
+      "requestBody": null,
+      "auth": "无",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "ok",
+        "message": "ok",
+        "data": {
+          "total": 27,
+          "page": 1,
+          "size": 10,
+          "list": [
+            {
+              "id": 1,
+              "title": "桔子姑娘大包抽纸5层加厚 母婴适用纸巾 面巾纸",
+              "price": 3.29,
+              "origin": 6.58,
+              "sales": "8万+",
+              "salesNum": 80000,
+              "img": "tissue",
+              "tag": "买贵双倍赔",
+              "shop": "桔子姑娘旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "桔子姑娘大包抽纸5层加厚 母婴适用纸巾 面巾纸。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "家居日用"
+            },
+            {
+              "id": 2,
+              "title": "心相印 茶语丝享抽纸 3层压花 130抽*3包",
+              "price": 5.98,
+              "origin": 7.98,
+              "sales": "20万+",
+              "salesNum": 200000,
+              "img": "tissue-green",
+              "tag": "满29减5",
+              "shop": "心相印京东自营旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "心相印 茶语丝享抽纸 3层压花 130抽*3包。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "家居日用"
+            },
+            {
+              "id": 3,
+              "title": "卡诗黑钻精油 修护受损发质 30ml 法国原装",
+              "price": 119.9,
+              "origin": 199,
+              "sales": "2万+",
+              "salesNum": 20000,
+              "img": "kerastase",
+              "tag": "国家补贴",
+              "shop": "卡诗官方旗舰店",
+              "categoryId": 3,
+              "stock": 999,
+              "status": 1,
+              "description": "卡诗黑钻精油 修护受损发质 30ml 法国原装。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "美妆护肤"
+            },
+            {
+              "id": 4,
+              "title": "南孚电池 7号 2粒装 聚能环5代 AAA/LR03",
+              "price": 9.9,
+              "origin": 12.9,
+              "sales": "50万+",
+              "salesNum": 500000,
+              "img": "battery",
+              "tag": "秒杀",
+              "shop": "南孚电池京东自营店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "南孚电池 7号 2粒装 聚能环5代 AAA/LR03。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "家居日用"
+            },
+            {
+              "id": 5,
+              "title": "绿谷纸巾 三层厚实面巾纸 学生宿舍必备 24包",
+              "price": 14.9,
+              "origin": 21.9,
+              "sales": "3万+",
+              "salesNum": 30000,
+              "img": "tissue-green",
+              "tag": "1元特价",
+              "shop": "绿谷纸品旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "绿谷纸巾 三层厚实面巾纸 学生宿舍必备 24包。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "家居日用"
+            },
+            {
+              "id": 6,
+              "title": "罗森 关东煮 章鱼烧 35g/个 即食零食",
+              "price": 3.9,
+              "origin": 5.9,
+              "sales": "1万+",
+              "salesNum": 10000,
+              "img": "food",
+              "tag": "秒送",
+              "shop": "罗森便利店",
+              "categoryId": 4,
+              "stock": 999,
+              "status": 1,
+              "description": "罗森 关东煮 章鱼烧 35g/个 即食零食。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "食品生鲜"
+            },
+            {
+              "id": 7,
+              "title": "海飞丝 去屑洗发水 持久去屑 750ml 家庭装",
+              "price": 26.6,
+              "origin": 39.9,
+              "sales": "10万+",
+              "salesNum": 100000,
+              "img": "shampoo",
+              "tag": "超级补贴",
+              "shop": "海飞丝京东自营旗舰店",
+              "categoryId": 3,
+              "stock": 999,
+              "status": 1,
+              "description": "海飞丝 去屑洗发水 持久去屑 750ml 家庭装。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "美妆护肤"
+            },
+            {
+              "id": 8,
+              "title": "Kérastase 卡诗 黑钻奥丽顺柔液 修护精华",
+              "price": 149,
+              "origin": 219,
+              "sales": "1万+",
+              "salesNum": 10000,
+              "img": "kerastase",
+              "tag": "直播低价",
+              "shop": "京东国际",
+              "categoryId": 3,
+              "stock": 999,
+              "status": 1,
+              "description": "Kérastase 卡诗 黑钻奥丽顺柔液 修护精华。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "美妆护肤"
+            },
+            {
+              "id": 9,
+              "title": "小米 移动电源 10000mAh 22.5W 快充",
+              "price": 89,
+              "origin": 129,
+              "sales": "6万+",
+              "salesNum": 60000,
+              "img": "cube",
+              "tag": "国家补贴",
+              "shop": "小米京东自营旗舰店",
+              "categoryId": 1,
+              "stock": 999,
+              "status": 1,
+              "description": "小米 移动电源 10000mAh 22.5W 快充。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "手机数码"
+            },
+            {
+              "id": 10,
+              "title": "美的 电热水壶 1.7L 304不锈钢 家用",
+              "price": 79,
+              "origin": 109,
+              "sales": "4万+",
+              "salesNum": 40000,
+              "img": "stand",
+              "tag": "满99减10",
+              "shop": "美的京东自营旗舰店",
+              "categoryId": 2,
+              "stock": 999,
+              "status": 1,
+              "description": "美的 电热水壶 1.7L 304不锈钢 家用。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "家用电器"
+            }
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "商品详情（按 id）",
+      "method": "GET",
+      "path": "/api/products/detail?id=3",
+      "requestBody": null,
+      "auth": "无",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "ok",
+        "message": "ok",
+        "data": {
+          "id": 3,
+          "title": "卡诗黑钻精油 修护受损发质 30ml 法国原装",
+          "price": 119.9,
+          "origin": 199,
+          "sales": "2万+",
+          "salesNum": 20000,
+          "img": "kerastase",
+          "tag": "国家补贴",
+          "shop": "卡诗官方旗舰店",
+          "categoryId": 3,
+          "stock": 999,
+          "status": 1,
+          "description": "卡诗黑钻精油 修护受损发质 30ml 法国原装。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+          "createdAt": "2026-12-08 21:21:42",
+          "cat": "美妆护肤",
+          "related": [
+            {
+              "id": 7,
+              "title": "海飞丝 去屑洗发水 持久去屑 750ml 家庭装",
+              "price": 26.6,
+              "origin": 39.9,
+              "sales": "10万+",
+              "salesNum": 100000,
+              "img": "shampoo",
+              "tag": "超级补贴",
+              "shop": "海飞丝京东自营旗舰店",
+              "categoryId": 3,
+              "stock": 999,
+              "status": 1,
+              "description": "海飞丝 去屑洗发水 持久去屑 750ml 家庭装。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "美妆护肤"
+            },
+            {
+              "id": 8,
+              "title": "Kérastase 卡诗 黑钻奥丽顺柔液 修护精华",
+              "price": 149,
+              "origin": 219,
+              "sales": "1万+",
+              "salesNum": 10000,
+              "img": "kerastase",
+              "tag": "直播低价",
+              "shop": "京东国际",
+              "categoryId": 3,
+              "stock": 999,
+              "status": 1,
+              "description": "Kérastase 卡诗 黑钻奥丽顺柔液 修护精华。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "美妆护肤"
+            }
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "商品搜索（关键词 + 分页）",
+      "method": "GET",
+      "path": "/api/products/search?kw=纸&page=1&size=5",
+      "requestBody": null,
+      "auth": "无",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "ok",
+        "message": "ok",
+        "data": {
+          "total": 5,
+          "page": 1,
+          "size": 5,
+          "kw": "纸",
+          "list": [
+            {
+              "id": 1,
+              "title": "桔子姑娘大包抽纸5层加厚 母婴适用纸巾 面巾纸",
+              "price": 3.29,
+              "origin": 6.58,
+              "sales": "8万+",
+              "salesNum": 80000,
+              "img": "tissue",
+              "tag": "买贵双倍赔",
+              "shop": "桔子姑娘旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "桔子姑娘大包抽纸5层加厚 母婴适用纸巾 面巾纸。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "家居日用"
+            },
+            {
+              "id": 2,
+              "title": "心相印 茶语丝享抽纸 3层压花 130抽*3包",
+              "price": 5.98,
+              "origin": 7.98,
+              "sales": "20万+",
+              "salesNum": 200000,
+              "img": "tissue-green",
+              "tag": "满29减5",
+              "shop": "心相印京东自营旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "心相印 茶语丝享抽纸 3层压花 130抽*3包。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "家居日用"
+            },
+            {
+              "id": 5,
+              "title": "绿谷纸巾 三层厚实面巾纸 学生宿舍必备 24包",
+              "price": 14.9,
+              "origin": 21.9,
+              "sales": "3万+",
+              "salesNum": 30000,
+              "img": "tissue-green",
+              "tag": "1元特价",
+              "shop": "绿谷纸品旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "绿谷纸巾 三层厚实面巾纸 学生宿舍必备 24包。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "家居日用"
+            },
+            {
+              "id": 12,
+              "title": "帮宝适 纸尿裤 L码 20片 超薄透气",
+              "price": 59,
+              "origin": 89,
+              "sales": "8万+",
+              "salesNum": 80000,
+              "img": "tissue-vinda",
+              "tag": "母婴专享",
+              "shop": "帮宝适京东自营旗舰店",
+              "categoryId": 5,
+              "stock": 999,
+              "status": 1,
+              "description": "帮宝适 纸尿裤 L码 20片 超薄透气。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "createdAt": "2026-12-08 21:21:42",
+              "cat": "母婴玩具"
+            },
+            {
+              "id": 23,
+              "title": "芝麻网 摩擦布 五层纸 100片",
+              "price": 3.5,
+              "origin": 5.5,
+              "sales": "40万+",
+              "salesNum": 0,
+              "img": "tissue",
+              "tag": "满29减5",
+              "shop": "芝麻网旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "芝麻网 摩擦布 五层纸 100片",
+              "createdAt": "2026-12-08 21:44:57",
+              "cat": "家居日用"
+            }
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "推荐商品",
+      "method": "GET",
+      "path": "/api/products/hot?limit=4",
+      "requestBody": null,
+      "auth": "无",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "ok",
+        "message": "ok",
+        "data": [
+          {
+            "id": 4,
+            "title": "南孚电池 7号 2粒装 聚能环5代 AAA/LR03",
+            "price": 9.9,
+            "origin": 12.9,
+            "sales": "50万+",
+            "salesNum": 500000,
+            "img": "battery",
+            "tag": "秒杀",
+            "shop": "南孚电池京东自营店",
+            "categoryId": 6,
+            "stock": 999,
+            "status": 1,
+            "description": "南孚电池 7号 2粒装 聚能环5代 AAA/LR03。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+            "createdAt": "2026-12-08 21:21:42",
+            "cat": "家居日用"
+          },
+          {
+            "id": 11,
+            "title": "乐事 薯片 原味 70g 休闲零食",
+            "price": 6.5,
+            "origin": 8.9,
+            "sales": "30万+",
+            "salesNum": 300000,
+            "img": "food",
+            "tag": "秒送",
+            "shop": "乐事官方旗舰店",
+            "categoryId": 4,
+            "stock": 999,
+            "status": 1,
+            "description": "乐事 薯片 原味 70g 休闲零食。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+            "createdAt": "2026-12-08 21:21:42",
+            "cat": "食品生鲜"
+          },
+          {
+            "id": 2,
+            "title": "心相印 茶语丝享抽纸 3层压花 130抽*3包",
+            "price": 5.98,
+            "origin": 7.98,
+            "sales": "20万+",
+            "salesNum": 200000,
+            "img": "tissue-green",
+            "tag": "满29减5",
+            "shop": "心相印京东自营旗舰店",
+            "categoryId": 6,
+            "stock": 999,
+            "status": 1,
+            "description": "心相印 茶语丝享抽纸 3层压花 130抽*3包。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+            "createdAt": "2026-12-08 21:21:42",
+            "cat": "家居日用"
+          },
+          {
+            "id": 13,
+            "title": "云南白药 牙膏 150g 清新口气",
+            "price": 24.9,
+            "origin": 32.9,
+            "sales": "12万+",
+            "salesNum": 120000,
+            "img": "cleanser",
+            "tag": "买二送一",
+            "shop": "云南白药京东自营旗舰店",
+            "categoryId": 8,
+            "stock": 999,
+            "status": 1,
+            "description": "云南白药 牙膏 150g 清新口气。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+            "createdAt": "2026-12-08 21:21:42",
+            "cat": "医药健康"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "分类列表",
+      "method": "GET",
+      "path": "/api/categories/list",
+      "requestBody": null,
+      "auth": "无",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "ok",
+        "message": "ok",
+        "data": [
+          {
+            "id": 1,
+            "name": "手机数码",
+            "icon": "phone",
+            "desc": "手机 数码 摄影 影音",
+            "sort": 1,
+            "count": 1
+          },
+          {
+            "id": 2,
+            "name": "家用电器",
+            "icon": "appliance",
+            "desc": "电视 空调 洗衣机 冰箱",
+            "sort": 2,
+            "count": 1
+          },
+          {
+            "id": 3,
+            "name": "美妆护肤",
+            "icon": "beauty",
+            "desc": "面部护肤 彩妆 香水",
+            "sort": 3,
+            "count": 3
+          },
+          {
+            "id": 4,
+            "name": "食品生鲜",
+            "icon": "food",
+            "desc": "零食 饮料 生鲜 粮油",
+            "sort": 4,
+            "count": 3
+          },
+          {
+            "id": 5,
+            "name": "母婴玩具",
+            "icon": "baby",
+            "desc": "奶粉 纸尿裤 玩具",
+            "sort": 5,
+            "count": 1
+          },
+          {
+            "id": 6,
+            "name": "家居日用",
+            "icon": "home",
+            "desc": "纸巾 收纳 清洁 家纺",
+            "sort": 6,
+            "count": 16
+          },
+          {
+            "id": 7,
+            "name": "服饰鞋包",
+            "icon": "clothes",
+            "desc": "女装 男装 鞋靴 箱包",
+            "sort": 7,
+            "count": 1
+          },
+          {
+            "id": 8,
+            "name": "医药健康",
+            "icon": "health",
+            "desc": "药品 保健 医疗器械",
+            "sort": 8,
+            "count": 1
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "管理员登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "requestBody": {
+        "account": "admin",
+        "password": "admin123"
+      },
+      "auth": "无",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "登录成功",
+        "message": "登录成功",
+        "data": {
+          "token": "da05e3d58ca07c4145c0d5a4d2748954af48592b5111b9ab0dce16a122a0ed44",
+          "user": {
+            "id": 1,
+            "username": "admin",
+            "phone": "13800000000",
+            "nickname": "于清华",
+            "role": "admin",
+            "createdAt": "2026-12-08 21:21:42"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "当前登录用户",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "requestBody": null,
+      "auth": "Bearer da05e3d5…",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "ok",
+        "message": "ok",
+        "data": {
+          "id": 1,
+          "username": "admin",
+          "phone": "13800000000",
+          "nickname": "于清华",
+          "role": "admin",
+          "createdAt": "2026-12-08 21:21:42"
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "未登录访问后台（应 401）",
+      "method": "GET",
+      "path": "/api/admin/overview",
+      "requestBody": null,
+      "auth": "无",
+      "status": 401,
+      "response": {
+        "code": 401,
+        "msg": "未登录或登录状态已过期",
+        "message": "未登录或登录状态已过期",
+        "data": null
+      },
+      "pass": true
+    },
+    {
+      "name": "仪表盘统计",
+      "method": "GET",
+      "path": "/api/admin/overview",
+      "requestBody": null,
+      "auth": "Bearer da05e3d5…",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "ok",
+        "message": "ok",
+        "data": {
+          "productCount": 27,
+          "categoryCount": 8,
+          "userCount": 2,
+          "orderCount": 50,
+          "saleAmount": 4801.8,
+          "series": [
+            {
+              "date": "2026-12-02",
+              "orders": 4,
+              "amount": 78
+            },
+            {
+              "date": "2026-12-03",
+              "orders": 7,
+              "amount": 452.95
+            },
+            {
+              "date": "2026-12-04",
+              "orders": 5,
+              "amount": 417.85
+            },
+            {
+              "date": "2026-12-05",
+              "orders": 9,
+              "amount": 1046.55
+            },
+            {
+              "date": "2026-12-06",
+              "orders": 6,
+              "amount": 860.6
+            },
+            {
+              "date": "2026-12-07",
+              "orders": 11,
+              "amount": 1194.9
+            },
+            {
+              "date": "2026-12-08",
+              "orders": 8,
+              "amount": 750.95
+            }
+          ],
+          "categoryDist": [
+            {
+              "id": 1,
+              "name": "手机数码",
+              "value": 1
+            },
+            {
+              "id": 2,
+              "name": "家用电器",
+              "value": 1
+            },
+            {
+              "id": 3,
+              "name": "美妆护肤",
+              "value": 3
+            },
+            {
+              "id": 4,
+              "name": "食品生鲜",
+              "value": 3
+            },
+            {
+              "id": 5,
+              "name": "母婴玩具",
+              "value": 1
+            },
+            {
+              "id": 6,
+              "name": "家居日用",
+              "value": 16
+            },
+            {
+              "id": 7,
+              "name": "服饰鞋包",
+              "value": 1
+            },
+            {
+              "id": 8,
+              "name": "医药健康",
+              "value": 1
+            }
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "后台商品列表（搜索 + 分页）",
+      "method": "GET",
+      "path": "/api/admin/products?page=1&size=10&kw=纸",
+      "requestBody": null,
+      "auth": "Bearer da05e3d5…",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "ok",
+        "message": "ok",
+        "data": {
+          "total": 5,
+          "page": 1,
+          "size": 10,
+          "list": [
+            {
+              "id": 1,
+              "title": "桔子姑娘大包抽纸5层加厚 母婴适用纸巾 面巾纸",
+              "price": 3.29,
+              "origin": 6.58,
+              "sales": "8万+",
+              "img": "tissue",
+              "tag": "买贵双倍赔",
+              "shop": "桔子姑娘旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "桔子姑娘大包抽纸5层加厚 母婴适用纸巾 面巾纸。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "cat": "家居日用"
+            },
+            {
+              "id": 2,
+              "title": "心相印 茶语丝享抽纸 3层压花 130抽*3包",
+              "price": 5.98,
+              "origin": 7.98,
+              "sales": "20万+",
+              "img": "tissue-green",
+              "tag": "满29减5",
+              "shop": "心相印京东自营旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "心相印 茶语丝享抽纸 3层压花 130抽*3包。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "cat": "家居日用"
+            },
+            {
+              "id": 5,
+              "title": "绿谷纸巾 三层厚实面巾纸 学生宿舍必备 24包",
+              "price": 14.9,
+              "origin": 21.9,
+              "sales": "3万+",
+              "img": "tissue-green",
+              "tag": "1元特价",
+              "shop": "绿谷纸品旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "绿谷纸巾 三层厚实面巾纸 学生宿舍必备 24包。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "cat": "家居日用"
+            },
+            {
+              "id": 12,
+              "title": "帮宝适 纸尿裤 L码 20片 超薄透气",
+              "price": 59,
+              "origin": 89,
+              "sales": "8万+",
+              "img": "tissue-vinda",
+              "tag": "母婴专享",
+              "shop": "帮宝适京东自营旗舰店",
+              "categoryId": 5,
+              "stock": 999,
+              "status": 1,
+              "description": "帮宝适 纸尿裤 L码 20片 超薄透气。京东自营正品保障，支持 7 天无理由退货、闪电退款与上门换新；全国大部分地区次日达，满 99 元包邮。规格参数、包装清单与售后说明详见商品详情，如有疑问可在页面右下角唤起智能客服咨询。",
+              "cat": "母婴玩具"
+            },
+            {
+              "id": 23,
+              "title": "芝麻网 摩擦布 五层纸 100片",
+              "price": 3.5,
+              "origin": 5.5,
+              "sales": "40万+",
+              "img": "tissue",
+              "tag": "满29减5",
+              "shop": "芝麻网旗舰店",
+              "categoryId": 6,
+              "stock": 999,
+              "status": 1,
+              "description": "芝麻网 摩擦布 五层纸 100片",
+              "cat": "家居日用"
+            }
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "新增商品",
+      "method": "POST",
+      "path": "/api/admin/products",
+      "requestBody": {
+        "title": "接口测试临时商品",
+        "price": 9.9,
+        "origin": 19.9,
+        "categoryId": 1,
+        "stock": 10,
+        "description": "用于接口自动化测试"
+      },
+      "auth": "Bearer da05e3d5…",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "新增成功",
+        "message": "新增成功",
+        "data": {
+          "id": 32
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "修改商品 PUT /:id",
+      "method": "PUT",
+      "path": "/api/admin/products/32",
+      "requestBody": {
+        "title": "接口测试临时商品（已修改）",
+        "price": 19.9,
+        "origin": 29.9,
+        "categoryId": 1,
+        "stock": 20
+      },
+      "auth": "Bearer da05e3d5…",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "修改成功",
+        "message": "修改成功",
+        "data": {}
+      },
+      "pass": true
+    },
+    {
+      "name": "删除商品 DELETE /:id",
+      "method": "DELETE",
+      "path": "/api/admin/products/32",
+      "requestBody": null,
+      "auth": "Bearer da05e3d5…",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "删除成功",
+        "message": "删除成功",
+        "data": {}
+      },
+      "pass": true
+    },
+    {
+      "name": "用户注册",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "requestBody": {
+        "username": "uitest310457",
+        "phone": "13738310457",
+        "password": "test123456",
+        "nickname": "接口测试用户"
+      },
+      "auth": "无",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "注册成功",
+        "message": "注册成功",
+        "data": {
+          "token": "f312ff731eef89018661afcee71f095f71538fda74ad3f52a0d5b740291eca6e",
+          "user": {
+            "id": 9,
+            "username": "uitest310457",
+            "phone": "13738310457",
+            "nickname": "接口测试用户",
+            "role": "user",
+            "createdAt": "2026-12-08 21:58:30"
+          }
+        }
+      },
+      "pass": true
+    },
+    {
+      "name": "普通用户访问后台（应 403）",
+      "method": "GET",
+      "path": "/api/admin/overview",
+      "requestBody": null,
+      "auth": "Bearer f312ff73…",
+      "status": 403,
+      "response": {
+        "code": 403,
+        "msg": "无后台管理权限",
+        "message": "无后台管理权限",
+        "data": null
+      },
+      "pass": true
+    },
+    {
+      "name": "删除测试用户",
+      "method": "DELETE",
+      "path": "/api/admin/users/9",
+      "requestBody": null,
+      "auth": "Bearer da05e3d5…",
+      "status": 200,
+      "response": {
+        "code": 0,
+        "msg": "删除成功",
+        "message": "删除成功",
+        "data": {}
+      },
+      "pass": true
+    }
+  ]
+}
