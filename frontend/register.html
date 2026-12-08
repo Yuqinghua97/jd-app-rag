@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!-- 学号：24002120419　姓名：于清华　时间：2026-12-08　京东APP仿站 - 注册页（表单校验 + 注册接口） -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>注册 · 于清华 24002120419</title>
+<link rel="stylesheet" href="assets/css/yuqinghua.css">
+<style>
+/* ===== 注册页专用样式 ===== */
+.yu-reg{background:#fff;min-height:100vh;display:flex;flex-direction:column}
+.yu-reg__bar{height:46px;display:flex;align-items:center;padding:0 19px}
+.yu-reg__back{width:26px;height:26px;color:#333}
+.yu-reg__bar h1{margin-left:auto;margin-right:auto;font-size:16px;font-weight:600;transform:translateX(-13px)}
+.yu-reg__head{padding:18px 22px 8px}
+.yu-reg__head b{font-size:24px;color:#111}
+.yu-reg__head p{font-size:12px;color:#999;margin-top:6px}
+.yu-reg__field{margin:12px 19px 0;height:54px;background:#f6f6f8;border-radius:10px;display:flex;align-items:center;padding:0 14px;gap:8px}
+.yu-reg__field label{width:60px;font-size:13px;color:#888;flex-shrink:0}
+.yu-reg__field input{flex:1;height:100%;font-size:16px;background:transparent;min-width:0}
+.yu-reg__field.is-error{background:#fff2f0;box-shadow:inset 0 0 0 1px #f3b5b0}
+.yu-reg__tip{font-size:11px;color:#e1251b;margin:6px 21px 0;min-height:15px}
+.yu-reg__agree{display:flex;gap:9px;margin:10px 19px 0;font-size:12px;color:#666;line-height:1.6;cursor:pointer;align-items:flex-start}
+.yu-reg__radio{width:18px;height:18px;border:1.4px solid #c4c4ca;border-radius:50%;flex-shrink:0;margin-top:1px;position:relative;box-sizing:border-box}
+.yu-reg__agree.is-checked .yu-reg__radio{border-color:#e1251b;background:#e1251b}
+.yu-reg__agree.is-checked .yu-reg__radio::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:1.7px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.yu-reg__agree a{color:#2f6fb7}
+.yu-reg__btn{margin:18px 19px 0;height:50px;border-radius:10px;background:#e1251b;color:#fff;font-size:18px;width:calc(100% - 38px)}
+.yu-reg__btn:disabled{opacity:.6}
+.yu-reg__login{text-align:center;margin-top:18px;font-size:13px;color:#666}
+.yu-reg__login a{color:#2f6fb7}
+.yu-reg__strength{margin:8px 21px 0;height:4px;background:#eee;border-radius:2px;overflow:hidden}
+.yu-reg__strength i{display:block;height:100%;width:0;background:#e1251b;transition:width .3s ease,background .3s}
+</style>
+</head>
+<body>
+<div class="yu-phone yu-reg">
+
+  <div class="yu-reg__bar">
+    <a class="yu-reg__back" href="login.html" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <h1>新用户注册</h1>
+  </div>
+
+  <div class="yu-reg__head">
+    <b>欢迎注册京东</b>
+    <p>注册后可同步购物车、订单与智能客服会话</p>
+  </div>
+
+  <form id="yuRegForm" novalidate>
+    <div class="yu-reg__field" id="fUser">
+      <label>用户名</label>
+      <input id="yuRegUser" type="text" maxlength="20" autocomplete="username" placeholder="3-20 位字母、数字或中文">
+    </div>
+    <div class="yu-reg__field" id="fPhone">
+      <label>手机号</label>
+      <input id="yuRegPhone" type="tel" maxlength="11" inputmode="numeric" placeholder="请输入 11 位手机号">
+    </div>
+    <div class="yu-reg__field" id="fPwd">
+      <label>密码</label>
+      <input id="yuRegPwd" type="password" maxlength="20" autocomplete="new-password" placeholder="6-20 位，建议字母+数字">
+    </div>
+    <div class="yu-reg__strength"><i id="yuStrength"></i></div>
+    <div class="yu-reg__field" id="fPwd2">
+      <label>确认密码</label>
+      <input id="yuRegPwd2" type="password" maxlength="20" autocomplete="new-password" placeholder="请再次输入密码">
+    </div>
+    <div class="yu-reg__tip" id="yuRegTip"></div>
+
+    <div class="yu-reg__agree" id="yuRegAgree">
+      <span class="yu-reg__radio"></span>
+      <span>我已阅读并同意 <a href="#agreement">《京东用户服务协议》</a> 与 <a href="#agreement">《京东隐私政策》</a></span>
+    </div>
+
+    <button class="yu-reg__btn" id="yuRegBtn" type="submit">立即注册</button>
+  </form>
+
+  <div class="yu-reg__login">已有账号？<a href="login.html">直接登录</a></div>
+
+  <div id="agreement" style="margin:18px 19px 30px;padding:12px;background:#fafafa;border-radius:8px;font-size:11px;color:#888;line-height:1.8">
+    <b style="color:#555">京东用户服务协议与隐私政策（摘要）</b><br>
+    1. 本页面为课程实训演示站点，账号仅用于本站登录与后台管理演示。<br>
+    2. 注册信息仅保存用户名、手机号、昵称与加密后的密码，不采集其他个人敏感信息。<br>
+    3. 密码采用 scrypt 加盐哈希存储，登录凭证 token 保存在浏览器本地，可随时退出清除。
+  </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+/* 注册页交互：实时校验 + 密码强度 + 调用注册接口 */
+(function () {
+  var user = document.getElementById('yuRegUser');
+  var phone = document.getElementById('yuRegPhone');
+  var pwd = document.getElementById('yuRegPwd');
+  var pwd2 = document.getElementById('yuRegPwd2');
+  var agree = document.getElementById('yuRegAgree');
+  var tip = document.getElementById('yuRegTip');
+  var btn = document.getElementById('yuRegBtn');
+  var strength = document.getElementById('yuStrength');
+
+  agree.addEventListener('click', function () { agree.classList.toggle('is-checked'); });
+
+  function mark(id, ok) {
+    document.getElementById(id).classList.toggle('is-error', !ok);
+  }
+
+  function checkUser() {
+    var ok = /^[A-Za-z0-9_\u4e00-\u9fa5]{3,20}$/.test(user.value.trim());
+    mark('fUser', ok); return ok;
+  }
+  function checkPhone() {
+    var ok = /^1[3-9]\d{9}$/.test(phone.value.trim());
+    mark('fPhone', ok); return ok;
+  }
+  function checkPwd() {
+    var v = pwd.value.trim();
+    var ok = v.length >= 6 && v.length <= 20;
+    mark('fPwd', ok); return ok;
+  }
+  function checkPwd2() {
+    var ok = pwd2.value.trim() === pwd.value.trim() && pwd2.value.length > 0;
+    mark('fPwd2', ok); return ok;
+  }
+
+  phone.addEventListener('input', function () { phone.value = phone.value.replace(/\D/g, ''); });
+  pwd.addEventListener('input', function () {
+    var v = pwd.value;
+    var score = 0;
+    if (v.length >= 6) score++;
+    if (/[A-Za-z]/.test(v) && /\d/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v) && v.length >= 8) score++;
+    strength.style.width = (score * 33) + '%';
+    strength.style.background = score >= 3 ? '#2e9e5b' : (score === 2 ? '#f09300' : '#e1251b');
+  });
+
+  [user, phone, pwd, pwd2].forEach(function (el) {
+    el.addEventListener('blur', function () {
+      if (el === user) checkUser();
+      if (el === phone) checkPhone();
+      if (el === pwd) checkPwd();
+      if (el === pwd2) checkPwd2();
+    });
+  });
+
+  document.getElementById('yuRegForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    tip.textContent = '';
+    var ok = checkUser() && checkPhone() && checkPwd() && checkPwd2();
+    if (!ok) { tip.textContent = '请按提示修正表单后再提交'; return; }
+    if (!agree.classList.contains('is-checked')) { tip.textContent = '请先阅读并同意用户协议'; return; }
+
+    btn.disabled = true;
+    btn.textContent = '注册中...';
+    yuApi('/auth/register', {
+      method: 'POST',
+      body: {
+        username: user.value.trim(),
+        phone: phone.value.trim(),
+        password: pwd.value.trim(),
+        nickname: user.value.trim()
+      }
+    }).then(function (res) {
+      yuSaveAuth(res.data.token, res.data.user);
+      yuToast('注册成功，正在进入个人中心');
+      setTimeout(function () { location.href = 'mine.html'; }, 600);
+    }).catch(function (err) {
+      tip.textContent = err.message || '注册失败';
+      btn.disabled = false;
+      btn.textContent = '立即注册';
+    });
+  });
+})();
+</script>
+</body>
+</html>
