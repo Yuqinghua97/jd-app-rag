@@ -1,0 +1,14 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": [
+    { "id": 1, "name": "手机数码", "icon": "phone", "desc": "手机 数码 摄影 影音", "count": 238 },
+    { "id": 2, "name": "家用电器", "icon": "appliance", "desc": "电视 空调 洗衣机 冰箱", "count": 156 },
+    { "id": 3, "name": "美妆护肤", "icon": "beauty", "desc": "面部护肤 彩妆 香水", "count": 312 },
+    { "id": 4, "name": "食品生鲜", "icon": "food", "desc": "零食 饮料 生鲜 粮油", "count": 421 },
+    { "id": 5, "name": "母婴玩具", "icon": "baby", "desc": "奶粉 纸尿裤 玩具", "count": 198 },
+    { "id": 6, "name": "家居日用", "icon": "home", "desc": "纸巾 收纳 清洁 家纺", "count": 365 },
+    { "id": 7, "name": "服饰鞋包", "icon": "clothes", "desc": "女装 男装 鞋靴 箱包", "count": 508 },
+    { "id": 8, "name": "医药健康", "icon": "health", "desc": "药品 保健 医疗器械", "count": 134 }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<path d="M34 22h32v-8l-32 6z" fill="#e8edf5"/>
+<path d="M34 22h32l6 12v46a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4V34z" fill="#f7f9fc" stroke="#d5dbe6" stroke-width="1.2"/>
+<path d="M28 34h44v14H28z" fill="#1f3f8f"/>
+<path d="M28 56h44v28H28z" fill="#e9eef7"/>
+<text x="50" y="46" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">MILK</text>
+<text x="50" y="70" font-size="11" fill="#1f3f8f" text-anchor="middle" font-weight="700">蒙牛</text>
+<path d="M34 22h32v6H34z" fill="#cfd7e4"/>
+</svg>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<!-- 学号：24002120419　姓名：于清华　时间：2026-12-08　京东APP仿站 - 特价频道（1:1 还原参考截图 1） -->
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>特价 · 于清华 24002120419</title>
+<link rel="stylesheet" href="assets/css/yuqinghua.css?v=20261204b">
+<style>
+/* ===== 特价频道页专用样式（均以 yu- 开头，按 430 设计稿实测） ===== */
+
+/* ---------- 金刚区（本页 6 项，可横向滚动） ---------- */
+.yu-tk__king{display:flex;padding:4px 0 0;overflow-x:auto;scrollbar-width:none}
+.yu-tk__king::-webkit-scrollbar{display:none}
+.yu-tk__k{flex:0 0 71.7px;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;padding-top:2px}
+.yu-tk__k-ico{width:48px;height:48px;display:flex;align-items:center;justify-content:center;position:relative}
+.yu-tk__k-ico svg{width:46px;height:46px}
+.yu-tk__k-badge{position:absolute;top:-2px;right:-8px;background:#ff3b30;color:#fff;font-size:8px;
+  line-height:12px;padding:0 4px;border-radius:7px;white-space:nowrap}
+.yu-tk__k-label{font-size:13px;color:#333;white-space:nowrap;line-height:16px}
+.yu-tk__k-label--pill{background:linear-gradient(90deg,#ff9a3d,#f15a22);color:#fff;
+  font-size:11px;line-height:16px;padding:0 8px;border-radius:8px}
+
+/* ---------- 20元外卖金券整点抢 ---------- */
+.yu-tk__bn{position:relative;margin:10px 10px 0;height:80px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(100deg,#fff6e6,#fff2f0 55%,#ffe9e6)}
+.yu-tk__bn-l{position:absolute;left:14px;top:9px;right:94px}
+.yu-tk__bn-t{white-space:nowrap;font-size:19px;font-weight:800;color:#8f2413;letter-spacing:-.4px;line-height:1.1;display:flex;align-items:center;gap:5px}
+.yu-tk__bn-t b{color:#e0301e;font-size:21px}
+.yu-tk__bn-t i{font-style:normal;font-size:10px;font-weight:400;color:#a9603c;
+  border:1px solid #f3c9b8;border-radius:3px;padding:1px 4px;background:#fff;white-space:nowrap}
+.yu-tk__time{position:absolute;left:12px;right:94px;bottom:8px;display:flex;align-items:flex-start;justify-content:space-between}
+.yu-tk__time span{font-size:10px;color:#8a5a3a;display:flex;flex-direction:column;align-items:center;gap:3px}
+.yu-tk__time span::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid #e9a08c}
+.yu-tk__time span:first-child::after{background:#e0301e;border-color:#e0301e}
+.yu-tk__time em{position:absolute;left:0;right:0;top:15px;height:1px;background:#f0c8ba}
+.yu-tk__cou{position:absolute;right:8px;top:8px;width:80px;height:64px;border-radius:8px;
+  background:linear-gradient(160deg,#ff6a4d,#e01f14);color:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(224,48,30,.28)}
+.yu-tk__cou b{font-size:20px;font-weight:800;line-height:1}
+.yu-tk__cou b i{font-size:11px;font-style:normal;font-weight:500}
+.yu-tk__cou span{font-size:9px;opacity:.95;margin-top:1px}
+.yu-tk__cou em{font-style:normal;background:#fff;color:#e0301e;font-size:9px;font-weight:700;
+  border-radius:6px;padding:0 6px;line-height:13px;margin-top:3px}
+
+/* ---------- 三张营销卡 ---------- */
+.yu-tk__p3{display:flex;gap:8px;padding:10px 10px 0;align-items:stretch}
+.yu-tk__p{width:94px;height:124px;border-radius:10px;padding:8px 7px 0;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;background:#fff;border:1px solid #f1f2f6}
+.yu-tk__p--bean{background:linear-gradient(170deg,#fff0f4,#ffe6ee);border-color:#ffdde6}
+.yu-tk__p-t{font-size:15px;font-weight:700;color:#c02a4d;white-space:nowrap;align-self:flex-start}
+.yu-tk__p--white .yu-tk__p-t{color:#1a1a1a}
+.yu-tk__p-d{font-size:9.5px;color:#8a6a72;align-self:flex-start;margin-top:1px;white-space:nowrap}
+.yu-tk__p img{width:42px;height:42px;object-fit:contain;margin:2px 0}
+.yu-tk__p-btn{margin-top:auto;margin-bottom:8px;background:linear-gradient(90deg,#ff5a3d,#e01f14);color:#fff;
+  font-size:10px;line-height:16px;border-radius:8px;padding:0 12px;white-space:nowrap}
+.yu-tk__p--white .yu-tk__p-btn{background:#fff;color:#c02a4d;border:1px solid #ffb9c9}
+.yu-tk__dots{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:3px}
+.yu-tk__dots i{width:3px;height:3px;border-radius:2px;background:#e8c8d2}
+.yu-tk__dots i.is-on{background:#e0537a;width:8px}
+
+/* 限时加补券卡 */
+.yu-tk__p3c{flex:1;height:124px;border-radius:10px;background:#fff;border:1px solid #f1f2f6;padding:8px 8px 0;position:relative;overflow:hidden}
+.yu-tk__p3-hd{font-size:15px;font-weight:700;color:#1a1a1a}
+.yu-tk__all{position:absolute;right:8px;top:8px;background:linear-gradient(90deg,#ff8a3d,#f25a1f);color:#fff;
+  font-size:10px;line-height:17px;border-radius:9px;padding:0 8px}
+.yu-tk__c3{display:flex;gap:5px;margin-top:5px}
+.yu-tk__c{flex:1;text-align:center;border-radius:6px;padding:3px 1px 4px;background:linear-gradient(180deg,#fff6f4,#ffeae6);
+  border:1px solid #ffd9d2;min-width:0}
+.yu-tk__c-tag{display:inline-block;background:#fff;color:#c2402f;font-size:8.5px;line-height:12px;
+  border-radius:6px;padding:0 4px}
+.yu-tk__c-v{font-size:15px;font-weight:800;color:#e0301e;line-height:1.1;margin-top:1px;white-space:nowrap}
+.yu-tk__c-v small{font-size:10px;font-weight:500}
+.yu-tk__c-t{font-size:8.5px;color:#9a6a5a;line-height:11px;white-space:nowrap;overflow:hidden}
+.yu-tk__c-btn{display:block;margin:3px auto 0;background:#fff;color:#e0301e;font-size:9px;line-height:14px;
+  border:1px solid #ffb3a6;border-radius:7px;width:88%}
+
+/* ---------- 商品 + 优惠券分组 ---------- */
+.yu-tk__grp{margin-top:12px;border-top:8px solid #f5f6fa}
+.yu-tk__hd{font-size:15px;font-weight:700;padding:10px 12px 0;display:flex;align-items:center;gap:6px}
+.yu-tk__vip{background:#fff;color:#d4301f;font-size:10px;line-height:15px;border:1px solid #f6b9ae;
+  border-radius:3px;padding:0 4px;font-weight:500}
+.yu-tk__row{display:flex;gap:6px;padding:10px 10px 12px;align-items:stretch}
+.yu-tk__goods{flex:1;display:flex;gap:2px;min-width:0}
+.yu-tk__g{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.yu-tk__pic{width:100%;height:60px;display:flex;align-items:center;justify-content:center;position:relative}
+.yu-tk__pic img{width:58px;height:58px;object-fit:contain}
+.yu-tk__note{position:absolute;left:0;bottom:-2px;font-style:normal;font-size:10px;color:#8a8a8a}
+.yu-tk__price{font-size:15px;color:var(--yu-red);font-weight:700;margin-top:4px;white-space:nowrap}
+/* 右侧竖版券卡 */
+.yu-tk__cc{width:86px;flex-shrink:0;border-radius:10px;background:linear-gradient(180deg,#fff6f2,#ffe9e2);
+  border:1px solid #ffd9cd;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px}
+.yu-tk__cc b{font-size:24px;font-weight:800;color:#e0301e;line-height:1;white-space:nowrap}
+.yu-tk__cc b small{font-size:12px;font-weight:600}
+.yu-tk__cc span{font-size:10px;color:#9a5a48;margin-top:3px;white-space:nowrap}
+.yu-tk__cc em{font-style:normal;margin-top:7px;background:linear-gradient(90deg,#ff8a3d,#f25a1f);color:#fff;
+  font-size:11px;line-height:20px;border-radius:10px;padding:0 12px;white-space:nowrap;font-weight:600}
+
+/* ---------- 我的券浮层 + 底部小券 ---------- */
+.yu-tk__mine{position:fixed;right:6px;bottom:196px;width:56px;text-align:center;z-index:160}
+.yu-tk__mine i{display:block;width:30px;height:30px;margin:0 auto;border-radius:50%;background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);color:#e0301e;font-size:15px;line-height:30px;font-style:normal;font-weight:700}
+.yu-tk__mine span{display:block;font-size:10px;color:#666;margin-top:2px}
+.yu-tk__milk{position:fixed;left:10px;bottom:0;width:176px;height:34px;border-radius:8px 8px 0 0;
+  background:linear-gradient(90deg,#e0301e,#f2601f);display:flex;align-items:center;gap:6px;padding:0 8px;z-index:160}
+.yu-tk__milk img{width:26px;height:26px;object-fit:contain}
+.yu-tk__milk b{font-size:11.5px;color:#fff;display:block;line-height:13px;font-weight:600}
+.yu-tk__milk em{font-style:normal;font-size:10px;color:#ffe9a8}
+
+/* ===== 兼容补丁：本页用到的通用组件样式（yuqinghua.css 未包含，按 414 画布适配） ===== */
+.yu-app{width:100%;max-width:414px;min-height:100vh;margin:0 auto;position:relative;
+  background:var(--yu-bg);overflow-x:hidden;padding-bottom:62px}
+.yu-nav{height:46px;display:flex;align-items:center;padding:9px 11px 0 15px;gap:13px;
+  position:relative;z-index:20;flex-shrink:0}
+.yu-nav__item{font-size:16px;color:#1a1a1a;white-space:nowrap;position:relative;line-height:1}
+.yu-nav__item.is-on{color:var(--yu-red);font-size:19px;font-weight:700}
+.yu-nav__item.is-on::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);
+  width:20px;height:3px;border-radius:2px;background:var(--yu-red)}
+.yu-nav__item--pill{background:var(--yu-yellow);color:#4a3300;font-size:12px;font-weight:700;
+  padding:4px 2px;border-radius:4px;margin-left:-6px}
+.yu-nav__gift{margin-left:auto;display:flex;align-items:center;gap:3px;flex-shrink:0}
+.yu-nav__gift img{width:26px;height:26px;background:#fbf6ea;border-radius:7px;padding:2px;flex-shrink:0}
+.yu-nav__gift span{font-size:10px;line-height:1.15;color:#6b4a12;display:block;white-space:nowrap}
+.yu-nav__gift b{display:block;font-size:10px;color:#fff;background:#a9761f;
+  border-radius:8px;padding:0 4px;margin-top:2px;font-weight:500;text-align:center;white-space:nowrap}
+.yu-searchbar{padding:10px 10px 6px;flex-shrink:0}
+.yu-search__kw{flex:1;display:flex;align-items:center;gap:5px;padding:0 6px;font-size:13px;color:#555;min-width:0}
+.yu-search__kw span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yu-search__kw em{font-style:normal;font-size:10px;color:var(--yu-red);
+  border:1px solid #f6b8b3;border-radius:3px;padding:0 2px;line-height:14px;flex-shrink:0}
+.yu-ctab{display:flex;align-items:center;gap:17px;padding:8px 20px 10px 16px;flex-shrink:0;
+  overflow-x:auto;scrollbar-width:none}
+.yu-ctab::-webkit-scrollbar{display:none}
+.yu-ctab__item{font-size:15px;color:#1a1a1a;white-space:nowrap;flex-shrink:0;position:relative;line-height:1.2}
+.yu-ctab__item.is-on{font-weight:700}
+.yu-ctab__item.is-on::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  width:5px;height:5px;border-radius:50%;background:#ff9aa2}</style>
+</head>
+<body>
+<div class="yu-app yu-tk">
+
+  <!-- ================= 顶部导航 ================= -->
+  <nav class="yu-nav">
+    <a class="yu-nav__item is-on" href="tejia.html">特价</a>
+    <a class="yu-nav__item" href="index.html">首页</a>
+    <a class="yu-nav__item" href="explore.html">秒送</a>
+    <a class="yu-nav__item yu-nav__item--pill" href="seckill.html">外卖</a>
+    <a class="yu-nav__item" href="category.html">新品</a>
+    <div class="yu-nav__gift">
+      <img src="assets/images/cube.svg" alt="重磅新品">
+      <span>重磅新品<b>1元抽</b></span>
+    </div>
+  </nav>
+
+  <!-- ================= 搜索框 ================= -->
+  <div class="yu-searchbar">
+    <div class="yu-search">
+      <span class="yu-search__scan">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 8V6a3 3 0 0 1 3-3h2M16 3h2a3 3 0 0 1 3 3v2M21 16v2a3 3 0 0 1-3 3h-2M8 21H6a3 3 0 0 1-3-3v-2"/>
+          <path d="M7 12h10" stroke-width="1.8"/>
+        </svg>
+      </span>
+      <div class="yu-search__kw"><span>桔子姑娘抽纸巾</span><em>特价</em></div>
+      <span class="yu-search__cam">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M3 8.5h3.6l1.8-2.2h7.2l1.8 2.2H21v10.2H3z"/><circle cx="12" cy="13.4" r="3.4"/>
+        </svg>
+        <i class="yu-search__ai">AI</i>
+      </span>
+      <button class="yu-search__btn" id="yuTkSearch">搜索</button>
+    </div>
+  </div>
+
+  <!-- ================= 金刚区 ================= -->
+  <div class="yu-tk__king">
+    <a class="yu-tk__k" href="tejia.html">
+      <span class="yu-tk__k-ico">
+        <svg viewBox="0 0 46 46"><path d="M23 5l5.4 11.2 12.2 1.7-8.9 8.6 2.1 12.1L23 32.9 11.2 38.6l2.1-12.1L4.4 17.9l12.2-1.7z" fill="#f0350b"/><path d="M15 17l2.4 2.6 4-4.2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+        <i class="yu-tk__k-badge">包邮</i>
+      </span>
+      <span class="yu-tk__k-label">推荐</span>
+    </a>
+    <a class="yu-tk__k" href="tejia.html">
+      <span class="yu-tk__k-ico">
+        <svg viewBox="0 0 46 46"><path d="M6 18h34v15a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#f2701c"/><path d="M6 11h34v7H6z" fill="#ff9c33"/><path d="M10 19h26v7H10z" fill="#ffe0b0"/><path d="M17 10h12l-1.6-6H18.6z" fill="#ffc61a"/><path d="M18 31h10M20 36h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="yu-tk__k-label yu-tk__k-label--pill">领券中心</span>
+    </a>
+    <a class="yu-tk__k" href="tejia.html">
+      <span class="yu-tk__k-ico">
+        <svg viewBox="0 0 46 46"><rect x="7" y="14" width="32" height="26" rx="4" fill="#f0350b"/><path d="M16 14a7 7 0 0 1 14 0" fill="none" stroke="#ffd0c6" stroke-width="2.6"/><text x="23" y="33" font-size="12" fill="#fff" text-anchor="middle" font-weight="800">9.9</text></svg>
+      </span>
+      <span class="yu-tk__k-label">9.9包邮</span>
+    </a>
+    <a class="yu-tk__k" href="seckill.html">
+      <span class="yu-tk__k-ico">
+        <svg viewBox="0 0 46 46"><path d="M9 16h28l-2.4 23a3 3 0 0 1-3 2.6H14.4a3 3 0 0 1-3-2.6z" fill="#8a5a2a"/><path d="M9 16h28l-.9 7H9.9z" fill="#b9834a"/><path d="M16 16a7 7 0 0 1 14 0" fill="none" stroke="#d8b184" stroke-width="2.6"/><text x="23" y="33" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">外卖</text></svg>
+      </span>
+      <span class="yu-tk__k-label">今日特价</span>
+    </a>
+    <a class="yu-tk__k" href="tejia.html">
+      <span class="yu-tk__k-ico">
+        <svg viewBox="0 0 46 46"><path d="M9 16h28l-2.4 23a3 3 0 0 1-3 2.6H14.4a3 3 0 0 1-3-2.6z" fill="#f0350b"/><path d="M9 16h28l-.9 7H9.9z" fill="#ff6a45"/><path d="M16 16a7 7 0 0 1 14 0" fill="none" stroke="#ffd0c6" stroke-width="2.6"/><text x="23" y="34" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">1份试</text></svg>
+      </span>
+      <span class="yu-tk__k-label">试用领取</span>
+    </a>
+    <a class="yu-tk__k" href="category.html">
+      <span class="yu-tk__k-ico">
+        <svg viewBox="0 0 46 46"><circle cx="23" cy="26" r="14" fill="#f6202a"/><path d="M12.5 17q-2.4-11 3-10 3.6 1 4.4 8.8zM33.5 17q2.4-11-3-10-3.6 1-4.4 8.8z" fill="#f6202a"/><ellipse cx="23" cy="28" rx="9.6" ry="8.6" fill="#fff"/><circle cx="19.6" cy="25.6" r="1.5" fill="#222"/><circle cx="26.4" cy="25.6" r="1.5" fill="#222"/><ellipse cx="23" cy="30" rx="1.9" ry="1.4" fill="#222"/><path d="M11 14q12-5.4 24 0" stroke="#ffd400" stroke-width="2.4" fill="none"/></svg>
+      </span>
+      <span class="yu-tk__k-label">京东超市</span>
+    </a>
+  </div>
+
+  <!-- ================= 20元外卖金券整点抢 ================= -->
+  <section class="yu-tk__bn">
+    <div class="yu-tk__bn-l">
+      <h2 class="yu-tk__bn-t"><b>20</b>元外卖金券整点抢<i>百万商家通用</i></h2>
+    </div>
+    <div class="yu-tk__time">
+      <em></em>
+      <span>12:00</span><span>14:00</span><span>16:00</span><span>18:00</span><span>20:00</span><span>22:00</span><span>00:00</span>
+    </div>
+    <div class="yu-tk__cou">
+      <b><i>¥</i>13</b>
+      <span>满25可用</span>
+      <em>去使用 &gt;</em>
+    </div>
+  </section>
+
+  <!-- ================= 三张营销卡 ================= -->
+  <div class="yu-tk__p3">
+    <!-- 天天领豆 -->
+    <div class="yu-tk__p yu-tk__p--bean">
+      <div class="yu-tk__p-t">天天领豆</div>
+      <div class="yu-tk__p-d">最高1000京豆</div>
+      <img src="assets/images/tk-beans.svg" alt="京豆">
+      <span class="yu-tk__p-btn">领更多</span>
+    </div>
+    <!-- 服饰美妆 -->
+    <div class="yu-tk__p yu-tk__p--white">
+      <div class="yu-tk__p-t">服饰美妆</div>
+      <div class="yu-tk__p-d">晚8真5折</div>
+      <img src="assets/images/tk-clothes.svg" alt="服饰美妆">
+      <span class="yu-tk__p-btn">立即抢</span>
+      <div class="yu-tk__dots"><i class="is-on"></i><i></i><i></i></div>
+    </div>
+    <!-- 限时加补券 -->
+    <div class="yu-tk__p3c">
+      <div class="yu-tk__p3-hd">限时加补券</div>
+      <span class="yu-tk__all">一键领取</span>
+      <div class="yu-tk__c3">
+        <div class="yu-tk__c">
+          <span class="yu-tk__c-tag">全品类</span>
+          <div class="yu-tk__c-v"><small>¥</small>20</div>
+          <div class="yu-tk__c-t">最高</div>
+          <span class="yu-tk__c-btn">20点抢</span>
+        </div>
+        <div class="yu-tk__c">
+          <span class="yu-tk__c-tag">净水器</span>
+          <div class="yu-tk__c-v">9<small>折</small></div>
+          <div class="yu-tk__c-t">满1元可用</div>
+          <span class="yu-tk__c-btn">立即领取</span>
+        </div>
+        <div class="yu-tk__c">
+          <span class="yu-tk__c-tag">洗衣机</span>
+          <div class="yu-tk__c-v">8.5<small>折</small></div>
+          <div class="yu-tk__c-t">满1元可用</div>
+          <span class="yu-tk__c-btn">立即领取</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 分类 Tab ================= -->
+  <div class="yu-ctab" style="padding:12px 12px 8px" id="yuTkCtab">
+    <span class="yu-ctab__item is-on" style="font-size:17px">推荐</span>
+    <span class="yu-ctab__item" style="font-size:15px">电脑数码</span>
+    <span class="yu-ctab__item" style="font-size:15px">京喜自营</span>
+    <span class="yu-ctab__item" style="font-size:15px">个护清洁</span>
+    <span class="yu-ctab__item" style="font-size:15px;color:#e0812c;font-weight:600">外卖金券</span>
+  </div>
+
+  <!-- ================= 分组 1：3C数码 ================= -->
+  <section class="yu-tk__grp" style="border-top:0">
+    <h3 class="yu-tk__hd">3C数码部分商品可用</h3>
+    <div class="yu-tk__row">
+      <div class="yu-tk__goods">
+        <div class="yu-tk__g">
+          <span class="yu-tk__pic"><img src="assets/images/selfie.svg" alt="直播支架"><i class="yu-tk__note">98%好评</i></span>
+          <span class="yu-tk__price">¥1.9</span>
+        </div>
+        <div class="yu-tk__g">
+          <span class="yu-tk__pic"><img src="assets/images/charger.svg" alt="充电头"></span>
+          <span class="yu-tk__price">¥0.01</span>
+        </div>
+        <div class="yu-tk__g">
+          <span class="yu-tk__pic"><img src="assets/images/tk-powerstrip.svg" alt="插排"></span>
+          <span class="yu-tk__price">¥0.18</span>
+        </div>
+      </div>
+      <div class="yu-tk__cc">
+        <b><small>¥</small>10</b>
+        <span>满10.01可用</span>
+        <em>立即领取</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 分组 2：3C配件 ================= -->
+  <section class="yu-tk__grp">
+    <h3 class="yu-tk__hd">3C配件部分商品可用</h3>
+    <div class="yu-tk__row">
+      <div class="yu-tk__goods">
+        <div class="yu-tk__g">
+          <span class="yu-tk__pic"><img src="assets/images/stand.svg" alt="平板支架"></span>
+          <span class="yu-tk__price">¥8.03</span>
+        </div>
+        <div class="yu-tk__g">
+          <span class="yu-tk__pic"><img src="assets/images/holder.svg" alt="手机支架"></span>
+          <span class="yu-tk__price">¥3.35</span>
+        </div>
+        <div class="yu-tk__g">
+          <span class="yu-tk__pic"><img src="assets/images/cable.svg" alt="数据线"></span>
+          <span class="yu-tk__price">¥2.56</span>
+        </div>
+      </div>
+      <div class="yu-tk__cc">
+        <b>9<small>折</small></b>
+        <span>满1可用</span>
+        <em>立即领取</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 分组 3：个人护理 ================= -->
+  <section class="yu-tk__grp">
+    <h3 class="yu-tk__hd"><span class="yu-tk__vip">学生会员</span>个人护理部分商品可用</h3>
+    <div class="yu-tk__row">
+      <div class="yu-tk__goods">
+        <div class="yu-tk__g">
+          <span class="yu-tk__pic"><img src="assets/images/cleanser.svg" alt="洗面奶"></span>
+          <span class="yu-tk__price">¥5.1</span>
+        </div>
+        <div class="yu-tk__g">
+          <span class="yu-tk__pic"><img src="assets/images/pad.svg" alt="卫生巾"></span>
+          <span class="yu-tk__price">¥9.9</span>
+        </div>
+        <div class="yu-tk__g">
+          <span class="yu-tk__pic"><img src="assets/images/wipes.svg" alt="湿巾"></span>
+          <span class="yu-tk__price">¥6.9</span>
+        </div>
+      </div>
+      <div class="yu-tk__cc">
+        <b><small>¥</small>5</b>
+        <span>满5.1可用</span>
+        <em>立即领取</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 底部导航（本页 4 项） ================= -->
+  <div class="yu-tabbar">
+    <div class="yu-tabbar__item" data-tab="home">
+      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_home_off.png" alt=""><img class="yu-ico-on" src="assets/images/tab_home.png" alt=""></span>
+      <span>首页</span>
+    </div>
+    <div class="yu-tabbar__item" data-tab="explore">
+      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_explore.png" alt=""><img class="yu-ico-on" src="assets/images/tab_explore_on.png" alt=""></span>
+      <span>逛</span>
+    </div>
+    <div class="yu-tabbar__item" data-tab="message">
+      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_message.png" alt=""><img class="yu-ico-on" src="assets/images/tab_message_on.png" alt=""></span>
+      <span>消息</span>
+    </div>
+    <div class="yu-tabbar__item" data-tab="cart">
+      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_cart.png" alt=""><img class="yu-ico-on" src="assets/images/tab_cart_on.png" alt=""></span>
+      <span>购物车</span>
+    </div>
+    <div class="yu-tabbar__item" data-tab="mine">
+      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_mine.png" alt=""><img class="yu-ico-on" src="assets/images/tab_mine_on.png" alt=""></span>
+      <span>我的</span>
+    </div>
+  </div>
+
+  <!-- 我的券浮层 -->
+  <div class="yu-tk__mine" data-coupon="我的券">
+    <i>券</i><span>我的券</span>
+  </div>
+
+  <!-- 底部小券（简化） -->
+  <div class="yu-tk__milk" data-coupon="蒙牛牛奶券">
+    <img src="assets/images/tk-milk.svg" alt="蒙牛牛奶券">
+    <div><b>蒙牛牛奶券</b><em>满39减10</em></div>
+  </div>
+
+  <!-- 吉祥物 -->
+  
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+/* 特价频道页交互：搜索跳转、领券提示、分类 tab、返回顶部、底部导航 */
+(function () {
+  document.getElementById('yuTkSearch').addEventListener('click', function () {
+    location.href = 'search.html?kw=' + encodeURIComponent('桔子姑娘抽纸巾');
+  });
+
+  /* 领券（事件委托） */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-coupon], .yu-tk__cc em, .yu-tk__c-btn, .yu-tk__all, .yu-tk__cou');
+    if (btn) {
+      e.preventDefault();
+      var name = btn.getAttribute('data-coupon') || btn.textContent.trim();
+      yuToast('已领取「' + (name || '优惠券') + '」');
+    }
+  });
+
+  /* 分类 tab */
+  var tabs = document.querySelectorAll('#yuTkCtab .yu-ctab__item');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.remove('is-on'); });
+      t.classList.add('is-on');
+      yuToast('切换到「' + t.textContent.trim() + '」');
+    });
+  });
+
+  initBacktop(window, 300);
+  initTabbar('home');
+})();
+</script>
+</body>
+</html>

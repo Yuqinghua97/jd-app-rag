@@ -1,0 +1,62 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": [
+    {
+      "id": 101,
+      "title": "【日本NO.1】湿疹膏 30g",
+      "img": "medicine",
+      "tags": ["7天价保", "7天无理由退货", "上门换新"],
+      "price": 9.9,
+      "discount": "1.27折",
+      "origin": 78,
+      "progress": 36,
+      "sales": "回头客2千",
+      "shop": "榛原制药个人护理京东",
+      "exclusive": true,
+      "self": true
+    },
+    {
+      "id": 102,
+      "title": "欧莱雅 面膜 体验装2片",
+      "img": "mask",
+      "tags": ["7天价保", "7天无理由退货", "闪电退款"],
+      "price": 8.9,
+      "discount": "4.48折",
+      "origin": 19.9,
+      "progress": 74,
+      "sales": "回头客10万+",
+      "shop": "欧莱雅京东自营官方旗舰店",
+      "exclusive": true,
+      "self": true
+    },
+    {
+      "id": 103,
+      "title": "维达 迷你抽纸 超韧手帕纸",
+      "img": "tissue-vinda",
+      "tags": ["包邮", "买贵双倍赔", "7天价保"],
+      "price": 1.98,
+      "discount": "90天最低价",
+      "origin": 3.9,
+      "progress": 37,
+      "sales": "已售5万+",
+      "shop": "维达京东自营旗舰店",
+      "exclusive": false,
+      "self": true
+    },
+    {
+      "id": 104,
+      "title": "清风 抽纸 4层320张*4包",
+      "img": "tissue-qingfeng",
+      "tags": ["包邮", "买贵双倍赔", "7天价保"],
+      "price": 9.9,
+      "discount": "5.9折",
+      "origin": 16.9,
+      "progress": 52,
+      "sales": "已售8万+",
+      "shop": "清风京东自营旗舰店",
+      "exclusive": false,
+      "self": true
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "code": 0,
+  "message": "ok",
+  "data": [
+    {
+      "id": 1,
+      "title": "桔子姑娘大包抽纸5层加厚 母婴适用纸巾 面巾纸",
+      "price": 3.29,
+      "origin": 6.58,
+      "sales": "8万+",
+      "img": "tissue",
+      "tag": "买贵双倍赔",
+      "shop": "桔子姑娘旗舰店",
+      "cat": "家居日用"
+    },
+    {
+      "id": 2,
+      "title": "心相印 茶语丝享抽纸 3层压花 130抽*3包",
+      "price": 5.98,
+      "origin": 7.98,
+      "sales": "20万+",
+      "img": "tissue-green",
+      "tag": "满29减5",
+      "shop": "心相印京东自营旗舰店",
+      "cat": "家居日用"
+    },
+    {
+      "id": 3,
+      "title": "卡诗黑钻精油 修护受损发质 30ml 法国原装",
+      "price": 119.9,
+      "origin": 199,
+      "sales": "2万+",
+      "img": "kerastase",
+      "tag": "国家补贴",
+      "shop": "卡诗官方旗舰店",
+      "cat": "美妆护肤"
+    },
+    {
+      "id": 4,
+      "title": "南孚电池 7号 2粒装 聚能环5代 AAA/LR03",
+      "price": 9.9,
+      "origin": 12.9,
+      "sales": "50万+",
+      "img": "battery",
+      "tag": "秒杀",
+      "shop": "南孚电池京东自营店",
+      "cat": "家居日用"
+    },
+    {
+      "id": 5,
+      "title": "绿谷纸巾 三层厚实面巾纸 学生宿舍必备 24包",
+      "price": 14.9,
+      "origin": 21.9,
+      "sales": "3万+",
+      "img": "tissue-green",
+      "tag": "1元特价",
+      "shop": "绿谷纸品旗舰店",
+      "cat": "家居日用"
+    },
+    {
+      "id": 6,
+      "title": "罗森 关东煮 章鱼烧 35g/个 即食零食",
+      "price": 3.9,
+      "origin": 5.9,
+      "sales": "1万+",
+      "img": "food",
+      "tag": "秒送",
+      "shop": "罗森便利店",
+      "cat": "食品生鲜"
+    },
+    {
+      "id": 7,
+      "title": "海飞丝 去屑洗发水 持久去屑 750ml 家庭装",
+      "price": 26.6,
+      "origin": 39.9,
+      "sales": "10万+",
+      "img": "shampoo",
+      "tag": "超级补贴",
+      "shop": "海飞丝京东自营旗舰店",
+      "cat": "美妆护肤"
+    },
+    {
+      "id": 8,
+      "title": "Kérastase 卡诗 黑钻奥丽顺柔液 修护精华",
+      "price": 149,
+      "origin": 219,
+      "sales": "1万+",
+      "img": "kerastase",
+      "tag": "直播低价",
+      "shop": "京东国际",
+      "cat": "美妆护肤"
+    }
+  ]
+}
