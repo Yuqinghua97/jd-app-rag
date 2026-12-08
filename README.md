@@ -227,3 +227,17 @@ git push -u origin main  # 推送到远程（按需执行）
 | 页面截图 | `docs/screenshots/stage3-*.png` | 首页 / 列表 / 详情 / 登录 / 注册 / 个人中心 + 原型稿，共 7 张 |
 
 **本阶段完成情况**：原 `category.html`、`mine.html` 已按任务书重命名为 `list.html`、`profile.html` 并全局替换引用；列表页 Flex 分栏 + Grid 三列，接入 `page/size/total` 分页；详情页通过 `detail.html?id=` 读取 URL 参数调接口；静态资源 39 个本地图片、0 个外链；JavaScript 交互效果 10 个、CSS/Canvas 动画 6 处（详见阶段 3 报告第六节）。
+
+## 十二、阶段 4 交付物（后台管理系统与数据交互）
+
+| 交付物 | 文件 / 位置 | 说明 |
+|--------|-------------|------|
+| 阶段 4 报告 | `docs/stage4-report.md` | 登录注册、鉴权拦截、3 实体 CRUD、仪表盘、验收自查 |
+| 登录 / 注册页 | `frontend/login.html`、`register.html` | 正则校验（用户名/密码/手机号/协议），token 存 localStorage，scrypt 密码加密 |
+| 认证接口 | `backend/routes/auth.js` | register / login / me / logout，token 存 `yu_tokens` |
+| 后台鉴权 | `backend/utils/auth.js`、`frontend/assets/js/app.js` | `authRequired`/`adminRequired` 返回 401/403；`yuApi` 全局 401 拦截并跳转登录页 |
+| 后台管理页 | `frontend/admin.html` | 仪表盘 + 商品/分类/用户三实体列表、搜索、分页、新增、编辑、删除 |
+| 统计接口 | `GET /api/admin/overview` | 商品/分类/用户/订单/销售额、近 7 日订单、分类分布，均为数据库真实统计 |
+| 操作截图 | `docs/screenshots/stage4-*.png` | 401 响应、鉴权跳转、仪表盘、三实体列表、新增/编辑/删除成功，共 10 张 |
+
+**本阶段完成情况**：后台页面加载即校验 token 与管理员角色；管理接口统一 `Bearer` 鉴权，未登录返回 HTTP 401；前端 `yuApi` 对 401 做统一拦截并携带 `redirect` 返回来源页；商品/分类/用户三实体均支持列表、搜索、分页与增删改，字段覆盖前台列表与详情内容；仪表盘柱状图与分类分布数据全部来自 `/api/admin/overview`，未写死任何数值。
