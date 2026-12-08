@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "京东APP仿站 - 阶段2 接口集合",
+    "description": "作者：于清华 学号：24002120419。先启动后端（npm start），再导入本集合逐个发送请求；登录后 token 自动写入集合变量。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8325" },
+    { "key": "token", "value": "" },
+    { "key": "productId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "前台接口",
+      "item": [
+        {
+          "name": "商品列表（分页）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/products/list?page=1&size=10", "host": ["{{baseUrl}}"], "path": ["api", "products", "list"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "10" }] }
+          }
+        },
+        {
+          "name": "商品详情（按 id）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/products/detail?id=3", "host": ["{{baseUrl}}"], "path": ["api", "products", "detail"], "query": [{ "key": "id", "value": "3" }] }
+          }
+        },
+        {
+          "name": "商品搜索（关键词 + 分页）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/products/search?kw={{kw}}&page=1&size=5", "host": ["{{baseUrl}}"], "path": ["api", "products", "search"], "query": [{ "key": "kw", "value": "纸" }, { "key": "page", "value": "1" }, { "key": "size", "value": "5" }] }
+          }
+        },
+        {
+          "name": "分类列表",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/categories/list", "host": ["{{baseUrl}}"], "path": ["api", "categories", "list"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "认证与鉴权",
+      "item": [
+        {
+          "name": "管理员登录（自动保存 token）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["var d = pm.response.json();", "if (d.code === 0) { pm.collectionVariables.set('token', d.data.token); }", "pm.test('登录成功', function () { pm.expect(d.code).to.eql(0); });"]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"account\": \"admin\",\n  \"password\": \"admin123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "当前登录用户",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+          }
+        },
+        {
+          "name": "未登录访问后台（应 401）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/admin/overview", "host": ["{{baseUrl}}"], "path": ["api", "admin", "overview"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "后台管理（需 token）",
+      "item": [
+        {
+          "name": "仪表盘统计",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/overview", "host": ["{{baseUrl}}"], "path": ["api", "admin", "overview"] }
+          }
+        },
+        {
+          "name": "后台商品列表（搜索 + 分页）",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/products?page=1&size=10&kw=纸", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "10" }, { "key": "kw", "value": "纸" }] }
+          }
+        },
+        {
+          "name": "新增商品",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"接口测试临时商品\",\n  \"price\": 9.9,\n  \"origin\": 19.9,\n  \"categoryId\": 1,\n  \"stock\": 10,\n  \"description\": \"Postman 测试\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/admin/products", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products"] }
+          }
+        },
+        {
+          "name": "修改商品 PUT /:id",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"接口测试临时商品（已修改）\",\n  \"price\": 19.9,\n  \"categoryId\": 1,\n  \"stock\": 20\n}" },
+            "url": { "raw": "{{baseUrl}}/api/admin/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products", "{{productId}}"] }
+          }
+        },
+        {
+          "name": "删除商品 DELETE /:id",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products", "{{productId}}"] }
+          }
+        }
+      ]
+    }
+  ]
+}

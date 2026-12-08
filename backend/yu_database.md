@@ -22,6 +22,27 @@
 | yu_kb_documents | 知识库文档 | name、type、size、chunk_count、status |
 | yu_kb_chunks | 知识库片段与向量 | doc_id、chunk_index、content、embedding(JSON 1024 维) |
 
+### 1.1 实体关系（ER）
+
+```mermaid
+erDiagram
+    yu_categories ||--o{ yu_products : "分类包含商品"
+    yu_users ||--o{ yu_tokens : "用户持有登录令牌"
+    yu_users ||--o{ yu_orders : "用户下单"
+    yu_products ||--o{ yu_orders : "商品被下单"
+    yu_sessions ||--o{ yu_messages : "会话包含消息"
+    yu_kb_documents ||--o{ yu_kb_chunks : "文档切分为片段"
+```
+
+| 关系 | 主表.主键 | 从表.外键 | 说明 |
+|------|-----------|-----------|------|
+| 分类 → 商品 | yu_categories.id | yu_products.category_id | 一个分类对应多件商品，删除分类前需先清空商品 |
+| 用户 → 令牌 | yu_users.id | yu_tokens.user_id | 一个用户可多次登录，退出时删除对应 token |
+| 用户 → 订单 | yu_users.id | yu_orders.user_id | 订单归属用户，用于仪表盘统计 |
+| 商品 → 订单 | yu_products.id | yu_orders.product_id | 订单记录商品、数量与金额 |
+| 会话 → 消息 | yu_sessions.id | yu_messages.session_id | 一次 AI 会话包含多条用户/助手消息 |
+| 文档 → 片段 | yu_kb_documents.id | yu_kb_chunks.doc_id | 一个知识库文档切分为多个向量片段 |
+
 ---
 
 ## 2. 建表 SQL（SQLite，可直接重建）
@@ -204,3 +225,17 @@ SELECT name, chunk_count FROM yu_kb_documents;
 
 数据库文件位置：`backend/data/jd.sqlite`（WAL 模式会生成 `jd.sqlite-wal`、`jd.sqlite-shm`）。
 密码安全：`yu_users` 仅保存 `scrypt(password, salt)` 的十六进制哈希与随机盐，不保存明文。
+
+---
+
+## 5. 建表 SQL 导出（路径 A 要求）
+
+实际数据库建表语句由脚本从运行库导出，确保文档与真实结构一致：
+
+| 项目 | 说明 |
+|------|------|
+| 导出脚本 | `backend/scripts/export-schema.js` |
+| 导出文件 | `backend/schema.sql`（9 张 `yu_` 表的完整 `CREATE TABLE` 语句） |
+| 重新导出 | `cd backend && node scripts/export-schema.js` |
+
+导出的 `backend/schema.sql` 可直接执行以重建全部表结构，可用于课程检查或迁移到 MySQL（按第 2 节末尾的差异说明改写自增与时间类型）。

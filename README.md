@@ -195,3 +195,18 @@ git push -u origin main  # 推送到远程（按需执行）
 ```
 
 > 根目录 `.gitignore` 已排除 `node_modules/`、`.env`、`backend/data/`（SQLite 运行时文件）、`uploads/` 与日志，确保密钥与运行时数据不入库。
+
+## 十、阶段 2 交付物（数据与接口设计）
+
+| 交付物 | 文件 / 位置 | 说明 |
+|--------|-------------|------|
+| 数据库文档 | `backend/yu_database.md` | 9 个实体、字段、主键、外键关联与 ER 图、每表测试数据 |
+| 建表 SQL（导出） | `backend/schema.sql` | 由 `backend/scripts/export-schema.js` 从真实 SQLite 库导出 |
+| 接口文档 | `backend/yu_interface.md` | 列表/详情/搜索/登录/注册/后台 CRUD/统计，含请求与响应示例 |
+| 接口测试脚本 | `backend/scripts/api-test.js` | 自动逐个调用 17 个用例，校验状态码与统一响应 |
+| 测试结果数据 | `backend/scripts/api-test-result.json` | 每个用例的请求、响应、通过标记 |
+| 测试报告 | `docs/api-test-report.html` | 可视化报告（另含 3 个分节页，便于截图） |
+| 接口测试截图 | `docs/screenshots/api-test-1-front.png` 等 3 张 | 前台接口 / 认证鉴权 / 后台 CRUD |
+| Postman 集合 | `backend/postman_collection.json` | 可导入 Postman / Apifox 复测 |
+
+**验收口径**：实体 9 个（≥3）；接口 20+ 个（≥5），必含列表、详情、搜索；后台增删改查全部要求 `Authorization: Bearer` 登录且管理员角色；统一响应 `{ code, message, data }`，401/403 为 HTTP 状态码。

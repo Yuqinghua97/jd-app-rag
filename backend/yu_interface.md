@@ -1,9 +1,20 @@
 # 接口清单 — 京东仿站 RAG 知识库问答后端
 
 > 作者：于清华　学号：24002120419
-> 统一前缀：`/api`　统一响应：`{ "code": 0, "msg": "ok", "message": "ok", "data": {} }`（code=0 成功，非 0 失败）
+> 统一前缀：`/api`　统一响应：`{ "code": 0, "message": "ok", "data": {} }`（`msg` 与 `message` 同值，兼容两种读法；code=0 成功，非 0 失败）
 > 后端端口：8325　数据库：SQLite（`backend/data/jd.sqlite`，路径 A 真实数据库）
-> 需要登录的接口请携带请求头：`Authorization: Bearer <token>`
+> 需要登录的接口请携带请求头：`Authorization: Bearer <token>`，未登录返回 HTTP 401，非管理员返回 HTTP 403
+> 接口测试：`node backend/scripts/api-test.js`，结果见 `docs/api-test-report.html` 与 `docs/screenshots/`；可直接导入 `backend/postman_collection.json` 在 Postman / Apifox 复测
+
+**未登录响应示例（HTTP 401）**
+```json
+{ "code": 401, "message": "未登录或登录状态已过期", "msg": "未登录或登录状态已过期", "data": null }
+```
+
+**无权限响应示例（HTTP 403）**
+```json
+{ "code": 403, "message": "无后台管理权限", "msg": "无后台管理权限", "data": null }
+```
 
 ---
 
