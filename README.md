@@ -50,16 +50,18 @@ AI 部分采用**前后端分离**架构：Node.js + Express 中间层屏蔽 API
 ├── frontend/              # 前端页面（后端 express.static 托管）
 │   ├── index.html         # 首页（悬浮 AI 小球）
 │   ├── detail.html        # 商品详情（悬浮 AI 小球）
-│   ├── list.html      # 分类（悬浮 AI 小球）
+│   ├── list.html          # 分类列表（Flex + Grid，悬浮 AI 小球）
 │   ├── search.html        # 搜索（悬浮 AI 小球）
-│   ├── profile.html          # 我的（悬浮 AI 小球）
+│   ├── profile.html       # 个人中心（悬浮 AI 小球）
 │   ├── cart.html          # 购物车（悬浮 AI 小球）
 │   ├── knowledge.html     # ★ 知识库管理（上传/列表/删除，RAG 必做）
 │   ├── assets/
 │   │   ├── css/yuqinghua.css  # 全站唯一公共样式（姓名全拼命名）
 │   │   ├── js/app.js
 │   │   ├── js/ai-widget.js # ★ 悬浮可拖动 AI 客服挂件
-│   │   └── js/knowledge.js
+│   │   ├── js/knowledge.js
+│   │   ├── images/         # 本地 SVG/PNG 图标与插画（无外链）
+│   │   └── fonts/          # 字体目录（系统本地字体栈）
 │   └── data/               # 商品/分类/购物车等 JSON
 ├── backend/                # 后端中间层
 │   ├── server.js           # 入口：托管前端 + /api 路由 + 日志
@@ -67,6 +69,7 @@ AI 部分采用**前后端分离**架构：Node.js + Express 中间层屏蔽 API
 │   ├── config/ routes/ services/ db/ store/ utils/
 │   ├── yu_interface.md     # 接口清单
 │   └── yu_database.md      # 数据库设计（SQLite 建表 + 每表测试数据）
+├── docs/                   # 阶段报告、原型稿与截图
 ├── agents.md               # 开发约定
 ├── yuqinghua_prompt.md     # 提示词工程记录
 └── README.md
