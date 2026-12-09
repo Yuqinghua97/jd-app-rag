@@ -49,6 +49,8 @@ body{background:#f0f2f5}
 .yu-admin__btn--plain{background:#fff;color:#1890ff;border:1px solid #91caff}
 .yu-admin__btn--del{background:#ff4d4f}
 .yu-admin__btn--sm{padding:4px 9px;font-size:12px}
+.yu-admin__tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.yu-admin__tablewrap .yu-admin__table{min-width:600px}
 .yu-admin__table{width:100%;border-collapse:collapse;font-size:13px}
 .yu-admin__table th{background:#fafafa;text-align:left;padding:10px 12px;color:#666;font-weight:600;border-bottom:1px solid #eee;white-space:nowrap}
 .yu-admin__table td{padding:10px 12px;border-bottom:1px solid #f2f2f2;color:#444;vertical-align:middle}
@@ -89,6 +91,14 @@ body{background:#f0f2f5}
   .yu-admin__cards{grid-template-columns:repeat(2,1fr)}
   .yu-admin__logout{display:none}
 }
+@media(max-width:640px){
+  .yu-admin__content{padding:12px}
+  .yu-admin__top{padding:0 14px}
+  .yu-admin__tools input{width:150px}
+}
+@media(max-width:480px){
+  .yu-admin__cards{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -128,10 +138,12 @@ body{background:#f0f2f5}
 
         <div class="yu-admin__panel">
           <div class="yu-admin__panel-hd"><h2>分类商品分布<span class="yu-sub">真实统计：各分类商品数量</span></h2></div>
-          <table class="yu-admin__table">
-            <thead><tr><th>分类</th><th>商品数量</th><th>占比</th></tr></thead>
-            <tbody id="yuCatDist"></tbody>
-          </table>
+          <div class="yu-admin__tablewrap">
+            <table class="yu-admin__table">
+              <thead><tr><th>分类</th><th>商品数量</th><th>占比</th></tr></thead>
+              <tbody id="yuCatDist"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -146,10 +158,12 @@ body{background:#f0f2f5}
               <button class="yu-admin__btn" id="yuProductAdd">+ 新增商品</button>
             </div>
           </div>
-          <table class="yu-admin__table">
-            <thead><tr><th>ID</th><th>商品</th><th>分类</th><th>价格</th><th>销量</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
-            <tbody id="yuProductTable"></tbody>
-          </table>
+          <div class="yu-admin__tablewrap">
+            <table class="yu-admin__table">
+              <thead><tr><th>ID</th><th>商品</th><th>分类</th><th>价格</th><th>销量</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody id="yuProductTable"></tbody>
+            </table>
+          </div>
           <div class="yu-admin__pager" id="yuProductPager"></div>
         </div>
       </section>
@@ -165,10 +179,12 @@ body{background:#f0f2f5}
               <button class="yu-admin__btn" id="yuCatAdd">+ 新增分类</button>
             </div>
           </div>
-          <table class="yu-admin__table">
-            <thead><tr><th>ID</th><th>名称</th><th>图标</th><th>描述</th><th>商品数</th><th>排序</th><th>操作</th></tr></thead>
-            <tbody id="yuCatTable"></tbody>
-          </table>
+          <div class="yu-admin__tablewrap">
+            <table class="yu-admin__table">
+              <thead><tr><th>ID</th><th>名称</th><th>图标</th><th>描述</th><th>商品数</th><th>排序</th><th>操作</th></tr></thead>
+              <tbody id="yuCatTable"></tbody>
+            </table>
+          </div>
           <div class="yu-admin__pager" id="yuCatPager"></div>
         </div>
       </section>
@@ -184,10 +200,12 @@ body{background:#f0f2f5}
               <button class="yu-admin__btn" id="yuUserAdd">+ 新增用户</button>
             </div>
           </div>
-          <table class="yu-admin__table">
-            <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>
-            <tbody id="yuUserTable"></tbody>
-          </table>
+          <div class="yu-admin__tablewrap">
+            <table class="yu-admin__table">
+              <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>
+              <tbody id="yuUserTable"></tbody>
+            </table>
+          </div>
           <div class="yu-admin__pager" id="yuUserPager"></div>
         </div>
       </section>
