@@ -1,89 +1,89 @@
 <!DOCTYPE html>
-<!-- 学号：24002120419　姓名：于清华　时间：2026-12-08　京东APP仿站 - 知识库管理（RAG 文件上传模块） -->
+<!-- 姓名：于清华 | 学号：24002120419 | 时间：2026-12-09 | 大模型：Kimi-K3.1-Pro -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>知识库管理 · 于清华 24002120419</title>
-<link rel="stylesheet" href="assets/css/yuqinghua.css">
+<link rel="stylesheet" href="css/yuqinghua.css">
 <style>
 /* ===== 知识库管理页专用样式（均以 yu_ 开头） ===== */
-.yu-kb{background:#f4f4f4;min-height:100vh}
-.yu-kb__bar{display:flex;align-items:center;height:44px;padding:0 12px;background:linear-gradient(135deg,#ff5a3c,#e1251b);color:#fff;position:sticky;top:0;z-index:10}
-.yu-kb__bar a{color:#fff;font-size:20px;text-decoration:none;line-height:1}
-.yu-kb__bar b{flex:1;text-align:center;font-size:16px}
-.yu-kb__stats{display:flex;gap:8px;padding:10px 12px}
-.yu-kb__stat{flex:1;background:#fff;border-radius:10px;padding:12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.yu-kb__stat b{display:block;font-size:22px;color:var(--yu-red);line-height:1.1}
-.yu-kb__stat span{font-size:11px;color:#999}
+.yqh_kb{background:#f4f4f4;min-height:100vh}
+.yqh_kb__bar{display:flex;align-items:center;height:44px;padding:0 12px;background:linear-gradient(135deg,#ff5a3c,#e1251b);color:#fff;position:sticky;top:0;z-index:10}
+.yqh_kb__bar a{color:#fff;font-size:20px;text-decoration:none;line-height:1}
+.yqh_kb__bar b{flex:1;text-align:center;font-size:16px}
+.yqh_kb__stats{display:flex;gap:8px;padding:10px 12px}
+.yqh_kb__stat{flex:1;background:#fff;border-radius:10px;padding:12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.yqh_kb__stat b{display:block;font-size:22px;color:var(--yqh_red);line-height:1.1}
+.yqh_kb__stat span{font-size:11px;color:#999}
 
-.yu-kb__card{margin:0 12px 12px;background:#fff;border-radius:12px;padding:14px}
-.yu-kb__card h3{font-size:14px;color:#333;margin-bottom:10px;display:flex;align-items:center;gap:5px}
-.yu-kb__card h3::before{content:"";width:3px;height:13px;background:var(--yu-red);border-radius:2px}
+.yqh_kb__card{margin:0 12px 12px;background:#fff;border-radius:12px;padding:14px}
+.yqh_kb__card h3{font-size:14px;color:#333;margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.yqh_kb__card h3::before{content:"";width:3px;height:13px;background:var(--yqh_red);border-radius:2px}
 
-.yu-kb__drop{border:1.5px dashed #d8d8d8;border-radius:10px;padding:22px 10px;text-align:center;background:#fafafa;transition:.2s}
-.yu-kb__drop.is-over{border-color:var(--yu-red);background:#fff5f3}
-.yu-kb__drop svg{width:34px;height:34px;fill:var(--yu-red);opacity:.8}
-.yu-kb__drop p{font-size:12px;color:#888;margin-top:6px}
-.yu-kb__drop b{color:var(--yu-red)}
-.yu-kb__fileinput{display:none}
+.yqh_kb__drop{border:1.5px dashed #d8d8d8;border-radius:10px;padding:22px 10px;text-align:center;background:#fafafa;transition:.2s}
+.yqh_kb__drop.yqh_is-over{border-color:var(--yqh_red);background:#fff5f3}
+.yqh_kb__drop svg{width:34px;height:34px;fill:var(--yqh_red);opacity:.8}
+.yqh_kb__drop p{font-size:12px;color:#888;margin-top:6px}
+.yqh_kb__drop b{color:var(--yqh_red)}
+.yqh_kb__fileinput{display:none}
 
-.yu-kb__progress{margin-top:10px;height:6px;background:#eee;border-radius:3px;overflow:hidden;display:none}
-.yu-kb__progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a5b,#e1251b);transition:width .2s}
-.yu-kb__progresstxt{font-size:11px;color:#999;margin-top:4px}
+.yqh_kb__progress{margin-top:10px;height:6px;background:#eee;border-radius:3px;overflow:hidden;display:none}
+.yqh_kb__progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a5b,#e1251b);transition:width .2s}
+.yqh_kb__progresstxt{font-size:11px;color:#999;margin-top:4px}
 
-.yu-kb__list{display:flex;flex-direction:column;gap:8px}
-.yu-kb__row{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #f0f0f0;border-radius:10px;background:#fff}
-.yu-kb__ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:700;color:#fff}
-.yu-kb__ico--pdf{background:#e1251b}
-.yu-kb__ico--txt{background:#3b82f6}
-.yu-kb__ico--md{background:#49b344}
-.yu-kb__main{flex:1;min-width:0}
-.yu-kb__name{font-size:13px;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.yu-kb__meta{font-size:10px;color:#999;margin-top:2px}
-.yu-kb__del{background:#fff0ef;color:#e1251b;border:1px solid #ffd6d1;border-radius:7px;font-size:11px;padding:4px 9px;flex-shrink:0}
-.yu-kb__empty{text-align:center;color:#bbb;font-size:12px;padding:24px 0}
-.yu-kb__tip{font-size:11px;color:#999;line-height:1.6;background:#fffbe6;border:1px solid #ffe9a8;border-radius:8px;padding:8px 10px;margin:0 12px 14px}
+.yqh_kb__list{display:flex;flex-direction:column;gap:8px}
+.yqh_kb__row{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #f0f0f0;border-radius:10px;background:#fff}
+.yqh_kb__ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;font-weight:700;color:#fff}
+.yqh_kb__ico--pdf{background:#e1251b}
+.yqh_kb__ico--txt{background:#3b82f6}
+.yqh_kb__ico--md{background:#49b344}
+.yqh_kb__main{flex:1;min-width:0}
+.yqh_kb__name{font-size:13px;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yqh_kb__meta{font-size:10px;color:#999;margin-top:2px}
+.yqh_kb__del{background:#fff0ef;color:#e1251b;border:1px solid #ffd6d1;border-radius:7px;font-size:11px;padding:4px 9px;flex-shrink:0}
+.yqh_kb__empty{text-align:center;color:#bbb;font-size:12px;padding:24px 0}
+.yqh_kb__tip{font-size:11px;color:#999;line-height:1.6;background:#fffbe6;border:1px solid #ffe9a8;border-radius:8px;padding:8px 10px;margin:0 12px 14px}
 </style>
 </head>
 <body>
-<div class="yu-phone yu-kb">
+<div class="yqh_phone yqh_kb">
 
-  <div class="yu-kb__bar">
+  <div class="yqh_kb__bar">
     <a href="index.html">‹</a>
     <b>知识库管理</b>
     <span style="width:20px"></span>
   </div>
 
-  <div class="yu-kb__stats">
-    <div class="yu-kb__stat"><b id="yuKbDocCount">0</b><span>知识库文档</span></div>
-    <div class="yu-kb__stat"><b id="yuKbChunkCount">0</b><span>文本片段</span></div>
+  <div class="yqh_kb__stats">
+    <div class="yqh_kb__stat"><b id="yuKbDocCount">0</b><span>知识库文档</span></div>
+    <div class="yqh_kb__stat"><b id="yuKbChunkCount">0</b><span>文本片段</span></div>
   </div>
 
-  <div class="yu-kb__card">
+  <div class="yqh_kb__card">
     <h3>上传知识文件</h3>
-    <div class="yu-kb__drop" id="yuKbDrop">
+    <div class="yqh_kb__drop" id="yuKbDrop">
       <svg viewBox="0 0 24 24"><path d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 11h2v5h10v-5h2v7H5v-7z"/></svg>
       <p>点击选择或拖拽文件到此处<br>支持 <b>TXT / MD / PDF</b>，单文件最大 20MB</p>
-      <input type="file" class="yu-kb__fileinput" id="yuKbFile" accept=".txt,.md,.pdf,text/plain,application/pdf">
+      <input type="file" class="yqh_kb__fileinput" id="yuKbFile" accept=".txt,.md,.pdf,text/plain,application/pdf">
     </div>
-    <div class="yu-kb__progress" id="yuKbProgress"><i id="yuKbProgressBar"></i></div>
-    <div class="yu-kb__progresstxt" id="yuKbProgressTxt"></div>
+    <div class="yqh_kb__progress" id="yuKbProgress"><i id="yuKbProgressBar"></i></div>
+    <div class="yqh_kb__progresstxt" id="yuKbProgressTxt"></div>
   </div>
 
-  <div class="yu-kb__card">
+  <div class="yqh_kb__card">
     <h3>文档列表</h3>
-    <div class="yu-kb__list" id="yuKbList"><div class="yu-kb__empty">暂无文档，上传后 AI 即可基于知识库问答</div></div>
+    <div class="yqh_kb__list" id="yuKbList"><div class="yqh_kb__empty">暂无文档，上传后 AI 即可基于知识库问答</div></div>
   </div>
 
-  <div class="yu-kb__tip">
+  <div class="yqh_kb__tip">
     提示：上传完成后，打开首页 / 商品详情 / 分类 / 搜索 / 我的 / 购物车等页面，<br>
     点击右下角可拖动的红色 <b>AI 小球</b>，即可基于本知识库进行问答。
   </div>
 
 </div>
 
-<script src="assets/js/app.js"></script>
-<script src="assets/js/knowledge.js"></script>
+<script src="js/app.js"></script>
+<script src="js/knowledge.js"></script>
 </body>
 </html>

@@ -1,89 +1,100 @@
-/* ==============================================================================
-   京东 APP 仿站 —— 后端模块 backend/store/fileStore.js
-   作者：于清华   学号：24002120419   时间：2026-12-08
-   ============================================================================== */
-
-/* 存储层（路径 A：SQLite 真实数据库）
- * 会话 / 消息 / 知识库文档 / 向量块 全部持久化到 backend/data/jd.sqlite
- * 表结构见根目录 24002120419-于清华-database.md
+/*
+ * 姓名：于清华 | 学号：24002120419 | 时间：2026-12-09 | 大模型：Kimi-K3.1-Pro
+ * MySQL 存储层：会话、消息、知识库文档和向量块。
  */
-const crypto = require('crypto');
-const { db } = require('../db');
+const yqh_crypto = require('crypto');
+const { db: yqh_db } = require('../db');
 
-function now() { return new Date().toISOString(); }
-function uid() { return crypto.randomUUID(); }
+function yqh_now() { return new Date(); }
+function yqh_uid() { return yqh_crypto.randomUUID(); }
 
-/* ---------- 会话 sessions ---------- */
-function listSessions() {
-  return db.prepare('SELECT id, title, created_at AS createdAt, updated_at AS updatedAt FROM yu_sessions ORDER BY updated_at DESC').all();
+async function yqh_listSessions() {
+  return yqh_db.prepare(`SELECT yqh_id AS id, yqh_title AS title, yqh_created_at AS createdAt,
+    yqh_updated_at AS updatedAt FROM yqh_sessions ORDER BY yqh_updated_at DESC`).all();
 }
-function getSession(id) {
-  return db.prepare('SELECT id, title, created_at AS createdAt, updated_at AS updatedAt FROM yu_sessions WHERE id = ?').get(id);
+async function yqh_getSession(yqh_id) {
+  return yqh_db.prepare(`SELECT yqh_id AS id, yqh_title AS title, yqh_created_at AS createdAt,
+    yqh_updated_at AS updatedAt FROM yqh_sessions WHERE yqh_id = ?`).get(yqh_id);
 }
-function createSession({ id, title }) {
-  const t = now();
-  const sid = id || uid();
-  db.prepare('INSERT INTO yu_sessions (id, title, created_at, updated_at) VALUES (?,?,?,?)')
-    .run(sid, (title || '新会话').slice(0, 30), t, t);
-  return getSession(sid);
+async function yqh_createSession({ id: yqh_id, title: yqh_title }) {
+  const yqh_time = yqh_now();
+  const yqh_sessionId = yqh_id || yqh_uid();
+  await yqh_db.prepare('INSERT INTO yqh_sessions (yqh_id,yqh_title,yqh_created_at,yqh_updated_at) VALUES (?,?,?,?)')
+    .run(yqh_sessionId, (yqh_title || '新会话').slice(0, 30), yqh_time, yqh_time);
+  return yqh_getSession(yqh_sessionId);
 }
-function touchSession(id) {
-  db.prepare('UPDATE yu_sessions SET updated_at = ? WHERE id = ?').run(now(), id);
+async function yqh_touchSession(yqh_id) {
+  await yqh_db.prepare('UPDATE yqh_sessions SET yqh_updated_at = ? WHERE yqh_id = ?').run(yqh_now(), yqh_id);
 }
-function deleteSession(id) {
-  db.prepare('DELETE FROM yu_messages WHERE session_id = ?').run(id);
-  db.prepare('DELETE FROM yu_sessions WHERE id = ?').run(id);
+async function yqh_deleteSession(yqh_id) {
+  await yqh_db.prepare('DELETE FROM yqh_sessions WHERE yqh_id = ?').run(yqh_id);
 }
 
-/* ---------- 消息 messages ---------- */
-function listMessages(sessionId) {
-  const rows = db.prepare(`SELECT id, session_id AS sessionId, role, content, citations, created_at AS createdAt
-    FROM yu_messages WHERE session_id = ? ORDER BY created_at ASC`).all(sessionId);
-  return rows.map(r => ({ ...r, citations: r.citations ? JSON.parse(r.citations) : null }));
+async function yqh_listMessages(yqh_sessionId) {
+  const yqh_rows = await yqh_db.prepare(`SELECT yqh_id AS id, yqh_session_id AS sessionId, yqh_role AS role,
+    yqh_content AS content, yqh_citations AS citations, yqh_created_at AS createdAt
+    FROM yqh_messages WHERE yqh_session_id = ? ORDER BY yqh_created_at ASC`).all(yqh_sessionId);
+  return yqh_rows.map(yqh_row => ({ ...yqh_row, citations: yqh_row.citations ? JSON.parse(yqh_row.citations) : null }));
 }
-function addMessage({ sessionId, role, content, citations }) {
-  const m = {
-    id: uid(), sessionId, role, content,
-    citations: citations || null, createdAt: now()
+async function yqh_addMessage({ sessionId: yqh_sessionId, role: yqh_role, content: yqh_content, citations: yqh_citations }) {
+  const yqh_message = {
+    id: yqh_uid(), sessionId: yqh_sessionId, role: yqh_role, content: yqh_content,
+    citations: yqh_citations || null, createdAt: yqh_now()
   };
-  db.prepare('INSERT INTO yu_messages (id, session_id, role, content, citations, created_at) VALUES (?,?,?,?,?,?)')
-    .run(m.id, m.sessionId, m.role, m.content, m.citations ? JSON.stringify(m.citations) : null, m.createdAt);
-  return m;
+  await yqh_db.prepare(`INSERT INTO yqh_messages
+    (yqh_id,yqh_session_id,yqh_role,yqh_content,yqh_citations,yqh_created_at) VALUES (?,?,?,?,?,?)`)
+    .run(yqh_message.id, yqh_message.sessionId, yqh_message.role, yqh_message.content,
+      yqh_message.citations ? JSON.stringify(yqh_message.citations) : null, yqh_message.createdAt);
+  return yqh_message;
 }
 
-/* ---------- 知识库文档 documents ---------- */
-function listDocuments() {
-  return db.prepare(`SELECT id, name, type, size, chunk_count AS chunkCount, status, created_at AS createdAt
-    FROM yu_kb_documents ORDER BY created_at DESC`).all();
+async function yqh_listDocuments() {
+  return yqh_db.prepare(`SELECT yqh_id AS id, yqh_name AS name, yqh_type AS type, yqh_size AS size,
+    yqh_chunk_count AS chunkCount, yqh_status AS status, yqh_created_at AS createdAt
+    FROM yqh_kb_documents ORDER BY yqh_created_at DESC`).all();
 }
-function getDocument(id) {
-  return db.prepare(`SELECT id, name, type, size, chunk_count AS chunkCount, status, created_at AS createdAt
-    FROM yu_kb_documents WHERE id = ?`).get(id);
+async function yqh_getDocument(yqh_id) {
+  return yqh_db.prepare(`SELECT yqh_id AS id, yqh_name AS name, yqh_type AS type, yqh_size AS size,
+    yqh_chunk_count AS chunkCount, yqh_status AS status, yqh_created_at AS createdAt
+    FROM yqh_kb_documents WHERE yqh_id = ?`).get(yqh_id);
 }
-function addDocument(doc) {
-  db.prepare('INSERT INTO yu_kb_documents (id, name, type, size, chunk_count, status, created_at) VALUES (?,?,?,?,?,?,?)')
-    .run(doc.id, doc.name, doc.type, doc.size || 0, doc.chunkCount || 0, doc.status || 'ready', doc.createdAt || now());
-  return getDocument(doc.id);
+async function yqh_addDocument(yqh_doc) {
+  await yqh_db.prepare(`INSERT INTO yqh_kb_documents
+    (yqh_id,yqh_name,yqh_type,yqh_size,yqh_chunk_count,yqh_status,yqh_created_at) VALUES (?,?,?,?,?,?,?)`)
+    .run(yqh_doc.id, yqh_doc.name, yqh_doc.type, yqh_doc.size || 0, yqh_doc.chunkCount || 0,
+      yqh_doc.status || 'ready', yqh_doc.createdAt ? new Date(yqh_doc.createdAt) : yqh_now());
+  return yqh_getDocument(yqh_doc.id);
 }
-function deleteDocument(id) {
-  db.prepare('DELETE FROM yu_kb_chunks WHERE doc_id = ?').run(id);
-  db.prepare('DELETE FROM yu_kb_documents WHERE id = ?').run(id);
+async function yqh_deleteDocument(yqh_id) {
+  await yqh_db.prepare('DELETE FROM yqh_kb_documents WHERE yqh_id = ?').run(yqh_id);
 }
 
-/* ---------- 向量块 chunks ---------- */
-function listChunks() {
-  return db.prepare(`SELECT id, doc_id AS docId, doc_name AS docName, chunk_index AS "index", content AS text, embedding
-    FROM yu_kb_chunks ORDER BY doc_id, chunk_index`).all()
-    .map(r => ({ ...r, embedding: r.embedding ? JSON.parse(r.embedding) : [] }));
+async function yqh_listChunks() {
+  const yqh_rows = await yqh_db.prepare(`SELECT yqh_id AS id, yqh_doc_id AS docId, yqh_doc_name AS docName,
+    yqh_chunk_index AS \`index\`, yqh_content AS text, yqh_embedding AS embedding
+    FROM yqh_kb_chunks ORDER BY yqh_doc_id, yqh_chunk_index`).all();
+  return yqh_rows.map(yqh_row => ({ ...yqh_row, embedding: yqh_row.embedding ? JSON.parse(yqh_row.embedding) : [] }));
 }
-function addChunks(arr) {
-  const ins = db.prepare('INSERT INTO yu_kb_chunks (id, doc_id, doc_name, chunk_index, content, embedding) VALUES (?,?,?,?,?,?)');
-  arr.forEach(c => ins.run(c.id, c.docId, c.docName, c.index, c.text, JSON.stringify(c.embedding)));
+async function yqh_addChunks(yqh_chunks) {
+  for (const yqh_chunk of yqh_chunks) {
+    await yqh_db.prepare(`INSERT INTO yqh_kb_chunks
+      (yqh_id,yqh_doc_id,yqh_doc_name,yqh_chunk_index,yqh_content,yqh_embedding) VALUES (?,?,?,?,?,?)`)
+      .run(yqh_chunk.id, yqh_chunk.docId, yqh_chunk.docName, yqh_chunk.index, yqh_chunk.text, JSON.stringify(yqh_chunk.embedding));
+  }
 }
 
 module.exports = {
-  listSessions, getSession, createSession, touchSession, deleteSession,
-  listMessages, addMessage,
-  listDocuments, getDocument, addDocument, deleteDocument,
-  listChunks, addChunks
+  listSessions: yqh_listSessions,
+  getSession: yqh_getSession,
+  createSession: yqh_createSession,
+  touchSession: yqh_touchSession,
+  deleteSession: yqh_deleteSession,
+  listMessages: yqh_listMessages,
+  addMessage: yqh_addMessage,
+  listDocuments: yqh_listDocuments,
+  getDocument: yqh_getDocument,
+  addDocument: yqh_addDocument,
+  deleteDocument: yqh_deleteDocument,
+  listChunks: yqh_listChunks,
+  addChunks: yqh_addChunks
 };

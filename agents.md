@@ -22,7 +22,7 @@
 │   │   ├── js/ai-widget.js # ★ 悬浮可拖动 AI 客服挂件
 │   │   └── js/knowledge.js # ★ 知识库上传/列表/删除
 │   └── data/               # 商品/分类/购物车等 JSON
-├── backend/                # 中间层：Node.js + Express，端口 8325
+├── backend/                # 中间层：Node.js + Express，RESTful+MVC 风格，端口 8419
 │   ├── server.js           # 入口：静态托管 + /api 路由 + 日志
 │   ├── .env                # 密钥与模型配置（不提交）
 │   ├── .env.example
@@ -58,7 +58,7 @@
 - **class / id**：以姓的拼音 `yu` 开头，采用 BEM 形式 `yu-块__元素--修饰`（如 `yu-phone`、`yu-tabbar`、`yu-feed__item`、`yu-cat__side-item`）。
 - **JS 变量 / 函数**：公共函数以 `yu` 开头（`yuApi`、`yuToast`、`yuFetch`、`yuSaveAuth`），页面私有变量语义化小驼峰（`curCat`、`pageSize`）。
 - **数据库表名**：一律 `yu_` 前缀（`yu_users`、`yu_products`、`yu_kb_documents`），字段使用下划线命名。
-- **接口路径**：统一 `/api` 前缀，资源名小写复数（`/api/products/list`、`/api/admin/users`）。
+- **接口路径**：统一 `/api/` 前缀，资源名小写复数（`/api/products/list`、`/api/admin/users`）。
 
 ## 四、接口与文档约定
 
@@ -87,4 +87,4 @@ npm install      # 安装 express / dotenv / cors / multer / pdf-parse
 npm start        # 启动后端，同时托管前端
 ```
 
-浏览器访问：<http://localhost:8325/index.html>
+浏览器访问：<http://localhost:8419/index.html>

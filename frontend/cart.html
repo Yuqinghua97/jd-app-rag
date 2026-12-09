@@ -1,191 +1,191 @@
 <!DOCTYPE html>
-<!-- 学号：24002120419　姓名：于清华　时间：2026-12-08　京东APP仿站 - 购物车页 -->
+<!-- 姓名：于清华 | 学号：24002120419 | 时间：2026-12-09 | 大模型：Kimi-K3.1-Pro -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>购物车 · 于清华 24002120419</title>
-<link rel="stylesheet" href="assets/css/yuqinghua.css">
+<link rel="stylesheet" href="css/yuqinghua.css">
 <style>
 /* ===== 购物车页专用样式 ===== */
-.yu-cart{background:#f4f4f4;padding-bottom:118px}
-.yu-cart__hd{background:#fff;padding:4px 14px 8px;display:flex;align-items:center;gap:8px}
-.yu-cart__hd h1{font-size:20px;font-weight:800;white-space:nowrap}
-.yu-cart__hd h1 small{font-size:13px;font-weight:500;color:#666}
-.yu-cart__addr{flex:1;min-width:0;display:flex;align-items:center;gap:2px;font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.yu-cart__addr svg{width:13px;height:13px;flex-shrink:0}
-.yu-cart__hd-acts{display:flex;align-items:center;gap:12px;font-size:13px;color:#444;position:relative}
-.yu-cart__hd-acts .yu-icon{width:20px;height:20px}
+.yqh_cart{background:#f4f4f4;padding-bottom:118px}
+.yqh_cart__hd{background:#fff;padding:4px 14px 8px;display:flex;align-items:center;gap:8px}
+.yqh_cart__hd h1{font-size:20px;font-weight:800;white-space:nowrap}
+.yqh_cart__hd h1 small{font-size:13px;font-weight:500;color:#666}
+.yqh_cart__addr{flex:1;min-width:0;display:flex;align-items:center;gap:2px;font-size:11px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yqh_cart__addr svg{width:13px;height:13px;flex-shrink:0}
+.yqh_cart__hd-acts{display:flex;align-items:center;gap:12px;font-size:13px;color:#444;position:relative}
+.yqh_cart__hd-acts .yqh_icon{width:20px;height:20px}
 
-.yu-cart__tabs{background:#fff;display:flex;align-items:center;padding:0 14px;gap:20px;border-bottom:1px solid #f2f2f2;height:42px}
-.yu-cart__tab{font-size:16px;color:#555;position:relative;white-space:nowrap;height:100%;display:flex;align-items:center}
-.yu-cart__tab.is-on{color:var(--yu-red);font-weight:800}
-.yu-cart__tab.is-on::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:2px;background:var(--yu-red)}
-.yu-cart__tab em{font-style:normal;font-size:10px;background:#fff3c4;color:#a67c00;border-radius:3px;padding:0 3px;margin-left:2px}
-.yu-cart__tab em.blue{background:#e8f0ff;color:#4a76c4}
-.yu-cart__tabs .yu-icon{margin-left:auto;width:20px;height:20px;color:#888}
+.yqh_cart__tabs{background:#fff;display:flex;align-items:center;padding:0 14px;gap:20px;border-bottom:1px solid #f2f2f2;height:42px}
+.yqh_cart__tab{font-size:16px;color:#555;position:relative;white-space:nowrap;height:100%;display:flex;align-items:center}
+.yqh_cart__tab.yqh_is-on{color:var(--yqh_red);font-weight:800}
+.yqh_cart__tab.yqh_is-on::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:2px;background:var(--yqh_red)}
+.yqh_cart__tab em{font-style:normal;font-size:10px;background:#fff3c4;color:#a67c00;border-radius:3px;padding:0 3px;margin-left:2px}
+.yqh_cart__tab em.yqh_blue{background:#e8f0ff;color:#4a76c4}
+.yqh_cart__tabs .yqh_icon{margin-left:auto;width:20px;height:20px;color:#888}
 
-.yu-cart__filters{background:#fff;display:flex;gap:8px;padding:9px 12px;overflow-x:auto;scrollbar-width:none}
-.yu-cart__filters::-webkit-scrollbar{display:none}
-.yu-cart__filter{flex-shrink:0;font-size:12px;color:#555;border:1px solid #eee;border-radius:14px;padding:5px 11px;display:flex;align-items:center;gap:3px}
-.yu-cart__filter.is-star{color:#8b5cf6;border-color:#e5dcff}
-.yu-cart__filter svg{width:12px;height:12px}
+.yqh_cart__filters{background:#fff;display:flex;gap:8px;padding:9px 12px;overflow-x:auto;scrollbar-width:none}
+.yqh_cart__filters::-webkit-scrollbar{display:none}
+.yqh_cart__filter{flex-shrink:0;font-size:12px;color:#555;border:1px solid #eee;border-radius:14px;padding:5px 11px;display:flex;align-items:center;gap:3px}
+.yqh_cart__filter.yqh_is-star{color:#8b5cf6;border-color:#e5dcff}
+.yqh_cart__filter svg{width:12px;height:12px}
 
-.yu-cart__shop{background:#fff;margin-top:8px}
-.yu-cart__shop-hd{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;font-size:14px;font-weight:600}
-.yu-cart__shop-hd .yu-check{width:19px;height:19px}
-.yu-cart__shop-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.yu-cart__shop-name svg{width:12px;height:12px;display:inline-block;vertical-align:-2px;color:#999}
-.yu-cart__shop-time{font-size:11px;color:#ff7a00;font-weight:400;white-space:nowrap}
-.yu-cart__shop-addr{display:flex;align-items:center;gap:5px;margin:0 12px 6px 39px;background:#f7f7f7;border-radius:6px;padding:7px 9px;font-size:11px;color:#666}
-.yu-cart__shop-addr svg{width:14px;height:14px;color:#999;flex-shrink:0}
+.yqh_cart__shop{background:#fff;margin-top:8px}
+.yqh_cart__shop-hd{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;font-size:14px;font-weight:600}
+.yqh_cart__shop-hd .yqh_check{width:19px;height:19px}
+.yqh_cart__shop-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yqh_cart__shop-name svg{width:12px;height:12px;display:inline-block;vertical-align:-2px;color:#999}
+.yqh_cart__shop-time{font-size:11px;color:#ff7a00;font-weight:400;white-space:nowrap}
+.yqh_cart__shop-addr{display:flex;align-items:center;gap:5px;margin:0 12px 6px 39px;background:#f7f7f7;border-radius:6px;padding:7px 9px;font-size:11px;color:#666}
+.yqh_cart__shop-addr svg{width:14px;height:14px;color:#999;flex-shrink:0}
 
-.yu-cart__item{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-top:1px solid #f6f6f6}
-.yu-cart__item .yu-check{width:19px;height:19px;margin-top:28px;flex-shrink:0}
-.yu-cart__item-img{width:84px;height:84px;border-radius:6px;object-fit:cover;background:#f7f7f7;flex-shrink:0}
-.yu-cart__item-main{flex:1;min-width:0}
-.yu-cart__item-title{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.yu-cart__item-spec{font-size:11px;color:#999;margin-top:3px}
-.yu-cart__item-promo{font-size:10px;color:#e1251b;margin-top:3px}
-.yu-cart__item-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px}
-.yu-cart__price-box{display:flex;flex-direction:column}
-.yu-cart__price{color:var(--yu-red);font-size:17px;font-weight:800;line-height:1}
-.yu-cart__price small{font-size:11px;color:#999;font-weight:400;margin-left:3px}
-.yu-cart__price-origin{font-size:10px;color:#bbb;text-decoration:line-through;margin-top:2px}
-.yu-cart__stepper{display:flex;align-items:center;gap:0;border:1px solid #e5e5e5;border-radius:4px;overflow:hidden}
-.yu-cart__stepper button{width:26px;height:26px;background:#f7f7f7;font-size:16px;color:#666;line-height:1}
-.yu-cart__stepper span{width:28px;text-align:center;font-size:13px;border-left:1px solid #e5e5e5;border-right:1px solid #e5e5e5;line-height:26px}
+.yqh_cart__item{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-top:1px solid #f6f6f6}
+.yqh_cart__item .yqh_check{width:19px;height:19px;margin-top:28px;flex-shrink:0}
+.yqh_cart__item-img{width:84px;height:84px;border-radius:6px;object-fit:cover;background:#f7f7f7;flex-shrink:0}
+.yqh_cart__item-main{flex:1;min-width:0}
+.yqh_cart__item-title{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yqh_cart__item-spec{font-size:11px;color:#999;margin-top:3px}
+.yqh_cart__item-promo{font-size:10px;color:#e1251b;margin-top:3px}
+.yqh_cart__item-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px}
+.yqh_cart__price-box{display:flex;flex-direction:column}
+.yqh_cart__price{color:var(--yqh_red);font-size:17px;font-weight:800;line-height:1}
+.yqh_cart__price small{font-size:11px;color:#999;font-weight:400;margin-left:3px}
+.yqh_cart__price-origin{font-size:10px;color:#bbb;text-decoration:line-through;margin-top:2px}
+.yqh_cart__stepper{display:flex;align-items:center;gap:0;border:1px solid #e5e5e5;border-radius:4px;overflow:hidden}
+.yqh_cart__stepper button{width:26px;height:26px;background:#f7f7f7;font-size:16px;color:#666;line-height:1}
+.yqh_cart__stepper span{width:28px;text-align:center;font-size:13px;border-left:1px solid #e5e5e5;border-right:1px solid #e5e5e5;line-height:26px}
 
-.yu-check{border:1.5px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff}
-.yu-check.is-on{background:var(--yu-red);border-color:var(--yu-red)}
-.yu-check.is-on::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.yqh_check{border:1.5px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff}
+.yqh_check.yqh_is-on{background:var(--yqh_red);border-color:var(--yqh_red)}
+.yqh_check.yqh_is-on::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 
-.yu-cart__checkout{
+.yqh_cart__checkout{
   position:fixed;left:50%;bottom:58px;transform:translateX(-50%);
   width:100%;max-width:414px;background:#fff;z-index:190;
   display:flex;align-items:center;padding:8px 12px;gap:8px;border-top:1px solid #eee;
   box-shadow:0 -2px 10px rgba(0,0,0,.04);
 }
-.yu-cart__checkout .yu-check{width:20px;height:20px}
-.yu-cart__checkout label{font-size:13px;white-space:nowrap}
-.yu-cart__sum{flex:1;text-align:right}
-.yu-cart__sum p{font-size:11px;color:#999}
-.yu-cart__sum b{font-size:20px;color:var(--yu-red);font-weight:800}
-.yu-cart__pay{background:var(--yu-red);color:#fff;border-radius:20px;padding:9px 16px;font-size:14px;font-weight:700;white-space:nowrap}
+.yqh_cart__checkout .yqh_check{width:20px;height:20px}
+.yqh_cart__checkout label{font-size:13px;white-space:nowrap}
+.yqh_cart__sum{flex:1;text-align:right}
+.yqh_cart__sum p{font-size:11px;color:#999}
+.yqh_cart__sum b{font-size:20px;color:var(--yqh_red);font-weight:800}
+.yqh_cart__pay{background:var(--yqh_red);color:#fff;border-radius:20px;padding:9px 16px;font-size:14px;font-weight:700;white-space:nowrap}
 
-.yu-cart__placeholder{height:20px}
+.yqh_cart__placeholder{height:20px}
 </style>
 </head>
 <body>
-<div class="yu-phone yu-cart">
+<div class="yqh_phone yqh_cart">
 
   
-  <div class="yu-cart__hd">
+  <div class="yqh_cart__hd">
     <h1>购物车 <small>(2)</small></h1>
-    <div class="yu-cart__addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>大连东软信息学院(博川校区...) ›</div>
-    <div class="yu-cart__hd-acts">
+    <div class="yqh_cart__addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>大连东软信息学院(博川校区...) ›</div>
+    <div class="yqh_cart__hd-acts">
       <span>对比</span><span>管理</span>
-      <span class="yu-icon" style="position:relative"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><i class="yu-tabbar__badge" style="top:-6px;left:10px">4</i></span>
+      <span class="yqh_icon" style="position:relative"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><i class="yqh_tabbar__badge" style="top:-6px;left:10px">4</i></span>
     </div>
   </div>
 
-  <div class="yu-cart__tabs">
-    <div class="yu-cart__tab is-on">全部</div>
-    <div class="yu-cart__tab">购物</div>
-    <div class="yu-cart__tab">秒送</div>
-    <div class="yu-cart__tab">外卖<em>外卖</em></div>
-    <div class="yu-cart__tab">服务</div>
-    <div class="yu-cart__tab">搬家<em class="blue">搬家</em></div>
-    <span class="yu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></span>
+  <div class="yqh_cart__tabs">
+    <div class="yqh_cart__tab yqh_is-on">全部</div>
+    <div class="yqh_cart__tab">购物</div>
+    <div class="yqh_cart__tab">秒送</div>
+    <div class="yqh_cart__tab">外卖<em>外卖</em></div>
+    <div class="yqh_cart__tab">服务</div>
+    <div class="yqh_cart__tab">搬家<em class="yqh_blue">搬家</em></div>
+    <span class="yqh_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></span>
   </div>
 
-  <div class="yu-cart__filters">
-    <div class="yu-cart__filter is-star">✦ 帮你选</div>
-    <div class="yu-cart__filter">降价</div>
-    <div class="yu-cart__filter">分组</div>
-    <div class="yu-cart__filter">送礼</div>
-    <div class="yu-cart__filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></svg>筛选</div>
+  <div class="yqh_cart__filters">
+    <div class="yqh_cart__filter yqh_is-star">✦ 帮你选</div>
+    <div class="yqh_cart__filter">降价</div>
+    <div class="yqh_cart__filter">分组</div>
+    <div class="yqh_cart__filter">送礼</div>
+    <div class="yqh_cart__filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></svg>筛选</div>
   </div>
 
   <div id="yuCartList"></div>
-  <div class="yu-cart__placeholder"></div>
+  <div class="yqh_cart__placeholder"></div>
 
   <!-- 结算栏 -->
-  <div class="yu-cart__checkout">
-    <div class="yu-check is-on" id="yuCheckAll"></div>
+  <div class="yqh_cart__checkout">
+    <div class="yqh_check yqh_is-on" id="yuCheckAll"></div>
     <label>全选</label>
-    <div class="yu-cart__sum">
+    <div class="yqh_cart__sum">
       <p>共减 ¥7.00 <span style="color:#e1251b">明细 ∧</span></p>
       <b>¥<span id="yuTotal">16.00</span></b>
     </div>
-    <button class="yu-cart__pay" id="yuPayBtn">领券结算(2)</button>
+    <button class="yqh_cart__pay" id="yuPayBtn">领券结算(2)</button>
   </div>
 
-                <div class="yu-tabbar">
-    <div class="yu-tabbar__item" data-tab="home">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_home_off.png" alt=""><img class="yu-ico-on" src="assets/images/tab_home.png" alt=""></span>
+                <div class="yqh_tabbar">
+    <div class="yqh_tabbar__item" data-tab="home">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_home_off.png" alt=""><img class="yqh_ico-on" src="images/tab_home.png" alt=""></span>
       <span>首页</span>
     </div>
-    <div class="yu-tabbar__item" data-tab="explore">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_explore.png" alt=""><img class="yu-ico-on" src="assets/images/tab_explore_on.png" alt=""></span>
+    <div class="yqh_tabbar__item" data-tab="explore">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_explore.png" alt=""><img class="yqh_ico-on" src="images/tab_explore_on.png" alt=""></span>
       <span>逛</span>
     </div>
-    <div class="yu-tabbar__item" data-tab="message">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_message.png" alt=""><img class="yu-ico-on" src="assets/images/tab_message_on.png" alt=""></span>
+    <div class="yqh_tabbar__item" data-tab="message">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_message.png" alt=""><img class="yqh_ico-on" src="images/tab_message_on.png" alt=""></span>
       <span>消息</span>
     </div>
-    <div class="yu-tabbar__item is-active" data-tab="cart">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_cart.png" alt=""><img class="yu-ico-on" src="assets/images/tab_cart_on.png" alt=""></span>
+    <div class="yqh_tabbar__item yqh_is-active" data-tab="cart">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_cart.png" alt=""><img class="yqh_ico-on" src="images/tab_cart_on.png" alt=""></span>
       <span>购物车</span>
     </div>
-    <div class="yu-tabbar__item" data-tab="mine">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_mine.png" alt=""><img class="yu-ico-on" src="assets/images/tab_mine_on.png" alt=""></span>
+    <div class="yqh_tabbar__item" data-tab="mine">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_mine.png" alt=""><img class="yqh_ico-on" src="images/tab_mine_on.png" alt=""></span>
       <span>我的</span>
     </div>
   </div>
 </div>
 
-<script src="assets/js/app.js"></script>
+<script src="js/app.js"></script>
 <script>
 /* 购物车交互：fetch 数据、复选框、数量加减、金额计算、Tab切换（JS效果 5 组） */
 (function(){
-  initTabbar('cart');
-  var cartData = [], root = document.getElementById('yuCartList');
+  yqh_initTabbar('cart');
+  var yqh_cartData = [], yqh_root = document.getElementById('yuCartList');
 
   /* 效果1：fetch 渲染购物车 */
-  yuFetch('cart').then(function(res){
-    cartData = res.data || res;
-    render();
+  yqh_fetch('cart').then(function(yqh_res){
+    yqh_cartData = yqh_res.data || yqh_res;
+    yqh_render();
   });
 
-  function render(){
-    var shops = {}, order = [];
-    cartData.forEach(function(it){
-      if(!shops[it.shop]){ shops[it.shop] = []; order.push(it.shop); }
-      shops[it.shop].push(it);
+  function yqh_render(){
+    var yqh_shops = {}, yqh_order = [];
+    yqh_cartData.forEach(function(yqh_it){
+      if(!yqh_shops[yqh_it.shop]){ yqh_shops[yqh_it.shop] = []; yqh_order.push(yqh_it.shop); }
+      yqh_shops[yqh_it.shop].push(yqh_it);
     });
-    root.innerHTML = order.map(function(shop){
-      var items = shops[shop];
-      var isFirst = order.indexOf(shop) === 0;
-      return '<div class="yu-cart__shop">'+
-        '<div class="yu-cart__shop-hd">'+
-          '<div class="yu-check is-on yu-shop-check"></div>'+
-          '<span class="yu-cart__shop-name">'+(isFirst?'<span class="yu-badge" style="font-size:9px">秒送</span> ':'<span class="yu-badge" style="font-size:9px">秒送</span> ')+shop+' <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 3l5 5-5 5"/></svg></span>'+
-          '<span class="yu-cart__shop-time">⚡约'+(isFirst?20:45)+'分钟</span>'+
+    yqh_root.innerHTML = yqh_order.map(function(yqh_shop){
+      var yqh_items = yqh_shops[yqh_shop];
+      var yqh_isFirst = yqh_order.indexOf(yqh_shop) === 0;
+      return '<div class="yqh_cart__shop">'+
+        '<div class="yqh_cart__shop-hd">'+
+          '<div class="yqh_check yqh_is-on yqh_shop-check"></div>'+
+          '<span class="yqh_cart__shop-name">'+(yqh_isFirst?'<span class="yqh_badge" style="font-size:9px">秒送</span> ':'<span class="yqh_badge" style="font-size:9px">秒送</span> ')+yqh_shop+' <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 3l5 5-5 5"/></svg></span>'+
+          '<span class="yqh_cart__shop-time">⚡约'+(yqh_isFirst?20:45)+'分钟</span>'+
         '</div>'+
-        '<div class="yu-cart__shop-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>格林豪泰酒店(西安路星海广场店) ›</div>'+
-        items.map(function(it){
-          return '<div class="yu-cart__item" data-id="'+it.id+'">'+
-            '<div class="yu-check is-on yu-item-check"></div>'+
-            '<a href="detail.html?id='+it.id+'"><img class="yu-cart__item-img" src="assets/images/'+it.img+'.svg" alt=""></a>'+
-            '<div class="yu-cart__item-main">'+
-              '<div class="yu-cart__item-title">'+it.title+'</div>'+
-              '<div class="yu-cart__item-spec">'+it.spec+'</div>'+
-              '<div class="yu-cart__item-promo">'+it.promo+'</div>'+
-              '<div class="yu-cart__item-bottom">'+
-                '<div class="yu-cart__price-box"><span class="yu-cart__price">¥'+it.price+'<small>到手价</small></span><span class="yu-cart__price-origin">¥'+it.origin+'</span></div>'+
-                '<div class="yu-cart__stepper">'+
-                  '<button class="yu-minus">−</button><span class="yu-qty">'+it.qty+'</span><button class="yu-plus">+</button>'+
+        '<div class="yqh_cart__shop-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>格林豪泰酒店(西安路星海广场店) ›</div>'+
+        yqh_items.map(function(yqh_it){
+          return '<div class="yqh_cart__item" data-id="'+yqh_it.id+'">'+
+            '<div class="yqh_check yqh_is-on yqh_item-check"></div>'+
+            '<a href="detail.html?id='+yqh_it.id+'"><img class="yqh_cart__item-img" src="images/'+yqh_it.img+'.svg" alt=""></a>'+
+            '<div class="yqh_cart__item-main">'+
+              '<div class="yqh_cart__item-title">'+yqh_it.title+'</div>'+
+              '<div class="yqh_cart__item-spec">'+yqh_it.spec+'</div>'+
+              '<div class="yqh_cart__item-promo">'+yqh_it.promo+'</div>'+
+              '<div class="yqh_cart__item-bottom">'+
+                '<div class="yqh_cart__price-box"><span class="yqh_cart__price">¥'+yqh_it.price+'<small>到手价</small></span><span class="yqh_cart__price-origin">¥'+yqh_it.origin+'</span></div>'+
+                '<div class="yqh_cart__stepper">'+
+                  '<button class="yqh_minus">−</button><span class="yqh_qty">'+yqh_it.qty+'</span><button class="yqh_plus">+</button>'+
                 '</div>'+
               '</div>'+
             '</div>'+
@@ -193,57 +193,57 @@
         }).join('')+
       '</div>';
     }).join('');
-    updateTotal();
+    yqh_updateTotal();
   }
 
   /* 效果2：数量加减 */
-  root.addEventListener('click', function(e){
-    var item = e.target.closest('.yu-cart__item');
-    if(!item) return;
-    var id = +item.getAttribute('data-id');
-    var it = cartData.find(function(x){ return x.id === id; });
-    if(e.target.classList.contains('yu-plus')){ it.qty++; item.querySelector('.yu-qty').textContent = it.qty; updateTotal(); }
-    if(e.target.classList.contains('yu-minus')){
-      if(it.qty > 1){ it.qty--; item.querySelector('.yu-qty').textContent = it.qty; updateTotal(); }
-      else yuToast('再减就没有啦');
+  yqh_root.addEventListener('click', function(yqh_e){
+    var yqh_item = yqh_e.target.closest('.yqh_cart__item');
+    if(!yqh_item) return;
+    var yqh_id = +yqh_item.getAttribute('data-id');
+    var yqh_it = yqh_cartData.find(function(yqh_x){ return yqh_x.id === yqh_id; });
+    if(yqh_e.target.classList.contains('yqh_plus')){ yqh_it.qty++; yqh_item.querySelector('.yqh_qty').textContent = yqh_it.qty; yqh_updateTotal(); }
+    if(yqh_e.target.classList.contains('yqh_minus')){
+      if(yqh_it.qty > 1){ yqh_it.qty--; yqh_item.querySelector('.yqh_qty').textContent = yqh_it.qty; yqh_updateTotal(); }
+      else yqh_toast('再减就没有啦');
     }
-    if(e.target.classList.contains('yu-item-check')){
-      e.target.classList.toggle('is-on'); updateTotal();
+    if(yqh_e.target.classList.contains('yqh_item-check')){
+      yqh_e.target.classList.toggle('yqh_is-on'); yqh_updateTotal();
     }
   });
 
   /* 效果3：金额计算（含数字滚动） */
-  function updateTotal(){
-    var sum = 0;
-    document.querySelectorAll('.yu-cart__item').forEach(function(item){
-      if(item.querySelector('.yu-item-check').classList.contains('is-on')){
-        var id = +item.getAttribute('data-id');
-        var it = cartData.find(function(x){ return x.id === id; });
-        if(it) sum += it.price * it.qty;
+  function yqh_updateTotal(){
+    var yqh_sum = 0;
+    document.querySelectorAll('.yqh_cart__item').forEach(function(yqh_item){
+      if(yqh_item.querySelector('.yqh_item-check').classList.contains('yqh_is-on')){
+        var yqh_id = +yqh_item.getAttribute('data-id');
+        var yqh_it = yqh_cartData.find(function(yqh_x){ return yqh_x.id === yqh_id; });
+        if(yqh_it) yqh_sum += yqh_it.price * yqh_it.qty;
       }
     });
-    var el = document.getElementById('yuTotal');
-    countUp(el, Math.round(sum*100)/100, 500);
+    var yqh_el = document.getElementById('yuTotal');
+    yqh_countUp(yqh_el, Math.round(yqh_sum*100)/100, 500);
   }
 
   /* 效果4：全选 */
   document.getElementById('yuCheckAll').addEventListener('click', function(){
-    var on = !this.classList.contains('is-on');
-    this.classList.toggle('is-on', on);
-    document.querySelectorAll('.yu-check').forEach(function(c){ c.classList.toggle('is-on', on); });
-    updateTotal();
+    var yqh_on = !this.classList.contains('yqh_is-on');
+    this.classList.toggle('yqh_is-on', yqh_on);
+    document.querySelectorAll('.yqh_check').forEach(function(yqh_c){ yqh_c.classList.toggle('yqh_is-on', yqh_on); });
+    yqh_updateTotal();
   });
 
   /* 效果5：结算 */
   document.getElementById('yuPayBtn').addEventListener('click', function(){
-    yuToast('结算成功，共2件商品');
+    yqh_toast('结算成功，共2件商品');
   });
 
   /* 效果6：Tab 切换 */
-  document.querySelectorAll('.yu-cart__tab').forEach(function(t){
-    t.addEventListener('click', function(){
-      document.querySelectorAll('.yu-cart__tab').forEach(function(x){x.classList.remove('is-on');});
-      t.classList.add('is-on');
+  document.querySelectorAll('.yqh_cart__tab').forEach(function(yqh_t){
+    yqh_t.addEventListener('click', function(){
+      document.querySelectorAll('.yqh_cart__tab').forEach(function(yqh_x){yqh_x.classList.remove('yqh_is-on');});
+      yqh_t.classList.add('yqh_is-on');
     });
   });
 })();

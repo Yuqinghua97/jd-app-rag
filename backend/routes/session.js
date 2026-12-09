@@ -1,31 +1,31 @@
-/* ==============================================================================
-   京东 APP 仿站 —— 后端模块 backend/routes/session.js
-   作者：于清华   学号：24002120419   时间：2026-12-08
-   ============================================================================== */
+/*
+ * 姓名：于清华 | 学号：24002120419 | 时间：2026-12-09 | 大模型：Kimi-K3.1-Pro
+ * 会话路由：会话列表、创建、历史消息和删除。
+ */
+const yqh_router = require('express').Router();
+const yqh_crypto = require('crypto');
+const yqh_store = require('../store/fileStore');
+const { ok: yqh_ok, fail: yqh_fail, asyncRoute: yqh_asyncRoute } = require('../utils/response');
 
-/* 会话路由：会话列表 / 创建 / 历史消息 / 删除 */
-const router = require('express').Router();
-const crypto = require('crypto');
-const store = require('../store/fileStore');
-const { ok, fail } = require('../utils/response');
+yqh_router.get('/', yqh_asyncRoute(async (yqh_req, yqh_res) => yqh_ok(yqh_res, await yqh_store.listSessions())));
 
-router.get('/', (req, res) => ok(res, store.listSessions()));
+yqh_router.post('/', yqh_asyncRoute(async (yqh_req, yqh_res) => {
+  const yqh_session = await yqh_store.createSession({
+    id: yqh_crypto.randomUUID(),
+    title: (yqh_req.body && yqh_req.body.title) || '新会话'
+  });
+  return yqh_ok(yqh_res, yqh_session);
+}));
 
-router.post('/', (req, res) => {
-  const id = crypto.randomUUID();
-  const s = store.createSession({ id, title: (req.body && req.body.title) || '新会话' });
-  return ok(res, s);
-});
+yqh_router.get('/:id/messages', yqh_asyncRoute(async (yqh_req, yqh_res) => {
+  const yqh_session = await yqh_store.getSession(yqh_req.params.id);
+  if (!yqh_session) return yqh_fail(yqh_res, 4041, '会话不存在');
+  return yqh_ok(yqh_res, await yqh_store.listMessages(yqh_req.params.id));
+}));
 
-router.get('/:id/messages', (req, res) => {
-  const s = store.getSession(req.params.id);
-  if (!s) return fail(res, 4041, '会话不存在');
-  return ok(res, store.listMessages(req.params.id));
-});
+yqh_router.delete('/:id', yqh_asyncRoute(async (yqh_req, yqh_res) => {
+  await yqh_store.deleteSession(yqh_req.params.id);
+  return yqh_ok(yqh_res, null, '删除成功');
+}));
 
-router.delete('/:id', (req, res) => {
-  store.deleteSession(req.params.id);
-  return ok(res, null, '删除成功');
-});
-
-module.exports = router;
+module.exports = yqh_router;

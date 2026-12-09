@@ -1,16 +1,18 @@
-/* ==============================================================================
-   京东 APP 仿站 —— 后端模块 backend/utils/response.js
-   作者：于清华   学号：24002120419   时间：2026-12-08
-   ============================================================================== */
-
-/* 统一响应格式：{ code, msg, message, data }，code=0 成功，非 0 失败 */
-function ok(res, data, msg) {
-  const m = msg || 'ok';
-  res.json({ code: 0, msg: m, message: m, data: data == null ? {} : data });
+/*
+ * 姓名：于清华 | 学号：24002120419 | 时间：2026-12-09 | 大模型：Kimi-K3.1-Pro
+ * 统一响应格式：{ code, msg, data }，code=0 成功，非 0 失败。
+ */
+function yqh_ok(yqh_res, yqh_data, yqh_msg) {
+  yqh_res.json({ code: 0, msg: yqh_msg || 'ok', data: yqh_data == null ? {} : yqh_data });
 }
-function fail(res, code, msg, data, httpStatus) {
-  const c = code || 5000;
-  const m = msg || 'error';
-  res.status(httpStatus || 200).json({ code: c, msg: m, message: m, data: data == null ? null : data });
+function yqh_fail(yqh_res, yqh_code, yqh_msg, yqh_data, yqh_httpStatus) {
+  yqh_res.status(yqh_httpStatus || 200).json({
+    code: yqh_code || 5000,
+    msg: yqh_msg || 'error',
+    data: yqh_data == null ? null : yqh_data
+  });
 }
-module.exports = { ok, fail };
+function yqh_asyncRoute(yqh_handler) {
+  return (yqh_req, yqh_res, yqh_next) => Promise.resolve(yqh_handler(yqh_req, yqh_res, yqh_next)).catch(yqh_next);
+}
+module.exports = { ok: yqh_ok, fail: yqh_fail, asyncRoute: yqh_asyncRoute };

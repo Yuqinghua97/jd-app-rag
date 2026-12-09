@@ -1,228 +1,228 @@
 <!DOCTYPE html>
-<!-- 学号：24002120419　姓名：于清华　时间：2026-12-08　京东APP仿站 - 消息页 -->
+<!-- 姓名：于清华 | 学号：24002120419 | 时间：2026-12-09 | 大模型：Kimi-K3.1-Pro -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>消息 · 于清华 24002120419</title>
-<link rel="stylesheet" href="assets/css/yuqinghua.css">
+<link rel="stylesheet" href="css/yuqinghua.css">
 <style>
 /* ===== 消息页专用样式 ===== */
-.yu-msg{background:#f4f4f4}
-.yu-msg__hd{background:#fff;padding:6px 14px 4px;display:flex;align-items:center;justify-content:space-between}
-.yu-msg__hd h1{font-size:22px;font-weight:800}
-.yu-msg__hd .yu-icon{width:22px;height:22px;color:#333}
+.yqh_msg{background:#f4f4f4}
+.yqh_msg__hd{background:#fff;padding:6px 14px 4px;display:flex;align-items:center;justify-content:space-between}
+.yqh_msg__hd h1{font-size:22px;font-weight:800}
+.yqh_msg__hd .yqh_icon{width:22px;height:22px;color:#333}
 
-.yu-msg__quick{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;padding:12px 6px 14px}
-.yu-msg__quick-item{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#555;position:relative}
-.yu-msg__quick-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center}
-.yu-msg__quick-ico svg{width:26px;height:26px}
-.yu-msg__quick-ico.is-orange{background:#fff0ec}
-.yu-msg__quick-ico.is-blue{background:#eaf3ff}
-.yu-msg__quick-ico.is-yellow{background:#fff8e8}
-.yu-msg__quick-ico.is-red{background:#ffecec}
-.yu-msg__quick-ico.is-purple{background:#f2ecff}
-.yu-msg__quick-badge{position:absolute;top:-3px;right:14px;background:var(--yu-red);color:#fff;font-size:10px;min-width:16px;height:16px;line-height:16px;border-radius:8px;text-align:center;border:1.5px solid #fff}
+.yqh_msg__quick{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;padding:12px 6px 14px}
+.yqh_msg__quick-item{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#555;position:relative}
+.yqh_msg__quick-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.yqh_msg__quick-ico svg{width:26px;height:26px}
+.yqh_msg__quick-ico.yqh_is-orange{background:#fff0ec}
+.yqh_msg__quick-ico.yqh_is-blue{background:#eaf3ff}
+.yqh_msg__quick-ico.yqh_is-yellow{background:#fff8e8}
+.yqh_msg__quick-ico.yqh_is-red{background:#ffecec}
+.yqh_msg__quick-ico.yqh_is-purple{background:#f2ecff}
+.yqh_msg__quick-badge{position:absolute;top:-3px;right:14px;background:var(--yqh_red);color:#fff;font-size:10px;min-width:16px;height:16px;line-height:16px;border-radius:8px;text-align:center;border:1.5px solid #fff}
 
-.yu-msg__bar{background:linear-gradient(90deg,#fff0f3,#fff7f8);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;margin-top:8px}
-.yu-msg__bar-l{display:flex;align-items:center;gap:8px}
-.yu-msg__bar-l b{font-size:15px;color:#c81623}
-.yu-msg__bar-l span{font-size:11px;color:#e1251b;background:#ffe1e1;border-radius:10px;padding:2px 8px}
-.yu-msg__bar-r{font-size:12px;color:#999}
+.yqh_msg__bar{background:linear-gradient(90deg,#fff0f3,#fff7f8);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.yqh_msg__bar-l{display:flex;align-items:center;gap:8px}
+.yqh_msg__bar-l b{font-size:15px;color:#c81623}
+.yqh_msg__bar-l span{font-size:11px;color:#e1251b;background:#ffe1e1;border-radius:10px;padding:2px 8px}
+.yqh_msg__bar-r{font-size:12px;color:#999}
 
-.yu-msg__acts{display:flex;gap:8px;overflow-x:auto;background:linear-gradient(180deg,#fff7f8,#f4f4f4);padding:8px 12px 14px;scrollbar-width:none}
-.yu-msg__acts::-webkit-scrollbar{display:none}
-.yu-msg__act{flex:0 0 84px;background:#fff;border-radius:8px;overflow:hidden;text-align:center}
-.yu-msg__act img{width:100%;height:84px;object-fit:cover}
-.yu-msg__act p{font-size:11px;margin:4px 2px;line-height:1.3}
-.yu-msg__act p b{color:var(--yu-red)}
-.yu-msg__act-tip{background:rgba(0,0,0,.55);color:#fff;font-size:9px;border-radius:8px;padding:2px 4px;margin-top:-14px;position:relative}
+.yqh_msg__acts{display:flex;gap:8px;overflow-x:auto;background:linear-gradient(180deg,#fff7f8,#f4f4f4);padding:8px 12px 14px;scrollbar-width:none}
+.yqh_msg__acts::-webkit-scrollbar{display:none}
+.yqh_msg__act{flex:0 0 84px;background:#fff;border-radius:8px;overflow:hidden;text-align:center}
+.yqh_msg__act img{width:100%;height:84px;object-fit:cover}
+.yqh_msg__act p{font-size:11px;margin:4px 2px;line-height:1.3}
+.yqh_msg__act p b{color:var(--yqh_red)}
+.yqh_msg__act-tip{background:rgba(0,0,0,.55);color:#fff;font-size:9px;border-radius:8px;padding:2px 4px;margin-top:-14px;position:relative}
 
-.yu-msg__reco{background:#fff;margin:0 0 8px;padding:10px 12px}
-.yu-msg__reco-hd{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f2f2f2;padding-bottom:8px}
-.yu-msg__reco-hd b{font-size:15px}
-.yu-msg__reco-hd span{font-size:12px;color:#999}
-.yu-msg__reco-body{display:flex;align-items:center;justify-content:space-between;padding:10px 0 2px;gap:10px}
-.yu-msg__reco-body p{font-size:13px;color:#555;line-height:1.4}
-.yu-msg__reco-btn{border:1px solid #f5b5b0;color:var(--yu-red);font-size:12px;border-radius:12px;padding:4px 10px;white-space:nowrap}
+.yqh_msg__reco{background:#fff;margin:0 0 8px;padding:10px 12px}
+.yqh_msg__reco-hd{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f2f2f2;padding-bottom:8px}
+.yqh_msg__reco-hd b{font-size:15px}
+.yqh_msg__reco-hd span{font-size:12px;color:#999}
+.yqh_msg__reco-body{display:flex;align-items:center;justify-content:space-between;padding:10px 0 2px;gap:10px}
+.yqh_msg__reco-body p{font-size:13px;color:#555;line-height:1.4}
+.yqh_msg__reco-btn{border:1px solid #f5b5b0;color:var(--yqh_red);font-size:12px;border-radius:12px;padding:4px 10px;white-space:nowrap}
 
-.yu-msg__list{background:#fff;margin-bottom:8px}
-.yu-msg__item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #f4f4f4;position:relative}
-.yu-msg__item:last-child{border-bottom:none}
-.yu-msg__av{width:42px;height:42px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.yu-msg__av--yellow{background:#fff4d8}
-.yu-msg__av--red{background:#ffe8e6}
-.yu-msg__av--blue{background:#e8f1ff}
-.yu-msg__av svg{width:24px;height:24px}
-.yu-msg__body{flex:1;min-width:0}
-.yu-msg__body-top{display:flex;align-items:center;gap:6px}
-.yu-msg__body-top b{font-size:14px}
-.yu-msg__tag{font-size:10px;color:var(--yu-red);border:1px solid #f5b5b0;border-radius:3px;padding:0 3px}
-.yu-msg__body p{font-size:12px;color:#999;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.yu-msg__time{font-size:10px;color:#bbb;align-self:flex-start;margin-top:2px}
+.yqh_msg__list{background:#fff;margin-bottom:8px}
+.yqh_msg__item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #f4f4f4;position:relative}
+.yqh_msg__item:last-child{border-bottom:none}
+.yqh_msg__av{width:42px;height:42px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.yqh_msg__av--yellow{background:#fff4d8}
+.yqh_msg__av--red{background:#ffe8e6}
+.yqh_msg__av--blue{background:#e8f1ff}
+.yqh_msg__av svg{width:24px;height:24px}
+.yqh_msg__body{flex:1;min-width:0}
+.yqh_msg__body-top{display:flex;align-items:center;gap:6px}
+.yqh_msg__body-top b{font-size:14px}
+.yqh_msg__tag{font-size:10px;color:var(--yqh_red);border:1px solid #f5b5b0;border-radius:3px;padding:0 3px}
+.yqh_msg__body p{font-size:12px;color:#999;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yqh_msg__time{font-size:10px;color:#bbb;align-self:flex-start;margin-top:2px}
 
-.yu-msg__feed{background:#fff;padding:10px 12px}
-.yu-msg__feed-hd{display:flex;gap:12px;border-bottom:2px solid #f4f4f4;padding-bottom:8px;margin-bottom:10px}
-.yu-msg__feed-hd span{font-size:15px;color:#666;padding-bottom:6px}
-.yu-msg__feed-hd span.is-on{color:var(--yu-red);font-weight:700;border-bottom:2px solid var(--yu-red)}
-.yu-msg__feed-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yqh_msg__feed{background:#fff;padding:10px 12px}
+.yqh_msg__feed-hd{display:flex;gap:12px;border-bottom:2px solid #f4f4f4;padding-bottom:8px;margin-bottom:10px}
+.yqh_msg__feed-hd span{font-size:15px;color:#666;padding-bottom:6px}
+.yqh_msg__feed-hd span.yqh_is-on{color:var(--yqh_red);font-weight:700;border-bottom:2px solid var(--yqh_red)}
+.yqh_msg__feed-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 </head>
 <body>
-<div class="yu-phone yu-msg">
+<div class="yqh_phone yqh_msg">
 
   
-  <div class="yu-msg__hd">
+  <div class="yqh_msg__hd">
     <h1>消息</h1>
-    <div class="yu-topbar__icons">
-      <span class="yu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></span>
-      <span class="yu-icon"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
+    <div class="yqh_topbar__icons">
+      <span class="yqh_icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></span>
+      <span class="yqh_icon"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>
     </div>
   </div>
 
   <!-- 五个快捷入口 -->
-  <div class="yu-msg__quick">
-    <div class="yu-msg__quick-item">
-      <div class="yu-msg__quick-ico is-orange"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a3d" stroke-width="2"><path d="M4 5h16v12H9l-5 4z"/><circle cx="9" cy="11" r="1" fill="#ff6a3d"/><circle cx="15" cy="11" r="1" fill="#ff6a3d"/></svg></div>
+  <div class="yqh_msg__quick">
+    <div class="yqh_msg__quick-item">
+      <div class="yqh_msg__quick-ico yqh_is-orange"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a3d" stroke-width="2"><path d="M4 5h16v12H9l-5 4z"/><circle cx="9" cy="11" r="1" fill="#ff6a3d"/><circle cx="15" cy="11" r="1" fill="#ff6a3d"/></svg></div>
       <span>会话</span>
     </div>
-    <div class="yu-msg__quick-item">
-      <div class="yu-msg__quick-ico is-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#4a90e2" stroke-width="2"><path d="M2 7h12v10H2zM14 10h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2" fill="#4a90e2"/><circle cx="18" cy="18" r="2" fill="#4a90e2"/></svg></div>
+    <div class="yqh_msg__quick-item">
+      <div class="yqh_msg__quick-ico yqh_is-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#4a90e2" stroke-width="2"><path d="M2 7h12v10H2zM14 10h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2" fill="#4a90e2"/><circle cx="18" cy="18" r="2" fill="#4a90e2"/></svg></div>
       <span>物流</span>
     </div>
-    <div class="yu-msg__quick-item">
-      <div class="yu-msg__quick-ico is-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2"><path d="M6 17h12l-2-3V10a4 4 0 0 0-8 0v4zM10 20h4"/></svg></div>
+    <div class="yqh_msg__quick-item">
+      <div class="yqh_msg__quick-ico yqh_is-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2"><path d="M6 17h12l-2-3V10a4 4 0 0 0-8 0v4zM10 20h4"/></svg></div>
       <span>提醒</span>
     </div>
-    <div class="yu-msg__quick-item">
-      <span class="yu-msg__quick-badge">4</span>
-      <div class="yu-msg__quick-ico is-red"><svg viewBox="0 0 24 24" fill="#e1251b"><path d="M20 7H4a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v1a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-1a2 2 0 0 1 0-4V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></div>
+    <div class="yqh_msg__quick-item">
+      <span class="yqh_msg__quick-badge">4</span>
+      <div class="yqh_msg__quick-ico yqh_is-red"><svg viewBox="0 0 24 24" fill="#e1251b"><path d="M20 7H4a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v1a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-1a2 2 0 0 1 0-4V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></div>
       <span>优惠</span>
     </div>
-    <div class="yu-msg__quick-item">
-      <div class="yu-msg__quick-ico is-purple"><svg viewBox="0 0 24 24" fill="none" stroke="#9b6dd6" stroke-width="2"><path d="M4 5h16v12H10l-6 4z"/><path d="M8 11h8M8 14h5" stroke-linecap="round"/></svg></div>
+    <div class="yqh_msg__quick-item">
+      <div class="yqh_msg__quick-ico yqh_is-purple"><svg viewBox="0 0 24 24" fill="none" stroke="#9b6dd6" stroke-width="2"><path d="M4 5h16v12H10l-6 4z"/><path d="M8 11h8M8 14h5" stroke-linecap="round"/></svg></div>
       <span>互动</span>
     </div>
   </div>
 
   <!-- 活动日历 -->
-  <div class="yu-msg__bar">
-    <div class="yu-msg__bar-l">
+  <div class="yqh_msg__bar">
+    <div class="yqh_msg__bar-l">
       <b>活动日历</b>
       <span>12 / DEC</span>
     </div>
-    <div class="yu-msg__bar-r">4条新消息 下拉刷新 ⌄</div>
+    <div class="yqh_msg__bar-r">4条新消息 下拉刷新 ⌄</div>
   </div>
 
-  <div class="yu-msg__acts" id="yuActs">
-    <div class="yu-msg__act"><img src="assets/images/kerastase.svg" alt=""><p>月黑风高<br><b>1折抢大牌</b></p></div>
-    <div class="yu-msg__act"><img src="assets/images/shampoo.svg" alt=""><p>洗护小美盒<br><b>9.9起试</b></p></div>
-    <div class="yu-msg__act"><img src="assets/images/battery.svg" alt=""><p>十点抢新<br><b>限量1元</b></p></div>
-    <div class="yu-msg__act"><img src="assets/images/tissue.svg" alt=""><p>个护馆<br><b>超值试用</b></p></div>
-    <div class="yu-msg__act"><img src="assets/images/food.svg" alt=""><p>临期特卖<br><b>大牌5折</b></p></div>
+  <div class="yqh_msg__acts" id="yuActs">
+    <div class="yqh_msg__act"><img src="images/kerastase.svg" alt=""><p>月黑风高<br><b>1折抢大牌</b></p></div>
+    <div class="yqh_msg__act"><img src="images/shampoo.svg" alt=""><p>洗护小美盒<br><b>9.9起试</b></p></div>
+    <div class="yqh_msg__act"><img src="images/battery.svg" alt=""><p>十点抢新<br><b>限量1元</b></p></div>
+    <div class="yqh_msg__act"><img src="images/tissue.svg" alt=""><p>个护馆<br><b>超值试用</b></p></div>
+    <div class="yqh_msg__act"><img src="images/food.svg" alt=""><p>临期特卖<br><b>大牌5折</b></p></div>
   </div>
 
   <!-- 活动推荐 -->
-  <div class="yu-msg__reco">
-    <div class="yu-msg__reco-hd"><b>活动推荐</b><span>›</span></div>
-    <div class="yu-msg__reco-body">
+  <div class="yqh_msg__reco">
+    <div class="yqh_msg__reco-hd"><b>活动推荐</b><span>›</span></div>
+    <div class="yqh_msg__reco-body">
       <p>精选　采销甄选　<span style="color:#e1251b">刚刚想看</span><br>低至五折，限时福利，快去看看吧~</p>
-      <button class="yu-msg__reco-btn" id="yuRecoBtn">去看看</button>
+      <button class="yqh_msg__reco-btn" id="yuRecoBtn">去看看</button>
     </div>
   </div>
 
   <!-- 消息列表 -->
-  <div class="yu-msg__list" id="yuMsgList"></div>
+  <div class="yqh_msg__list" id="yuMsgList"></div>
 
   <!-- 推荐商品 -->
-  <div class="yu-msg__feed">
-    <div class="yu-msg__feed-hd">
-      <span class="is-on">推荐</span><span>JK制服小腿袜</span><span>学院JK裙穿搭</span>
+  <div class="yqh_msg__feed">
+    <div class="yqh_msg__feed-hd">
+      <span class="yqh_is-on">推荐</span><span>JK制服小腿袜</span><span>学院JK裙穿搭</span>
     </div>
-    <div class="yu-msg__feed-list" id="yuMsgFeed"></div>
+    <div class="yqh_msg__feed-list" id="yuMsgFeed"></div>
   </div>
 
-                <div class="yu-tabbar">
-    <div class="yu-tabbar__item" data-tab="home">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_home_off.png" alt=""><img class="yu-ico-on" src="assets/images/tab_home.png" alt=""></span>
+                <div class="yqh_tabbar">
+    <div class="yqh_tabbar__item" data-tab="home">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_home_off.png" alt=""><img class="yqh_ico-on" src="images/tab_home.png" alt=""></span>
       <span>首页</span>
     </div>
-    <div class="yu-tabbar__item" data-tab="explore">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_explore.png" alt=""><img class="yu-ico-on" src="assets/images/tab_explore_on.png" alt=""></span>
+    <div class="yqh_tabbar__item" data-tab="explore">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_explore.png" alt=""><img class="yqh_ico-on" src="images/tab_explore_on.png" alt=""></span>
       <span>逛</span>
     </div>
-    <div class="yu-tabbar__item is-active" data-tab="message">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_message.png" alt=""><img class="yu-ico-on" src="assets/images/tab_message_on.png" alt=""></span>
+    <div class="yqh_tabbar__item yqh_is-active" data-tab="message">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_message.png" alt=""><img class="yqh_ico-on" src="images/tab_message_on.png" alt=""></span>
       <span>消息</span>
     </div>
-    <div class="yu-tabbar__item" data-tab="cart">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_cart.png" alt=""><img class="yu-ico-on" src="assets/images/tab_cart_on.png" alt=""></span>
+    <div class="yqh_tabbar__item" data-tab="cart">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_cart.png" alt=""><img class="yqh_ico-on" src="images/tab_cart_on.png" alt=""></span>
       <span>购物车</span>
     </div>
-    <div class="yu-tabbar__item" data-tab="mine">
-      <span class="yu-icon"><img class="yu-ico-off" src="assets/images/tab_mine.png" alt=""><img class="yu-ico-on" src="assets/images/tab_mine_on.png" alt=""></span>
+    <div class="yqh_tabbar__item" data-tab="mine">
+      <span class="yqh_icon"><img class="yqh_ico-off" src="images/tab_mine.png" alt=""><img class="yqh_ico-on" src="images/tab_mine_on.png" alt=""></span>
       <span>我的</span>
     </div>
   </div>
 </div>
 
-<script src="assets/js/app.js"></script>
+<script src="js/app.js"></script>
 <script>
 /* 消息页交互：fetch 消息数据、下拉刷新、横滑活动、Tab切换（JS效果 4 组） */
 (function(){
-  initTabbar('message');
+  yqh_initTabbar('message');
 
   /* 效果1：fetch 渲染消息列表 */
-  var list = document.getElementById('yuMsgList');
-  yuFetch('messages').then(function(res){
-    var items = res.data || res;
-    list.innerHTML = items.map(function(m){
-      var colors = {'精选':'yellow','好物推荐':'red','物流':'blue','优惠':'red'};
-      return '<div class="yu-msg__item">'+
-        '<div class="yu-msg__av yu-msg__av--'+(colors[m.type]||'blue')+'">'+
+  var yqh_list = document.getElementById('yuMsgList');
+  yqh_fetch('messages').then(function(yqh_res){
+    var yqh_items = yqh_res.data || yqh_res;
+    yqh_list.innerHTML = yqh_items.map(function(yqh_m){
+      var yqh_colors = {'精选':'yellow','好物推荐':'red','物流':'blue','优惠':'red'};
+      return '<div class="yqh_msg__item">'+
+        '<div class="yqh_msg__av yqh_msg__av--'+(yqh_colors[yqh_m.type]||'blue')+'">'+
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v12H9l-5 4z"/></svg>'+
         '</div>'+
-        '<div class="yu-msg__body">'+
-          '<div class="yu-msg__body-top"><b>'+m.title+'</b><span class="yu-msg__tag">'+m.type+'</span></div>'+
-          '<p>'+m.desc+'</p>'+
+        '<div class="yqh_msg__body">'+
+          '<div class="yqh_msg__body-top"><b>'+yqh_m.title+'</b><span class="yqh_msg__tag">'+yqh_m.type+'</span></div>'+
+          '<p>'+yqh_m.desc+'</p>'+
         '</div>'+
-        '<span class="yu-msg__time">'+m.time+'</span>'+
+        '<span class="yqh_msg__time">'+yqh_m.time+'</span>'+
       '</div>';
     }).join('');
   });
 
   /* 效果2：fetch 渲染推荐商品 */
-  var feed = document.getElementById('yuMsgFeed');
-  yuFetch('products').then(function(res){
-    feed.innerHTML = ((res.data||res).slice(0,4)).map(function(p){
-      return '<a class="yu-goods" href="detail.html?id='+p.id+'">'+
-        '<div class="yu-goods__img"><img src="assets/images/'+p.img+'.svg" alt=""></div>'+
-        '<p class="yu-goods__title">'+p.title+'</p>'+
-        '<span class="yu-goods__price">¥'+p.price+'</span>'+
+  var yqh_feed = document.getElementById('yuMsgFeed');
+  yqh_fetch('products').then(function(yqh_res){
+    yqh_feed.innerHTML = ((yqh_res.data||yqh_res).slice(0,4)).map(function(yqh_p){
+      return '<a class="yqh_goods" href="detail.html?id='+yqh_p.id+'">'+
+        '<div class="yqh_goods__img"><img src="images/'+yqh_p.img+'.svg" alt=""></div>'+
+        '<p class="yqh_goods__title">'+yqh_p.title+'</p>'+
+        '<span class="yqh_goods__price">¥'+yqh_p.price+'</span>'+
       '</a>';
     }).join('');
   });
 
   /* 效果3：下拉刷新 */
-  var startY = 0;
-  document.addEventListener('touchstart', function(e){ startY = e.touches[0].clientY; }, {passive:true});
-  document.addEventListener('touchend', function(e){
-    if(e.changedTouches[0].clientY - startY > 80 && window.scrollY === 0){
-      yuToast('已是最新消息');
+  var yqh_startY = 0;
+  document.addEventListener('touchstart', function(yqh_e){ yqh_startY = yqh_e.touches[0].clientY; }, {passive:true});
+  document.addEventListener('touchend', function(yqh_e){
+    if(yqh_e.changedTouches[0].clientY - yqh_startY > 80 && window.scrollY === 0){
+      yqh_toast('已是最新消息');
     }
   }, {passive:true});
 
   /* 效果4：活动推荐按钮 */
   document.getElementById('yuRecoBtn').addEventListener('click', function(){
-    yuToast('正在进入采销甄选会场');
+    yqh_toast('正在进入采销甄选会场');
     setTimeout(function(){ location.href='list.html'; }, 700);
   });
 
   /* 效果5：推荐 Tab 切换 */
-  document.querySelectorAll('.yu-msg__feed-hd span').forEach(function(t){
-    t.addEventListener('click', function(){
-      document.querySelectorAll('.yu-msg__feed-hd span').forEach(function(x){x.classList.remove('is-on');});
-      t.classList.add('is-on');
+  document.querySelectorAll('.yqh_msg__feed-hd span').forEach(function(yqh_t){
+    yqh_t.addEventListener('click', function(){
+      document.querySelectorAll('.yqh_msg__feed-hd span').forEach(function(yqh_x){yqh_x.classList.remove('yqh_is-on');});
+      yqh_t.classList.add('yqh_is-on');
     });
   });
 })();

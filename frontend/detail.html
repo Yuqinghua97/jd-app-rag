@@ -1,219 +1,219 @@
 <!DOCTYPE html>
-<!-- 学号：24002120419　姓名：于清华　时间：2026-12-08　京东APP仿站 - 商品详情页（三级内容页） -->
+<!-- 姓名：于清华 | 学号：24002120419 | 时间：2026-12-09 | 大模型：Kimi-K3.1-Pro -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>商品详情 · 于清华 24002120419</title>
-<link rel="stylesheet" href="assets/css/yuqinghua.css">
+<link rel="stylesheet" href="css/yuqinghua.css">
 <style>
 /* ===== 商品详情页专用样式 ===== */
-.yu-detail{background:#f4f4f4;padding-bottom:64px}
-.yu-detail__top{position:absolute;top:48px;left:0;right:0;z-index:30;display:flex;justify-content:space-between;padding:0 14px}
-.yu-detail__round{width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#fff;backdrop-filter:blur(4px)}
-.yu-detail__round svg{width:20px;height:20px}
-.yu-detail__rounds{display:flex;gap:10px}
+.yqh_detail{background:#f4f4f4;padding-bottom:64px}
+.yqh_detail__top{position:absolute;top:48px;left:0;right:0;z-index:30;display:flex;justify-content:space-between;padding:0 14px}
+.yqh_detail__round{width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#fff;backdrop-filter:blur(4px)}
+.yqh_detail__round svg{width:20px;height:20px}
+.yqh_detail__rounds{display:flex;gap:10px}
 
-.yu-detail__hero{position:relative;height:340px;background:#f7f7f7}
-.yu-detail__hero img{width:100%;height:100%;object-fit:contain}
-.yu-detail__dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
-.yu-detail__dot{width:6px;height:6px;border-radius:3px;background:#ccc}
-.yu-detail__dot.is-on{background:var(--yu-red);width:12px}
+.yqh_detail__hero{position:relative;height:340px;background:#f7f7f7}
+.yqh_detail__hero img{width:100%;height:100%;object-fit:contain}
+.yqh_detail__dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
+.yqh_detail__dot{width:6px;height:6px;border-radius:3px;background:#ccc}
+.yqh_detail__dot.yqh_is-on{background:var(--yqh_red);width:12px}
 
-.yu-detail__pricebar{background:linear-gradient(90deg,#fff0f0,#fff);padding:12px 14px 10px;display:flex;align-items:flex-end;justify-content:space-between}
-.yu-detail__price{color:var(--yu-red);font-weight:800;font-size:28px;line-height:1}
-.yu-detail__price small{font-size:14px}
-.yu-detail__price del{color:#999;font-size:12px;font-weight:400;margin-left:6px}
-.yu-detail__sales{font-size:11px;color:#999;text-align:right;line-height:1.5}
-.yu-detail__sales b{color:var(--yu-red)}
+.yqh_detail__pricebar{background:linear-gradient(90deg,#fff0f0,#fff);padding:12px 14px 10px;display:flex;align-items:flex-end;justify-content:space-between}
+.yqh_detail__price{color:var(--yqh_red);font-weight:800;font-size:28px;line-height:1}
+.yqh_detail__price small{font-size:14px}
+.yqh_detail__price del{color:#999;font-size:12px;font-weight:400;margin-left:6px}
+.yqh_detail__sales{font-size:11px;color:#999;text-align:right;line-height:1.5}
+.yqh_detail__sales b{color:var(--yqh_red)}
 
-.yu-detail__titlebox{background:#fff;padding:12px 14px}
-.yu-detail__title{font-size:16px;font-weight:600;line-height:1.4}
-.yu-detail__title em{font-style:normal;background:var(--yu-red);color:#fff;font-size:11px;border-radius:3px;padding:1px 4px;margin-right:4px}
-.yu-detail__tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.yu-detail__tag{font-size:10px;color:var(--yu-red);border:1px solid #f3b5b0;border-radius:3px;padding:2px 5px}
-.yu-detail__tag--fill{background:var(--yu-red);color:#fff}
+.yqh_detail__titlebox{background:#fff;padding:12px 14px}
+.yqh_detail__title{font-size:16px;font-weight:600;line-height:1.4}
+.yqh_detail__title em{font-style:normal;background:var(--yqh_red);color:#fff;font-size:11px;border-radius:3px;padding:1px 4px;margin-right:4px}
+.yqh_detail__tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.yqh_detail__tag{font-size:10px;color:var(--yqh_red);border:1px solid #f3b5b0;border-radius:3px;padding:2px 5px}
+.yqh_detail__tag--fill{background:var(--yqh_red);color:#fff}
 
-.yu-detail__section{background:#fff;margin-top:10px;padding:12px 14px}
-.yu-detail__row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid #f6f6f6}
-.yu-detail__row:last-child{border-bottom:none}
-.yu-detail__row-l{color:#888;width:54px;flex-shrink:0}
-.yu-detail__row-r{flex:1;display:flex;align-items:center;justify-content:space-between;color:#333}
-.yu-detail__row-r svg{width:14px;height:14px;color:#bbb}
-.yu-detail__spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.yu-detail__spec span{font-size:12px;background:#f6f6f6;border:1px solid transparent;border-radius:4px;padding:6px 12px}
-.yu-detail__spec span.is-on{background:#fff1f0;color:var(--yu-red);border-color:var(--yu-red)}
+.yqh_detail__section{background:#fff;margin-top:10px;padding:12px 14px}
+.yqh_detail__row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid #f6f6f6}
+.yqh_detail__row:last-child{border-bottom:none}
+.yqh_detail__row-l{color:#888;width:54px;flex-shrink:0}
+.yqh_detail__row-r{flex:1;display:flex;align-items:center;justify-content:space-between;color:#333}
+.yqh_detail__row-r svg{width:14px;height:14px;color:#bbb}
+.yqh_detail__spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.yqh_detail__spec span{font-size:12px;background:#f6f6f6;border:1px solid transparent;border-radius:4px;padding:6px 12px}
+.yqh_detail__spec span.yqh_is-on{background:#fff1f0;color:var(--yqh_red);border-color:var(--yqh_red)}
 
-.yu-detail__shop{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;margin-top:10px}
-.yu-detail__shop img{width:42px;height:42px;border-radius:6px}
-.yu-detail__shop-info{flex:1}
-.yu-detail__shop-info b{font-size:14px}
-.yu-detail__shop-info p{font-size:11px;color:#999;margin-top:3px}
-.yu-detail__shop-btn{border:1px solid var(--yu-red);color:var(--yu-red);font-size:12px;border-radius:14px;padding:5px 12px}
+.yqh_detail__shop{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;margin-top:10px}
+.yqh_detail__shop img{width:42px;height:42px;border-radius:6px}
+.yqh_detail__shop-info{flex:1}
+.yqh_detail__shop-info b{font-size:14px}
+.yqh_detail__shop-info p{font-size:11px;color:#999;margin-top:3px}
+.yqh_detail__shop-btn{border:1px solid var(--yqh_red);color:var(--yqh_red);font-size:12px;border-radius:14px;padding:5px 12px}
 
-.yu-detail__comment{background:#fff;margin-top:10px;padding:12px 14px}
-.yu-detail__comment-hd{display:flex;align-items:center;justify-content:space-between}
-.yu-detail__comment-hd b{font-size:15px}
-.yu-detail__comment-hd span{font-size:12px;color:#999}
-.yu-detail__comment-user{display:flex;align-items:center;gap:8px;margin-top:12px}
-.yu-detail__comment-user img{width:32px;height:32px;border-radius:50%}
-.yu-detail__comment-user div{font-size:12px}
-.yu-detail__comment-user p{font-size:12px;color:#666;margin-top:4px}
-.yu-detail__stars{color:#ff9a00;font-size:12px;letter-spacing:2px}
+.yqh_detail__comment{background:#fff;margin-top:10px;padding:12px 14px}
+.yqh_detail__comment-hd{display:flex;align-items:center;justify-content:space-between}
+.yqh_detail__comment-hd b{font-size:15px}
+.yqh_detail__comment-hd span{font-size:12px;color:#999}
+.yqh_detail__comment-user{display:flex;align-items:center;gap:8px;margin-top:12px}
+.yqh_detail__comment-user img{width:32px;height:32px;border-radius:50%}
+.yqh_detail__comment-user div{font-size:12px}
+.yqh_detail__comment-user p{font-size:12px;color:#666;margin-top:4px}
+.yqh_detail__stars{color:#ff9a00;font-size:12px;letter-spacing:2px}
 
-.yu-detail__imgs{background:#fff;margin-top:10px;padding:12px 14px}
-.yu-detail__imgs h3{font-size:15px;text-align:center;margin-bottom:10px}
-.yu-detail__imgs img{width:100%;border-radius:8px;margin-bottom:8px}
+.yqh_detail__imgs{background:#fff;margin-top:10px;padding:12px 14px}
+.yqh_detail__imgs h3{font-size:15px;text-align:center;margin-bottom:10px}
+.yqh_detail__imgs img{width:100%;border-radius:8px;margin-bottom:8px}
 
-.yu-detail__bar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:414px;height:58px;background:#fff;border-top:1px solid #eee;z-index:200;display:flex;align-items:center;padding:0 10px;gap:8px}
-.yu-detail__bar-act{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#666;width:44px}
-.yu-detail__bar-act svg{width:22px;height:22px}
-.yu-detail__bar-btn{flex:1;height:40px;border-radius:20px;font-size:14px;font-weight:700;text-align:center;line-height:40px}
-.yu-detail__bar-btn--cart{background:#fff0ed;color:var(--yu-red);border:1px solid var(--yu-red)}
-.yu-detail__bar-btn--buy{background:var(--yu-red);color:#fff}
+.yqh_detail__bar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:414px;height:58px;background:#fff;border-top:1px solid #eee;z-index:200;display:flex;align-items:center;padding:0 10px;gap:8px}
+.yqh_detail__bar-act{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#666;width:44px}
+.yqh_detail__bar-act svg{width:22px;height:22px}
+.yqh_detail__bar-btn{flex:1;height:40px;border-radius:20px;font-size:14px;font-weight:700;text-align:center;line-height:40px}
+.yqh_detail__bar-btn--cart{background:#fff0ed;color:var(--yqh_red);border:1px solid var(--yqh_red)}
+.yqh_detail__bar-btn--buy{background:var(--yqh_red);color:#fff}
 </style>
 </head>
 <body>
-<div class="yu-phone yu-detail">
+<div class="yqh_phone yqh_detail">
 
   
-  <div class="yu-detail__top">
-    <div class="yu-detail__round" id="yuBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></div>
-    <div class="yu-detail__rounds">
-      <div class="yu-detail__round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div>
-      <div class="yu-detail__round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg></div>
+  <div class="yqh_detail__top">
+    <div class="yqh_detail__round" id="yuBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></div>
+    <div class="yqh_detail__rounds">
+      <div class="yqh_detail__round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div>
+      <div class="yqh_detail__round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg></div>
     </div>
   </div>
 
-  <div class="yu-detail__hero" id="yuHero">
-    <img id="yuHeroImg" src="assets/images/tissue.svg" alt="商品图">
-    <div class="yu-detail__dots">
-      <span class="yu-detail__dot is-on"></span><span class="yu-detail__dot"></span><span class="yu-detail__dot"></span>
+  <div class="yqh_detail__hero" id="yuHero">
+    <img id="yuHeroImg" src="images/tissue.svg" alt="商品图">
+    <div class="yqh_detail__dots">
+      <span class="yqh_detail__dot yqh_is-on"></span><span class="yqh_detail__dot"></span><span class="yqh_detail__dot"></span>
     </div>
   </div>
 
-  <div class="yu-detail__pricebar">
-    <div class="yu-detail__price" id="yuPrice"><small>¥</small>3.29<del id="yuOrigin">¥6.58</del></div>
-    <div class="yu-detail__sales"><b>同款低价</b><br>已售 <span id="yuSales">8万+</span> 件</div>
+  <div class="yqh_detail__pricebar">
+    <div class="yqh_detail__price" id="yuPrice"><small>¥</small>3.29<del id="yuOrigin">¥6.58</del></div>
+    <div class="yqh_detail__sales"><b>同款低价</b><br>已售 <span id="yuSales">8万+</span> 件</div>
   </div>
 
-  <div class="yu-detail__titlebox">
-    <div class="yu-detail__title" id="yuTitle"><em>自营</em>桔子姑娘大包抽纸5层加厚 母婴适用纸巾 面巾纸</div>
-    <div class="yu-detail__tags">
-      <span class="yu-detail__tag yu-detail__tag--fill">买贵双倍赔</span>
-      <span class="yu-detail__tag">7天价保</span>
-      <span class="yu-detail__tag">包邮</span>
+  <div class="yqh_detail__titlebox">
+    <div class="yqh_detail__title" id="yuTitle"><em>自营</em>桔子姑娘大包抽纸5层加厚 母婴适用纸巾 面巾纸</div>
+    <div class="yqh_detail__tags">
+      <span class="yqh_detail__tag yqh_detail__tag--fill">买贵双倍赔</span>
+      <span class="yqh_detail__tag">7天价保</span>
+      <span class="yqh_detail__tag">包邮</span>
     </div>
   </div>
 
-  <div class="yu-detail__section">
-    <div class="yu-detail__row"><span class="yu-detail__row-l">配送</span><div class="yu-detail__row-r">北京朝阳区 → 辽宁大连 甘井子区 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 3l5 5-5 5"/></svg></div></div>
-    <div class="yu-detail__row"><span class="yu-detail__row-l">服务</span><div class="yu-detail__row-r">由京东自营发货并提供售后 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 3l5 5-5 5"/></svg></div></div>
-    <div class="yu-detail__row"><span class="yu-detail__row-l">选择</span><div class="yu-detail__row-r"><div class="yu-detail__spec" id="yuSpec"><span class="is-on">3层 130抽*3包</span><span>3层 130抽*6包</span><span>5层 100抽*6包</span></div></div></div>
+  <div class="yqh_detail__section">
+    <div class="yqh_detail__row"><span class="yqh_detail__row-l">配送</span><div class="yqh_detail__row-r">北京朝阳区 → 辽宁大连 甘井子区 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 3l5 5-5 5"/></svg></div></div>
+    <div class="yqh_detail__row"><span class="yqh_detail__row-l">服务</span><div class="yqh_detail__row-r">由京东自营发货并提供售后 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 3l5 5-5 5"/></svg></div></div>
+    <div class="yqh_detail__row"><span class="yqh_detail__row-l">选择</span><div class="yqh_detail__row-r"><div class="yqh_detail__spec" id="yuSpec"><span class="yqh_is-on">3层 130抽*3包</span><span>3层 130抽*6包</span><span>5层 100抽*6包</span></div></div></div>
   </div>
 
-  <div class="yu-detail__shop">
-    <img src="assets/images/joy.svg" alt="">
-    <div class="yu-detail__shop-info"><b>京东自营旗舰店</b><p>京东自营 · 正品保障 · 极速发货</p></div>
-    <button class="yu-detail__shop-btn" id="yuEnterShop">进店逛逛</button>
+  <div class="yqh_detail__shop">
+    <img src="images/joy.svg" alt="">
+    <div class="yqh_detail__shop-info"><b>京东自营旗舰店</b><p>京东自营 · 正品保障 · 极速发货</p></div>
+    <button class="yqh_detail__shop-btn" id="yuEnterShop">进店逛逛</button>
   </div>
 
-  <div class="yu-detail__comment">
-    <div class="yu-detail__comment-hd"><b>商品评价 <span style="color:#999;font-size:12px;font-weight:400">(20万+)</span></b><span>全部评价 ›</span></div>
-    <div class="yu-detail__comment-user">
-      <img src="assets/images/avatar.svg" alt="">
+  <div class="yqh_detail__comment">
+    <div class="yqh_detail__comment-hd"><b>商品评价 <span style="color:#999;font-size:12px;font-weight:400">(20万+)</span></b><span>全部评价 ›</span></div>
+    <div class="yqh_detail__comment-user">
+      <img src="images/avatar.svg" alt="">
       <div>
-        <span class="yu-detail__stars">★★★★★</span> jd_48210iy0w7
+        <span class="yqh_detail__stars">★★★★★</span> jd_48210iy0w7
         <p>纸质厚实，不掉屑，带着上学很够用，价格实惠，回购多次！</p>
       </div>
     </div>
   </div>
 
-  <div class="yu-detail__imgs">
+  <div class="yqh_detail__imgs">
     <h3>—— 商品详情 ——</h3>
-    <img src="assets/images/tissue.svg" alt="">
-    <img src="assets/images/tissue-green.svg" alt="">
+    <img src="images/tissue.svg" alt="">
+    <img src="images/tissue-green.svg" alt="">
   </div>
 
-  <div class="yu-detail__bar">
-    <div class="yu-detail__bar-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/></svg>客服</div>
-    <div class="yu-detail__bar-act" id="yuFavDetail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.8 6.2 6.7.7-5 4.6 1.4 6.5L12 17.6 6.1 21l1.4-6.5-5-4.6 6.7-.7z"/></svg>收藏</div>
-    <a href="cart.html" class="yu-detail__bar-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.5 11h10l2.5-8H6"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg>购物车</a>
-    <div class="yu-detail__bar-btn yu-detail__bar-btn--cart" id="yuAddCart">加入购物车</div>
-    <div class="yu-detail__bar-btn yu-detail__bar-btn--buy" id="yuBuyNow">立即购买</div>
+  <div class="yqh_detail__bar">
+    <div class="yqh_detail__bar-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/></svg>客服</div>
+    <div class="yqh_detail__bar-act" id="yuFavDetail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.8 6.2 6.7.7-5 4.6 1.4 6.5L12 17.6 6.1 21l1.4-6.5-5-4.6 6.7-.7z"/></svg>收藏</div>
+    <a href="cart.html" class="yqh_detail__bar-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.5 11h10l2.5-8H6"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg>购物车</a>
+    <div class="yqh_detail__bar-btn yqh_detail__bar-btn--cart" id="yuAddCart">加入购物车</div>
+    <div class="yqh_detail__bar-btn yqh_detail__bar-btn--buy" id="yuBuyNow">立即购买</div>
   </div>
 </div>
 
-<script src="assets/js/app.js"></script>
+<script src="js/app.js"></script>
 <script>
 /* 详情页交互：接口详情、轮播、规格选择、收藏、加购（JS效果 6 组） */
 (function(){
-  var params = new URLSearchParams(location.search);
-  var id = +(params.get('id') || 1);
-  var product = null;
+  var yqh_params = new URLSearchParams(location.search);
+  var yqh_id = +(yqh_params.get('id') || 1);
+  var yqh_product = null;
 
   /* 效果1：GET /api/products/detail 接口渲染详情 */
-  yuApi('/products/detail?id=' + id).then(function(res){
-    product = res.data;
-    document.getElementById('yuHeroImg').src = 'assets/images/' + product.img + '.svg';
-    document.getElementById('yuTitle').innerHTML = '<em>自营</em>' + product.title;
-    document.getElementById('yuPrice').innerHTML = '<small>¥</small>' + product.price + '<del id="yuOrigin">¥' + product.origin + '</del>';
-    document.getElementById('yuSales').textContent = product.sales;
-    imgs[0] = product.img;
-    document.querySelector('.yu-detail__shop-info b').textContent = product.shop;
-    document.title = product.title + ' · 于清华 24002120419';
+  yqh_api('/products/detail?id=' + yqh_id).then(function(yqh_res){
+    yqh_product = yqh_res.data;
+    document.getElementById('yuHeroImg').src = 'images/' + yqh_product.img + '.svg';
+    document.getElementById('yuTitle').innerHTML = '<em>自营</em>' + yqh_product.title;
+    document.getElementById('yuPrice').innerHTML = '<small>¥</small>' + yqh_product.price + '<del id="yuOrigin">¥' + yqh_product.origin + '</del>';
+    document.getElementById('yuSales').textContent = yqh_product.sales;
+    yqh_imgs[0] = yqh_product.img;
+    document.querySelector('.yqh_detail__shop-info b').textContent = yqh_product.shop;
+    document.title = yqh_product.title + ' · 于清华 24002120419';
     /* 详情内容明显多于列表：追加规格与服务说明 */
-    var box = document.querySelector('.yu-detail__imgs');
-    var p = document.createElement('p');
-    p.style.cssText = 'font-size:13px;color:#555;line-height:1.8;margin:10px 0 6px';
-    p.textContent = product.description;
-    box.insertBefore(p, box.querySelector('h3').nextSibling);
+    var yqh_box = document.querySelector('.yqh_detail__imgs');
+    var yqh_p = document.createElement('p');
+    yqh_p.style.cssText = 'font-size:13px;color:#555;line-height:1.8;margin:10px 0 6px';
+    yqh_p.textContent = yqh_product.description;
+    yqh_box.insertBefore(yqh_p, yqh_box.querySelector('h3').nextSibling);
     /* 相关推荐 */
-    if(product.related && product.related.length){
-      var rel = document.createElement('div');
-      rel.style.cssText = 'margin-top:12px;font-size:13px;color:#333';
-      rel.innerHTML = '<b>相关推荐：</b>' + product.related.map(function(r){
-        return '<a href="detail.html?id='+r.id+'" style="color:#2f6fb7;margin-right:10px">'+r.title.slice(0,10)+'</a>';
+    if(yqh_product.related && yqh_product.related.length){
+      var yqh_rel = document.createElement('div');
+      yqh_rel.style.cssText = 'margin-top:12px;font-size:13px;color:#333';
+      yqh_rel.innerHTML = '<b>相关推荐：</b>' + yqh_product.related.map(function(yqh_r){
+        return '<a href="detail.html?id='+yqh_r.id+'" style="color:#2f6fb7;margin-right:10px">'+yqh_r.title.slice(0,10)+'</a>';
       }).join('');
-      box.appendChild(rel);
+      yqh_box.appendChild(yqh_rel);
     }
-  }).catch(function(err){ yuToast(err.message || '商品加载失败'); });
+  }).catch(function(yqh_err){ yqh_toast(yqh_err.message || '商品加载失败'); });
 
   /* 效果2：轮播图（多图切换） */
-  var imgs = ['tissue','tissue-green','kerastase'];
-  var dots = document.querySelectorAll('.yu-detail__dot');
-  var heroImg = document.getElementById('yuHeroImg'), n = 0;
+  var yqh_imgs = ['tissue','tissue-green','kerastase'];
+  var yqh_dots = document.querySelectorAll('.yqh_detail__dot');
+  var yqh_heroImg = document.getElementById('yuHeroImg'), yqh_n = 0;
   setInterval(function(){
-    n = (n + 1) % imgs.length;
-    heroImg.src = 'assets/images/' + imgs[n] + '.svg';
-    dots.forEach(function(d,i){ d.classList.toggle('is-on', i === n); });
+    yqh_n = (yqh_n + 1) % yqh_imgs.length;
+    yqh_heroImg.src = 'images/' + yqh_imgs[yqh_n] + '.svg';
+    yqh_dots.forEach(function(yqh_d,yqh_i){ yqh_d.classList.toggle('yqh_is-on', yqh_i === yqh_n); });
   }, 3200);
 
   /* 效果3：规格选择 */
-  document.getElementById('yuSpec').addEventListener('click', function(e){
-    if(e.target.tagName === 'SPAN'){
-      this.querySelectorAll('span').forEach(function(s){s.classList.remove('is-on');});
-      e.target.classList.add('is-on');
-      yuToast('已选择：' + e.target.textContent);
+  document.getElementById('yuSpec').addEventListener('click', function(yqh_e){
+    if(yqh_e.target.tagName === 'SPAN'){
+      this.querySelectorAll('span').forEach(function(yqh_s){yqh_s.classList.remove('yqh_is-on');});
+      yqh_e.target.classList.add('yqh_is-on');
+      yqh_toast('已选择：' + yqh_e.target.textContent);
     }
   });
 
   /* 效果4：收藏切换 */
   document.getElementById('yuFavDetail').addEventListener('click', function(){
-    this.classList.toggle('is-active');
-    var svg = this.querySelector('svg');
-    svg.setAttribute('fill', this.classList.contains('is-active') ? '#e1251b' : 'none');
-    svg.setAttribute('stroke', this.classList.contains('is-active') ? '#e1251b' : 'currentColor');
-    yuToast(this.classList.contains('is-active') ? '收藏成功' : '已取消收藏');
+    this.classList.toggle('yqh_is-active');
+    var yqh_svg = this.querySelector('svg');
+    yqh_svg.setAttribute('fill', this.classList.contains('yqh_is-active') ? '#e1251b' : 'none');
+    yqh_svg.setAttribute('stroke', this.classList.contains('yqh_is-active') ? '#e1251b' : 'currentColor');
+    yqh_toast(this.classList.contains('yqh_is-active') ? '收藏成功' : '已取消收藏');
   });
 
   /* 效果5：加入购物车 / 立即购买 */
-  document.getElementById('yuAddCart').addEventListener('click', function(){ yuToast('已加入购物车'); });
-  document.getElementById('yuBuyNow').addEventListener('click', function(){ yuToast('正在提交订单...'); });
+  document.getElementById('yuAddCart').addEventListener('click', function(){ yqh_toast('已加入购物车'); });
+  document.getElementById('yuBuyNow').addEventListener('click', function(){ yqh_toast('正在提交订单...'); });
 
   /* 效果6：返回 */
   document.getElementById('yuBack').addEventListener('click', function(){ history.back(); });
-  document.getElementById('yuEnterShop').addEventListener('click', function(){ yuToast('正在进入店铺'); });
+  document.getElementById('yuEnterShop').addEventListener('click', function(){ yqh_toast('正在进入店铺'); });
 })();
 </script>
 </body>
