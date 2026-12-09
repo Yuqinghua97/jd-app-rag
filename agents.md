@@ -34,9 +34,11 @@
 │   ├── utils/              # 统一响应格式、认证工具
 │   ├── data/               # 运行时数据（不提交）
 │   ├── uploads/            # 上传临时目录
-│   ├── yu_interface.md     # 接口清单
-│   └── yu_database.md      # 数据库设计
+│   └── scripts/            # 数据库导出、接口自测脚本
 ├── yuqinghua_prompt.md     # 提示词工程记录（根目录）
+├── yu_interface.md         # 接口文档（根目录，请求参数 + 响应示例）
+├── yu_database.md          # 数据库文档（根目录，ER + 表结构 + 测试数据）
+├── schema.sql              # 数据库导出文件（根目录，可直接重建）
 ├── AGENTS.md
 └── README.md
 ```
@@ -61,7 +63,7 @@
 ## 四、接口与文档约定
 
 - 统一响应 `{ "code": 0, "msg": "ok", "message": "ok", "data": {} }`，`code=0` 成功，非 0 失败；分页统一 `{ total, page, size, list }`。
-- 接口变更追加到 `backend/yu_interface.md`；数据库变更追加到 `backend/yu_database.md`；每次向 AI 发开发指令后，向根目录 `yuqinghua_prompt.md` 追加「时间 | 提示词全文 | 大模型名称」。
+- 接口变更追加到根目录 `yu_interface.md`；数据库变更更新根目录 `yu_database.md`，并运行 `cd backend && node scripts/export-schema.js` 重新导出 `schema.sql`；每次向 AI 发开发指令后，向根目录 `yuqinghua_prompt.md` 追加「时间 | 提示词全文 | 大模型名称」。
 
 ## 五、代码风格约定
 

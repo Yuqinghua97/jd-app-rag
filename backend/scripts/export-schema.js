@@ -1,7 +1,7 @@
 /* ==============================================================================
    京东 APP 仿站 —— 后端脚本 backend/scripts/export-schema.js
-   作者：于清华   学号：24002120419   时间：2026-12-08
-   作用：从 backend/data/jd.sqlite 导出全部 yu_ 表的建表 SQL 到 backend/schema.sql
+   作者：于清华   学号：24002120419   时间：2026-12-09
+   作用：从 backend/data/jd.sqlite 导出全部 yu_ 表的建表 SQL 与测试数据到根目录 schema.sql
    用法：cd backend && node scripts/export-schema.js
    ============================================================================== */
 const fs = require('fs');
@@ -9,7 +9,7 @@ const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
 
 const dbPath = path.join(__dirname, '..', 'data', 'jd.sqlite');
-const outPath = path.join(__dirname, '..', 'schema.sql');
+const outPath = path.join(__dirname, '..', '..', 'schema.sql');
 
 if (!fs.existsSync(dbPath)) {
   console.error('数据库不存在，请先 npm start 启动一次以自动建库：' + dbPath);
@@ -17,29 +17,71 @@ if (!fs.existsSync(dbPath)) {
 }
 
 const db = new DatabaseSync(dbPath);
-const rows = db.prepare(
+
+/* 导出顺序：按外键依赖排列，便于直接重建；yu_tokens 为运行时登录态，不导出 */
+const DATA_TABLES = [
+  'yu_users', 'yu_categories', 'yu_products', 'yu_orders',
+  'yu_sessions', 'yu_messages', 'yu_kb_documents', 'yu_kb_chunks'
+];
+
+const ddlRows = db.prepare(
   "SELECT type, name, sql FROM sqlite_master " +
   "WHERE sql IS NOT NULL AND name LIKE 'yu_%' " +
   "ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'index' THEN 2 ELSE 3 END, name"
 ).all();
-db.close();
+
+function sqlValue(v) {
+  if (v === null || v === undefined) return 'NULL';
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : 'NULL';
+  if (v instanceof Uint8Array) return "X'" + Buffer.from(v).toString('hex') + "'";
+  return "'" + String(v).replace(/'/g, "''") + "'";
+}
+
+function dataSql(table) {
+  let columns;
+  try {
+    columns = db.prepare('PRAGMA table_info(' + table + ')').all().map(c => c.name);
+  } catch (e) {
+    return '';
+  }
+  if (!columns.length) return '';
+  const rows = db.prepare('SELECT * FROM ' + table).all();
+  if (!rows.length) return '-- 表数据：' + table + '（0 行，跳过）\n';
+
+  let out = '-- 表数据：' + table + '（' + rows.length + ' 行）\n';
+  const BATCH = 20;
+  for (let i = 0; i < rows.length; i += BATCH) {
+    const part = rows.slice(i, i + BATCH);
+    out += 'INSERT INTO ' + table + ' (' + columns.join(', ') + ') VALUES\n' +
+      part.map(r => '(' + columns.map(c => sqlValue(r[c])).join(', ') + ')').join(',\n') + ';\n';
+  }
+  return out;
+}
 
 const header = [
   '-- =============================================================================',
-  '-- 京东 APP 仿站 数据库建表脚本（路径 A：SQLite 真实数据库）',
-  '-- 作者：于清华   学号：24002120419   时间：2026-12-08',
+  '-- 京东 APP 仿站 数据库导出文件（路径 A：SQLite 真实数据库）',
+  '-- 作者：于清华   学号：24002120419   时间：2026-12-09',
   '-- 说明：由 backend/scripts/export-schema.js 从 backend/data/jd.sqlite 自动导出，',
-  '--       表名统一 yu_ 前缀，可直接执行以重建全部表结构与索引。',
+  '--       包含 9 张 yu_ 表的建表语句与测试数据，可直接执行重建数据库。',
+  '-- 重建：sqlite3 backend/data/jd.sqlite < schema.sql',
+  '--       （或 node:sqlite 打开新库后执行本文件全部语句）',
+  '-- 测试账号：管理员 admin / admin123；普通用户 demo / 123456',
+  '-- 注意：yu_tokens 为运行时登录令牌，未导出。',
   '-- =============================================================================',
   '',
   'PRAGMA journal_mode = WAL;',
-  'PRAGMA foreign_keys = ON;',
+  'PRAGMA foreign_keys = OFF;',
   ''
 ].join('\n');
 
-const body = rows.map(function (r) {
-  return '-- ' + (r.type === 'table' ? '表' : '索引') + '：' + r.name + '\n' + r.sql + ';';
+const ddl = ddlRows.map(function (r) {
+  return '-- ' + (r.type === 'table' ? '表结构' : '索引') + '：' + r.name + '\n' + r.sql + ';';
 }).join('\n\n');
 
-fs.writeFileSync(outPath, header + '\n' + body + '\n', 'utf8');
-console.log('已导出 ' + rows.length + ' 条建表/索引语句到 ' + outPath);
+const data = DATA_TABLES.map(dataSql).filter(Boolean).join('\n');
+const footer = '\nPRAGMA foreign_keys = ON;\n';
+
+fs.writeFileSync(outPath, header + '\n' + ddl + '\n\n' + data + footer, 'utf8');
+db.close();
+console.log('已导出 ' + ddlRows.length + ' 条建表/索引语句与 ' + DATA_TABLES.length + ' 张表数据到 ' + outPath);

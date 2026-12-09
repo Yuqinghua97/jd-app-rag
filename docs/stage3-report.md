@@ -48,10 +48,10 @@
 │   └── data/                       # 本地 JSON 数据
 ├── backend/                        # 中间层 + 数据层
 │   ├── server.js                   # 入口：静态托管 + /api 路由
-│   ├── routes/  services/  store/  utils/  db/
-│   ├── yu_interface.md  yu_database.md  schema.sql
+│   ├── routes/  services/  store/  utils/  db/  scripts/
 │   └── data/jd.sqlite              # SQLite 数据库（运行时生成，已在 .gitignore）
 ├── docs/                           # 阶段报告、原型稿与截图
+├── yu_interface.md  yu_database.md  schema.sql   # 根目录交付文档
 ├── agents.md  README.md  yuqinghua_prompt.md
 └── package.json
 ```

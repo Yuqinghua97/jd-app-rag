@@ -5,7 +5,7 @@
 
 /* 存储层（路径 A：SQLite 真实数据库）
  * 会话 / 消息 / 知识库文档 / 向量块 全部持久化到 backend/data/jd.sqlite
- * 表结构见 backend/yu_database.md
+ * 表结构见根目录 yu_database.md
  */
 const crypto = require('crypto');
 const { db } = require('../db');

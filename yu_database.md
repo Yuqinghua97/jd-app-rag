@@ -216,11 +216,11 @@ npm start          # 首次启动自动建库、建表、写入种子数据
 验证 SQL：
 
 ```sql
-SELECT COUNT(*) FROM yu_products;      -- 15
+SELECT COUNT(*) FROM yu_products;      -- 27
 SELECT COUNT(*) FROM yu_categories;    -- 8
-SELECT COUNT(*) FROM yu_users;         -- 2~3
+SELECT COUNT(*) FROM yu_users;         -- 2
 SELECT COUNT(*) FROM yu_orders;        -- 50
-SELECT name, chunk_count FROM yu_kb_documents;
+SELECT name, chunk_count FROM yu_kb_documents;  -- 1 篇 / 2 个片段
 ```
 
 数据库文件位置：`backend/data/jd.sqlite`（WAL 模式会生成 `jd.sqlite-wal`、`jd.sqlite-shm`）。
@@ -228,14 +228,15 @@ SELECT name, chunk_count FROM yu_kb_documents;
 
 ---
 
-## 5. 建表 SQL 导出（路径 A 要求）
+## 5. 数据库导出文件（可重建 + 测试数据）
 
-实际数据库建表语句由脚本从运行库导出，确保文档与真实结构一致：
+根目录 `schema.sql` 由脚本从运行库自动导出，确保文档与真实数据库完全一致：
 
 | 项目 | 说明 |
 |------|------|
 | 导出脚本 | `backend/scripts/export-schema.js` |
-| 导出文件 | `backend/schema.sql`（9 张 `yu_` 表的完整 `CREATE TABLE` 语句） |
+| 导出文件 | 根目录 `schema.sql`：9 张 `yu_` 表的完整 `CREATE TABLE` + 索引 + 8 张业务表的 `INSERT` 测试数据（`yu_tokens` 为运行时登录态，不导出） |
 | 重新导出 | `cd backend && node scripts/export-schema.js` |
+| 重建数据库 | `sqlite3 backend/data/jd.sqlite < schema.sql`（或新建空库后执行该文件全部语句） |
 
-导出的 `backend/schema.sql` 可直接执行以重建全部表结构，可用于课程检查或迁移到 MySQL（按第 2 节末尾的差异说明改写自增与时间类型）。
+导出数据包含：用户 2 条（admin / demo）、分类 8 条、商品 27 条、订单 50 条、AI 会话 8 条、消息 20 条、知识库文档 1 篇与片段 2 条。重建后各表行数与源库一致，登录账号密码哈希随数据一并恢复，可直接用于课程检查、答辩演示与迁移 MySQL（按第 2 节末尾的差异说明改写自增与时间类型）。

@@ -216,7 +216,66 @@ data: {"type":"done","sessionId":"...","citations":[{"docName":"京东售后服�
 | GET | `/api/admin/users?page=&size=&kw=` | 用户分页 + 搜索 |
 | POST/PUT/DELETE | `/api/admin/users[/:id]` | 用户增删改（不能删除当前登录账号） |
 
-分页响应统一：`{ "total": 15, "page": 1, "size": 10, "list": [] }`；`size` 支持 10 / 20 / 50（默认 10）。
+分页响应统一：`{ "total": 27, "page": 1, "size": 10, "list": [] }`；`size` 支持 10 / 20 / 50（默认 10）。
+
+**请求头**
+
+```
+Authorization: Bearer <登录返回的 token>
+Content-Type: application/json
+```
+
+**分页 / 搜索参数**
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| page | number | 否 | 页码，默认 1 |
+| size | number | 否 | 每页条数，10/20/50，默认 10 |
+| kw | string | 否 | 关键词，匹配名称/分类/店铺等 |
+
+**仪表盘响应示例**
+
+```json
+{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "productCount": 27,
+    "categoryCount": 8,
+    "userCount": 2,
+    "orderCount": 50,
+    "saleAmount": 4801.8,
+    "series": [{ "date": "2026-12-09", "orders": 0, "amount": 0 }],
+    "categoryDist": [{ "id": 1, "name": "手机数码", "value": 3 }]
+  }
+}
+```
+
+**新增 / 编辑商品请求体**
+
+```json
+{
+  "title": "测试商品",
+  "price": 99.9,
+  "origin": 129.9,
+  "sales": "1000+",
+  "img": "holder",
+  "tag": "自营",
+  "shop": "京东自营",
+  "categoryId": 1,
+  "stock": 100,
+  "status": 1,
+  "description": "商品描述"
+}
+```
+
+**成功响应示例**
+
+```json
+{ "code": 0, "message": "新增成功", "data": { "id": 28 } }
+```
+
+删除分类时若分类下仍有商品，返回 `{ "code": 4313, "message": "该分类下仍有 N 件商品，不能删除" }`。
 
 ---
 

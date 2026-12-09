@@ -67,11 +67,14 @@ AI 部分采用**前后端分离**架构：Node.js + Express 中间层屏蔽 API
 │   ├── server.js           # 入口：托管前端 + /api 路由 + 日志
 │   ├── .env / .env.example # 密钥配置（.env 不提交）
 │   ├── config/ routes/ services/ db/ store/ utils/
-│   ├── yu_interface.md     # 接口清单
-│   └── yu_database.md      # 数据库设计（SQLite 建表 + 每表测试数据）
+│   ├── scripts/            # 数据库导出、接口自测脚本
+│   └── data/ uploads/      # 运行时数据（不提交）
 ├── docs/                   # 阶段报告、原型稿与截图
+├── yuqinghua_prompt.md     # 提示词工程记录（根目录）
+├── yu_interface.md         # 接口文档（请求参数 + 响应示例）
+├── yu_database.md          # 数据库文档（ER、表结构、测试数据与重建说明）
+├── schema.sql              # 数据库导出文件（建表 + 测试数据，可直接重建）
 ├── agents.md               # 开发约定
-├── yuqinghua_prompt.md     # 提示词工程记录
 └── README.md
 ```
 
@@ -109,7 +112,7 @@ npm start        # 启动后端（同时托管前端）
 
 浏览器访问 <http://localhost:8325/index.html>。
 
-> 首次启动会自动创建 SQLite 数据库 `backend/data/jd.sqlite`，并写入 15 件商品、8 个分类、50 笔订单及测试账号。
+> 首次启动会自动创建 SQLite 数据库 `backend/data/jd.sqlite`，并写入商品、分类、订单等种子数据及测试账号；也可用根目录 `schema.sql` 重建为与导出时完全一致的数据（27 件商品）。
 > 测试账号：管理员 **admin / admin123**；普通用户 **demo / 123456**。后台入口 <http://localhost:8325/admin.html>。
 > 密钥已写入 `backend/.env`（变量 `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` / `EMBED_MODEL`）。
 > `.env` 已加入 `.gitignore`，不会被提交；更换 Key 只需修改 `.env`。
@@ -179,8 +182,8 @@ npm start        # 启动后端（同时托管前端）
 
 ## 八、文档与证据
 
-- 接口清单：`backend/yu_interface.md`
-- 数据库设计：`backend/yu_database.md`（SQLite 建表 + 每表测试数据）
+- 接口文档：`yu_interface.md`（根目录，含请求参数与响应示例）
+- 数据库文档：`yu_database.md` + `schema.sql`（根目录，建表 + 测试数据，可重建）
 - 提示词工程记录：`yuqinghua_prompt.md`
 - 开发约定：`agents.md`
 - 后端终端会打印每次请求体与模型响应，浏览器控制台会打印请求与响应，便于取证截图。
@@ -203,9 +206,9 @@ git push -u origin main  # 推送到远程（按需执行）
 
 | 交付物 | 文件 / 位置 | 说明 |
 |--------|-------------|------|
-| 数据库文档 | `backend/yu_database.md` | 9 个实体、字段、主键、外键关联与 ER 图、每表测试数据 |
-| 建表 SQL（导出） | `backend/schema.sql` | 由 `backend/scripts/export-schema.js` 从真实 SQLite 库导出 |
-| 接口文档 | `backend/yu_interface.md` | 列表/详情/搜索/登录/注册/后台 CRUD/统计，含请求与响应示例 |
+| 数据库文档 | `yu_database.md` | 9 个实体、字段、主键、外键关联与 ER 图、测试数据与重建说明 |
+| 建表 SQL（导出） | `schema.sql` | 由 `backend/scripts/export-schema.js` 从真实 SQLite 库导出，含建表与测试数据 |
+| 接口文档 | `yu_interface.md` | 列表/详情/搜索/登录/注册/后台 CRUD/统计，含请求参数与响应示例 |
 | 接口测试脚本 | `backend/scripts/api-test.js` | 自动逐个调用 17 个用例，校验状态码与统一响应 |
 | 测试结果数据 | `backend/scripts/api-test-result.json` | 每个用例的请求、响应、通过标记 |
 | 测试报告 | `docs/api-test-report.html` | 可视化报告（另含 3 个分节页，便于截图） |
@@ -252,3 +255,16 @@ git push -u origin main  # 推送到远程（按需执行）
 | 修复记录 | `docs/stage6-report.md` 第四节 | 后台窄屏表格溢出、320px 分页换行、清理一次性脚本 |
 
 **本阶段完成情况**：对照评分标准逐项自查（详情页 URL 传参、未登录拦截、图表数据来源、无 CDN 引用、无多余文件与 node_modules）全部通过；Chrome 127 与 Edge 158 下 5 种视口 66 次页面加载，横向溢出、控制台错误、资源失败均为 0；修复后台窄屏溢出与分页换行问题，清理根目录冗余脚本，项目已公开推送至 GitHub。
+
+## 十四、阶段 7 交付物（开发过程记录与演示视频）
+
+| 交付物 | 文件 / 位置 | 说明 |
+|--------|-------------|------|
+| 提示词记录 | `yuqinghua_prompt.md`（根目录） | 14 条，含时间、大模型、提示词全文 |
+| 接口文档 | `yu_interface.md`（根目录） | 全部接口的请求参数与 JSON 响应示例、错误码 |
+| 数据库文档 | `yu_database.md`（根目录） | ER 图、9 张表字段、测试数据说明与重建步骤 |
+| 数据库导出文件 | `schema.sql`（根目录） | 建表 + 索引 + 8 张业务表测试数据，可直接重建 |
+| 演示视频脚本 | `docs/demo-script.md` | 1–3 分钟分镜、旁白、录制与提交清单（视频需本人录制） |
+| 阶段 7 报告 | `docs/stage7-report.md` | 源码自查、数据库重建验证、视频准备说明 |
+
+**本阶段完成情况**：仓库约 3.9 MB，无 `node_modules` 与 `.env`；提示词记录、接口文档、数据库文档（含导出文件）已统一放到根目录；`schema.sql` 在空库重建后 9 张表与源库行数完全一致，测试账号可登录；演示视频脚本与逐段旁白已就绪，按任务书要求由本人出镜/配音、一镜到底录制。
