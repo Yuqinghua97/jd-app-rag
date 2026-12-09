@@ -51,8 +51,8 @@
 │   ├── routes/  services/  store/  utils/  db/  scripts/
 │   └── data/jd.sqlite              # SQLite 数据库（运行时生成，已在 .gitignore）
 ├── docs/                           # 阶段报告、原型稿与截图
-├── yu_interface.md  yu_database.md  schema.sql   # 根目录交付文档
-├── agents.md  README.md  yuqinghua_prompt.md
+├── 24002120419-于清华-interface.md  24002120419-于清华-database.md  24002120419-于清华.sql   # 根目录交付文档
+├── agents.md  README.md  24002120419-于清华-prompt.md
 └── package.json
 ```
 

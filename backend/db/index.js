@@ -5,7 +5,7 @@
 
 /* 数据库层：路径 A（真实后端 + 真实数据库）
  * 使用 Node.js 内置 SQLite（node:sqlite），数据库文件 backend/data/jd.sqlite
- * 表名统一以姓的拼音 yu_ 开头，字段与 yu_database.md 一致
+ * 表名统一以姓的拼音 yu_ 开头，字段与 24002120419-于清华-database.md 一致
  * 首次启动自动建表、写入测试数据，并把旧的 JSON 数据迁移进库
  */
 const fs = require('fs');

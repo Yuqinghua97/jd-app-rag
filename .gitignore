@@ -17,6 +17,9 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
+# 提交用源码压缩包（单独提交，不入库）
+24002120419-于清华.zip
+
 # IDE / 工具产物
 .trae/
 .screenshots/

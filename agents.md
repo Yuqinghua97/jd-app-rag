@@ -35,10 +35,10 @@
 │   ├── data/               # 运行时数据（不提交）
 │   ├── uploads/            # 上传临时目录
 │   └── scripts/            # 数据库导出、接口自测脚本
-├── yuqinghua_prompt.md     # 提示词工程记录（根目录）
-├── yu_interface.md         # 接口文档（根目录，请求参数 + 响应示例）
-├── yu_database.md          # 数据库文档（根目录，ER + 表结构 + 测试数据）
-├── schema.sql              # 数据库导出文件（根目录，可直接重建）
+├── 24002120419-于清华-prompt.md     # 提示词工程记录（根目录）
+├── 24002120419-于清华-interface.md         # 接口文档（根目录，请求参数 + 响应示例）
+├── 24002120419-于清华-database.md          # 数据库文档（根目录，ER + 表结构 + 测试数据）
+├── 24002120419-于清华.sql              # 数据库导出文件（根目录，可直接重建）
 ├── AGENTS.md
 └── README.md
 ```
@@ -50,7 +50,7 @@
 | 表现层 | 页面渲染、交互、消息展示、输入校验 | 原生 HTML/CSS/JS，fetch 调 /api |
 | 中间层 | 保管 API Key、转发请求、跨域、统一响应、日志 | Node.js + Express + dotenv |
 | 模型服务层 | 文本生成、向量化 | 硅基流动 chat/completions + embeddings |
-| 数据层 | 用户/商品/分类/订单/会话/消息/文档/向量持久化 | **路径 A：SQLite 真实数据库**（`backend/data/jd.sqlite`，Node 内置 `node:sqlite`，零额外安装）；`yu_database.md` 提供可重建 SQL |
+| 数据层 | 用户/商品/分类/订单/会话/消息/文档/向量持久化 | **路径 A：SQLite 真实数据库**（`backend/data/jd.sqlite`，Node 内置 `node:sqlite`，零额外安装）；`24002120419-于清华-database.md` 提供可重建 SQL |
 
 ## 三、命名约定
 
@@ -63,7 +63,7 @@
 ## 四、接口与文档约定
 
 - 统一响应 `{ "code": 0, "msg": "ok", "message": "ok", "data": {} }`，`code=0` 成功，非 0 失败；分页统一 `{ total, page, size, list }`。
-- 接口变更追加到根目录 `yu_interface.md`；数据库变更更新根目录 `yu_database.md`，并运行 `cd backend && node scripts/export-schema.js` 重新导出 `schema.sql`；每次向 AI 发开发指令后，向根目录 `yuqinghua_prompt.md` 追加「时间 | 提示词全文 | 大模型名称」。
+- 接口变更追加到根目录 `24002120419-于清华-interface.md`；数据库变更更新根目录 `24002120419-于清华-database.md`，并运行 `cd backend && node scripts/export-schema.js` 重新导出 `24002120419-于清华.sql`；每次向 AI 发开发指令后，向根目录 `24002120419-于清华-prompt.md` 追加「时间 | 提示词全文 | 大模型名称」。
 
 ## 五、代码风格约定
 
