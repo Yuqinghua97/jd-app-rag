@@ -15,8 +15,8 @@
 |------|------|
 | 作品名称 | 京东 APP 手机端仿站 + 基于 RAG 的知识库智能客服 |
 | 运行端 | **移动端 H5**（414px 手机画布，Flex / Grid 自适应） |
-| 后端路径 | **路径 A**：Node.js + Express 自建后端 + 真实数据库（SQLite，`backend/data/jd.sqlite`） |
-| 技术选型 | 前端原生 HTML5 / CSS3 / JavaScript（ES6）；后端 Node.js + Express；数据库 SQLite（Node 内置 `node:sqlite`）；大模型硅基流动 `DeepSeek-V4-Flash` + `BAAI/bge-m3` |
+| 后端路径 | **路径 A**：Node.js + Express 自建后端 + MySQL 真实数据库 |
+| 技术选型 | 前端原生 HTML5 / CSS3 / JavaScript；后端 Node.js + Express（RESTful+MVC）；数据库 MySQL 8.0+（mysql2）；大模型硅基流动 `DeepSeek-V4-Flash` + `BAAI/bge-m3` |
 | 选题综述 | 在京东 APP 仿站基础上叠加 LLM 应用：本地知识库文件上传 → 解析切分 → 向量化 → 检索增强问答，由可拖动的悬浮 AI 小球承载 |
 
 ---
@@ -36,9 +36,9 @@ AI 部分采用**前后端分离**架构：Node.js + Express 中间层屏蔽 API
 
 | 项目 | 说明 |
 |------|------|
-| 前端 | 原生 HTML5 / CSS3 / JavaScript（ES5/ES6） |
-| 后端 | Node.js + Express（端口 8325），dotenv 管理配置 |
-| 数据 | **路径 A：SQLite 真实数据库**（`backend/data/jd.sqlite`，Node 内置 `node:sqlite`，零额外安装）；商品/分类/用户/订单与 RAG 会话、知识库、向量全部入库 |
+| 前端 | 原生 HTML5 / CSS3 / JavaScript |
+| 后端 | Node.js + Express（RESTful+MVC，端口 8419），dotenv 管理配置，cors 开放课程作业跨域访问 |
+| 数据 | **路径 A：MySQL 8.0+ 真实数据库**（默认库名 `yqh_jd`，通过 mysql2 连接）；商品/分类/用户/订单与 RAG 会话、知识库、向量全部入库 |
 | 大模型 | 对话：`deepseek-ai/DeepSeek-V4-Flash`；向量化：`BAAI/bge-m3`（1024 维） |
 | 图标 | 内联 SVG，无字体图标依赖 |
 | 第三方库（前端） | 无 |
@@ -55,26 +55,27 @@ AI 部分采用**前后端分离**架构：Node.js + Express 中间层屏蔽 API
 │   ├── profile.html       # 个人中心（悬浮 AI 小球）
 │   ├── cart.html          # 购物车（悬浮 AI 小球）
 │   ├── knowledge.html     # ★ 知识库管理（上传/列表/删除，RAG 必做）
-│   ├── assets/
-│   │   ├── css/yuqinghua.css  # 全站唯一公共样式（姓名全拼命名）
-│   │   ├── js/app.js
-│   │   ├── js/ai-widget.js # ★ 悬浮可拖动 AI 客服挂件
-│   │   ├── js/knowledge.js
-│   │   ├── images/         # 本地 SVG/PNG 图标与插画（无外链）
-│   │   └── fonts/          # 字体目录（系统本地字体栈）
-│   └── data/               # 商品/分类/购物车等 JSON
+│   ├── css/
+│   │   └── yuqinghua.css # 全站唯一公共样式（姓名全拼命名）
+│   ├── js/
+│   │   ├── app.js        # 公共脚本与接口封装
+│   │   ├── ai-widget.js  # ★ 悬浮可拖动 AI 客服挂件
+│   │   └── knowledge.js  # 知识库管理交互
+│   ├── images/           # 本地 SVG/PNG 图标与插画（无外链）
+│   ├── fonts/            # 字体目录（系统本地字体栈）
+│   └── data/             # 商品/分类/购物车等 JSON
 ├── backend/                # 后端中间层
 │   ├── server.js           # 入口：托管前端 + /api 路由 + 日志
 │   ├── .env / .env.example # 密钥配置（.env 不提交）
 │   ├── config/ routes/ services/ db/ store/ utils/
 │   ├── scripts/            # 数据库导出、接口自测脚本
-│   └── data/ uploads/      # 运行时数据（不提交）
-├── docs/                   # 阶段报告、原型稿与截图
+│   └── uploads/            # 上传临时目录（不提交）
+├── docs/                   # 原型稿、测试截图与交付证据
 ├── 24002120419-于清华-prompt.md     # 提示词工程记录（根目录）
 ├── 24002120419-于清华-interface.md         # 接口文档（请求参数 + 响应示例）
 ├── 24002120419-于清华-database.md          # 数据库文档（ER、表结构、测试数据与重建说明）
 ├── 24002120419-于清华.sql              # 数据库导出文件（建表 + 测试数据，可直接重建）
-├── agents.md               # 开发约定
+├── AGENTS.md               # 开发约定
 └── README.md
 ```
 
@@ -82,8 +83,8 @@ AI 部分采用**前后端分离**架构：Node.js + Express 中间层屏蔽 API
 
 ## 四、命名规范
 
-- 前端 class/id 以姓的拼音 **yu** 开头（如 `yu-phone`、`yu-feed__item`、`yuApi`），JS 函数语义化（`yuApi`、`yuToast`）。
-- 后端接口统一 `/api` 前缀，响应统一 `{ code, msg, message, data }`（code=0 成功）。
+- 前端 class、JS 变量与函数统一使用 **yqh_** 前缀（如 `yqh_phone`、`yqh_api`），数据库表名及字段也使用 `yqh_` 前缀。
+- 后端接口统一 `/api/` 前缀，响应统一 `{ code, msg, message, data }`（code=0 成功）。
 - 每个文件头注释含姓名、学号、时间；页面标题含姓名与学号。
 
 ---
@@ -92,30 +93,62 @@ AI 部分采用**前后端分离**架构：Node.js + Express 中间层屏蔽 API
 
 ### 环境要求
 - Node.js ≥ 24
+- MySQL ≥ 8.0，并确保本机 MySQL 服务已启动
 - 可访问互联网（调用硅基流动 API）
 - 浏览器：Chrome / Edge
 
-### 启动步骤
-```bash
+### 1. 导入数据库（可选但推荐）
+
+在项目根目录执行以下命令，或在 MySQL Workbench 中打开 `24002120419-于清华.sql` 并执行全部语句：
+
+```powershell
+mysql -u root -p --default-character-set=utf8mb4 -e "source 24002120419-于清华.sql"
+```
+
+SQL 文件会创建 `yqh_jd` 数据库、9 张 `yqh_` 数据表并写入完整测试数据。
+
+### 2. 安装依赖并准备环境配置
+
+```powershell
 cd backend
-npm install      # 安装 express / dotenv / cors / multer / pdf-parse
-npm start        # 启动后端（同时托管前端）
+npm config set registry https://registry.npmmirror.com
+npm install
+Copy-Item .env.example .env
+```
+
+编辑 `backend/.env`，填写本机 MySQL 与硅基流动配置：
+
+```dotenv
+PORT=8419
+DB_HOST=127.0.0.1
+DB_USER=你的MySQL用户名
+DB_PASSWORD=你的MySQL密码
+DB_NAME=yqh_jd
+LLM_API_KEY=你的硅基流动API_KEY
+LLM_BASE_URL=https://api.siliconflow.cn/v1
+LLM_MODEL=deepseek-ai/DeepSeek-V4-Flash
+EMBED_MODEL=BAAI/bge-m3
+```
+
+### 3. 启动后端
+
+```powershell
+npm start
 ```
 
 启动成功后终端会显示：
-```
-前端首页: http://localhost:8325/index.html
-接口前缀: http://localhost:8325/api
+```text
+前端首页: http://localhost:8419/index.html
+接口前缀: http://localhost:8419/api
 对话模型: deepseek-ai/DeepSeek-V4-Flash
 向量模型: BAAI/bge-m3
 ```
 
-浏览器访问 <http://localhost:8325/index.html>。
+浏览器访问 <http://localhost:8419/index.html>。
 
-> 首次启动会自动创建 SQLite 数据库 `backend/data/jd.sqlite`，并写入商品、分类、订单等种子数据及测试账号；也可用根目录 `24002120419-于清华.sql` 重建为与导出时完全一致的数据（27 件商品）。
-> 测试账号：管理员 **admin / admin123**；普通用户 **demo / 123456**。后台入口 <http://localhost:8325/admin.html>。
-> 密钥已写入 `backend/.env`（变量 `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` / `EMBED_MODEL`）。
-> `.env` 已加入 `.gitignore`，不会被提交；更换 Key 只需修改 `.env`。
+> 首次启动会检查 MySQL 数据表，并在空表中写入种子数据；执行根目录 SQL 可还原本次导出的完整数据（27 件商品）。
+> 测试账号：管理员 **admin / admin123**；普通用户 **demo / 123456**。后台入口 <http://localhost:8419/admin.html>。
+> `.env` 同时保存数据库凭据和模型密钥，已加入 `.gitignore`，不会被提交；更换配置只需修改本机 `.env`。
 
 ---
 
@@ -137,7 +170,7 @@ npm start        # 启动后端（同时托管前端）
 | 安全 | API Key 仅存后端，前端不接触；前后端请求/响应均留日志 |
 
 ### 操作流程
-1. 打开 <http://localhost:8325/knowledge.html>，上传知识文件（已预置「京东售后服务政策」示例）。
+1. 打开 <http://localhost:8419/knowledge.html>，上传知识文件（已预置「京东售后服务政策」示例）。
 2. 打开首页 / 商品详情等页面，点击右下角红色 **AI 小球**（可拖动）。
 3. 输入问题（如「京东自营满多少包邮？」），即可获得基于知识库的流式回答与引用来源。
 
@@ -185,7 +218,7 @@ npm start        # 启动后端（同时托管前端）
 - 接口文档：`24002120419-于清华-interface.md`（根目录，含请求参数与响应示例）
 - 数据库文档：`24002120419-于清华-database.md` + `24002120419-于清华.sql`（根目录，建表 + 测试数据，可重建）
 - 提示词工程记录：`24002120419-于清华-prompt.md`
-- 开发约定：`agents.md`
+- 开发约定：`AGENTS.md`
 - 后端终端会打印每次请求体与模型响应，浏览器控制台会打印请求与响应，便于取证截图。
 
 ---
@@ -200,14 +233,14 @@ git remote add origin <你的仓库地址>
 git push -u origin main  # 推送到远程（按需执行）
 ```
 
-> 根目录 `.gitignore` 已排除 `node_modules/`、`.env`、`backend/data/`（SQLite 运行时文件）、`uploads/` 与日志，确保密钥与运行时数据不入库。
+> 根目录 `.gitignore` 已排除 `node_modules/`、`.env`、`backend/data/`、`uploads/` 与日志，确保密钥和运行时数据不入库。
 
 ## 十、阶段 2 交付物（数据与接口设计）
 
 | 交付物 | 文件 / 位置 | 说明 |
 |--------|-------------|------|
 | 数据库文档 | `24002120419-于清华-database.md` | 9 个实体、字段、主键、外键关联与 ER 图、测试数据与重建说明 |
-| 建表 SQL（导出） | `24002120419-于清华.sql` | 由 `backend/scripts/export-schema.js` 从真实 SQLite 库导出，含建表与测试数据 |
+| 建表 SQL（导出） | `24002120419-于清华.sql` | 由 `backend/scripts/export-schema.js` 从真实 MySQL 数据库导出，含完整建表语句、外键与测试数据 |
 | 接口文档 | `24002120419-于清华-interface.md` | 列表/详情/搜索/登录/注册/后台 CRUD/统计，含请求参数与响应示例 |
 | 接口测试脚本 | `backend/scripts/api-test.js` | 自动逐个调用 17 个用例，校验状态码与统一响应 |
 | 测试结果数据 | `backend/scripts/api-test-result.json` | 每个用例的请求、响应、通过标记 |
@@ -223,9 +256,9 @@ git push -u origin main  # 推送到远程（按需执行）
 |--------|-------------|------|
 | 阶段 3 报告 | `docs/stage3-report.md` | 目录结构、页面规范、还原路径、列表/详情、静态资源、表 3 交互与动画、验收自查 |
 | 六个必选页面 | `frontend/index.html`、`list.html`、`detail.html`、`login.html`、`register.html`、`profile.html` | 均含页头/主体/页脚、viewport、统一外部 CSS、文件头姓名学号 |
-| 公共样式 | `frontend/assets/css/yuqinghua.css` | 全站唯一 CSS（姓名全拼命名），Flex/Grid、动画关键帧 |
-| 公共脚本 | `frontend/assets/js/app.js` | 页脚注入、轮播、Tab、返回顶部、懒加载、接口封装、登录态 |
-| 页面结构规范 | `frontend/assets/{css,js,images,fonts}` | 前后端分离，资源分类存放，全部英文命名 |
+| 公共样式 | `frontend/css/yuqinghua.css` | 全站唯一 CSS（姓名全拼命名），Flex/Grid、动画关键帧 |
+| 公共脚本 | `frontend/js/app.js` | 页脚注入、轮播、Tab、返回顶部、懒加载、接口封装、登录态 |
+| 页面结构规范 | `frontend/{css,js,images,fonts}` | 前后端分离，资源分类存放，全部英文命名 |
 | 首页原型稿 | `docs/prototype-index.html` | 自绘线框：页头 → 搜索 → 轮播 → 金刚区 → 秒杀 → 推荐流 → 页脚 |
 | 页面截图 | `docs/screenshots/stage3-*.png` | 首页 / 列表 / 详情 / 登录 / 注册 / 个人中心 + 原型稿，共 7 张 |
 
@@ -237,13 +270,13 @@ git push -u origin main  # 推送到远程（按需执行）
 |--------|-------------|------|
 | 阶段 4 报告 | `docs/stage4-report.md` | 登录注册、鉴权拦截、3 实体 CRUD、仪表盘、验收自查 |
 | 登录 / 注册页 | `frontend/login.html`、`register.html` | 正则校验（用户名/密码/手机号/协议），token 存 localStorage，scrypt 密码加密 |
-| 认证接口 | `backend/routes/auth.js` | register / login / me / logout，token 存 `yu_tokens` |
-| 后台鉴权 | `backend/utils/auth.js`、`frontend/assets/js/app.js` | `authRequired`/`adminRequired` 返回 401/403；`yuApi` 全局 401 拦截并跳转登录页 |
+| 认证接口 | `backend/routes/auth.js` | register / login / me / logout，token 存 `yqh_tokens` |
+| 后台鉴权 | `backend/utils/auth.js`、`frontend/js/app.js` | `yqh_authRequired`/`yqh_adminRequired` 返回 401/403；`yqh_api` 全局 401 拦截并跳转登录页 |
 | 后台管理页 | `frontend/admin.html` | 仪表盘 + 商品/分类/用户三实体列表、搜索、分页、新增、编辑、删除 |
 | 统计接口 | `GET /api/admin/overview` | 商品/分类/用户/订单/销售额、近 7 日订单、分类分布，均为数据库真实统计 |
 | 操作截图 | `docs/screenshots/stage4-*.png` | 401 响应、鉴权跳转、仪表盘、三实体列表、新增/编辑/删除成功，共 10 张 |
 
-**本阶段完成情况**：后台页面加载即校验 token 与管理员角色；管理接口统一 `Bearer` 鉴权，未登录返回 HTTP 401；前端 `yuApi` 对 401 做统一拦截并携带 `redirect` 返回来源页；商品/分类/用户三实体均支持列表、搜索、分页与增删改，字段覆盖前台列表与详情内容；仪表盘柱状图与分类分布数据全部来自 `/api/admin/overview`，未写死任何数值。
+**本阶段完成情况**：后台页面加载即校验 token 与管理员角色；管理接口统一 `Bearer` 鉴权，未登录返回 HTTP 401；前端 `yqh_api` 对 401 做统一拦截并携带 `redirect` 返回来源页；商品/分类/用户三实体均支持列表、搜索、分页与增删改，字段覆盖前台列表与详情内容；仪表盘柱状图与分类分布数据全部来自 `/api/admin/overview`，未写死任何数值。
 
 ## 十三、阶段 6 交付物（自查、兼容性测试与发布）
 
@@ -263,7 +296,7 @@ git push -u origin main  # 推送到远程（按需执行）
 | 提示词记录 | `24002120419-于清华-prompt.md`（根目录） | 15 条，含时间、大模型、提示词全文 |
 | 接口文档 | `24002120419-于清华-interface.md`（根目录） | 全部接口的请求参数与 JSON 响应示例、错误码 |
 | 数据库文档 | `24002120419-于清华-database.md`（根目录） | ER 图、9 张表字段、测试数据说明与重建步骤 |
-| 数据库导出文件 | `24002120419-于清华.sql`（根目录） | 建表 + 索引 + 8 张业务表测试数据，可直接重建 |
+| 数据库导出文件 | `24002120419-于清华.sql`（根目录） | 9 张表的完整建表语句、索引、外键及测试数据，可直接重建 |
 | 演示视频脚本 | `docs/demo-script.md` | 1–3 分钟分镜、旁白、录制与提交清单（视频需本人录制） |
 | 阶段 7 报告 | `docs/stage7-report.md` | 源码自查、数据库重建验证、视频准备说明 |
 
