@@ -254,7 +254,6 @@ git push -u origin main  # 推送到远程（按需执行）
 
 | 交付物 | 文件 / 位置 | 说明 |
 |--------|-------------|------|
-| 阶段 3 报告 | `docs/stage3-report.md` | 目录结构、页面规范、还原路径、列表/详情、静态资源、表 3 交互与动画、验收自查 |
 | 六个必选页面 | `frontend/index.html`、`list.html`、`detail.html`、`login.html`、`register.html`、`profile.html` | 均含页头/主体/页脚、viewport、统一外部 CSS、文件头姓名学号 |
 | 公共样式 | `frontend/css/yuqinghua.css` | 全站唯一 CSS（姓名全拼命名），Flex/Grid、动画关键帧 |
 | 公共脚本 | `frontend/js/app.js` | 页脚注入、轮播、Tab、返回顶部、懒加载、接口封装、登录态 |
@@ -262,13 +261,12 @@ git push -u origin main  # 推送到远程（按需执行）
 | 首页原型稿 | `docs/prototype-index.html` | 自绘线框：页头 → 搜索 → 轮播 → 金刚区 → 秒杀 → 推荐流 → 页脚 |
 | 页面截图 | `docs/screenshots/stage3-*.png` | 首页 / 列表 / 详情 / 登录 / 注册 / 个人中心 + 原型稿，共 7 张 |
 
-**本阶段完成情况**：原 `category.html`、`mine.html` 已按任务书重命名为 `list.html`、`profile.html` 并全局替换引用；列表页 Flex 分栏 + Grid 三列，接入 `page/size/total` 分页；详情页通过 `detail.html?id=` 读取 URL 参数调接口；静态资源 39 个本地图片、0 个外链；JavaScript 交互效果 10 个、CSS/Canvas 动画 6 处（详见阶段 3 报告第六节）。
+**本阶段完成情况**：原 `category.html`、`mine.html` 已按任务书重命名为 `list.html`、`profile.html` 并全局替换引用；列表页 Flex 分栏 + Grid 三列，接入 `page/size/total` 分页；详情页通过 `detail.html?id=` 读取 URL 参数调接口；静态资源 39 个本地图片、0 个外链；JavaScript 交互效果与 CSS/Canvas 动画已在本 README 第六节列出。
 
 ## 十二、阶段 4 交付物（后台管理系统与数据交互）
 
 | 交付物 | 文件 / 位置 | 说明 |
 |--------|-------------|------|
-| 阶段 4 报告 | `docs/stage4-report.md` | 登录注册、鉴权拦截、3 实体 CRUD、仪表盘、验收自查 |
 | 登录 / 注册页 | `frontend/login.html`、`register.html` | 正则校验（用户名/密码/手机号/协议），token 存 localStorage，scrypt 密码加密 |
 | 认证接口 | `backend/routes/auth.js` | register / login / me / logout，token 存 `yqh_tokens` |
 | 后台鉴权 | `backend/utils/auth.js`、`frontend/js/app.js` | `yqh_authRequired`/`yqh_adminRequired` 返回 401/403；`yqh_api` 全局 401 拦截并跳转登录页 |
@@ -283,9 +281,9 @@ git push -u origin main  # 推送到远程（按需执行）
 | 交付物 | 文件 / 位置 | 说明 |
 |--------|-------------|------|
 | 发布链接 | <https://github.com/Yuqinghua97/jd-app-rag> | GitHub 公开仓库，main 分支，提交粒度与功能对应、message 规范 |
-| 阶段 6 报告 | `docs/stage6-report.md` | 功能自查、兼容性测试记录、问题修复记录 |
+| 测试记录 | `README.md` 本节 | 功能自查与兼容性测试结果见下方完成情况 |
 | 兼容性截图 | `docs/screenshots/stage6-*.png` | Chrome/Edge × 320/375/414/768/1440 视口，共 17 张 |
-| 修复记录 | `docs/stage6-report.md` 第四节 | 后台窄屏表格溢出、320px 分页换行、清理一次性脚本 |
+| 问题修复记录 | `README.md` 本节 | 后台窄屏表格溢出、320px 分页换行、清理一次性脚本 |
 
 **本阶段完成情况**：对照评分标准逐项自查（详情页 URL 传参、未登录拦截、图表数据来源、无 CDN 引用、无多余文件与 node_modules）全部通过；Chrome 127 与 Edge 158 下 5 种视口 66 次页面加载，横向溢出、控制台错误、资源失败均为 0；修复后台窄屏溢出与分页换行问题，清理根目录冗余脚本，项目已公开推送至 GitHub。
 
@@ -293,11 +291,10 @@ git push -u origin main  # 推送到远程（按需执行）
 
 | 交付物 | 文件 / 位置 | 说明 |
 |--------|-------------|------|
-| 提示词记录 | `24002120419-于清华-prompt.md`（根目录） | 15 条，含时间、大模型、提示词全文 |
+| 提示词记录 | `24002120419-于清华-prompt.md`（根目录） | 持续追加，含时间、大模型、提示词全文 |
 | 接口文档 | `24002120419-于清华-interface.md`（根目录） | 全部接口的请求参数与 JSON 响应示例、错误码 |
 | 数据库文档 | `24002120419-于清华-database.md`（根目录） | ER 图、9 张表字段、测试数据说明与重建步骤 |
 | 数据库导出文件 | `24002120419-于清华.sql`（根目录） | 9 张表的完整建表语句、索引、外键及测试数据，可直接重建 |
 | 演示视频脚本 | `docs/demo-script.md` | 1–3 分钟分镜、旁白、录制与提交清单（视频需本人录制） |
-| 阶段 7 报告 | `docs/stage7-report.md` | 源码自查、数据库重建验证、视频准备说明 |
 
 **本阶段完成情况**：仓库约 3.9 MB，无 `node_modules` 与 `.env`；提示词记录、接口文档、数据库文档（含导出文件）已统一放到根目录；`24002120419-于清华.sql` 在空库重建后 9 张表与源库行数完全一致，测试账号可登录；演示视频脚本与逐段旁白已就绪，按任务书要求由本人出镜/配音、一镜到底录制。

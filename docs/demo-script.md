@@ -10,7 +10,7 @@
 
 | 项目 | 操作 |
 |------|------|
-| 启动后端 | `cd backend && npm start`，确认 <http://localhost:8325/index.html> 可访问 |
+| 启动后端 | `cd backend && npm start`，确认 <http://localhost:8419/index.html> 可访问 |
 | 浏览器 | Chrome 或 Edge，窗口宽度 420–500px（保持手机版式）；关闭无关标签页与通知 |
 | 登录状态 | 提前登录管理员 `admin / admin123`，后台可直接演示；另开一个无痕窗口备用（演示未登录拦截时用） |
 | 知识库 | `knowledge.html` 中确认已有《京东售后服务政策.txt》，提问「京东自营满多少元包邮？」可命中引用 |
@@ -24,10 +24,10 @@
 
 ### 0:00–0:20　开场与项目介绍
 
-**画面**：摄像头/桌面，打开首页 `http://localhost:8325/index.html`。
+**画面**：摄像头/桌面，打开首页 `http://localhost:8419/index.html`。
 
 **旁白**：
-> 老师好，我是于清华，学号 24002120419。这是我的京东 APP 移动端仿站项目，采用前后端分离：前端原生 HTML/CSS/JS，后端 Node.js + Express，数据库 SQLite；并接入了硅基流动大模型，实现基于 RAG 知识库的 AI 客服。
+> 老师好，我是于清华，学号 24002120419。这是我的京东 APP 移动端仿站项目，采用前后端分离：前端原生 HTML/CSS/JS，后端 Node.js + Express，数据库 MySQL；并接入了硅基流动大模型，实现基于 RAG 知识库的 AI 客服。
 
 ### 0:20–0:50　核心功能演示
 

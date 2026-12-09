@@ -32,23 +32,21 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 <body>
 <div class="wrap">
 <h1>京东 APP 仿站 · 阶段 2 接口测试报告（前台公开接口）</h1>
-<div class="sub">作者：于清华　学号：24002120419　测试时间：2026/12/8 21:58:30　服务地址：http://localhost:8325</div>
+<div class="sub">作者：于清华　学号：24002120419　测试时间：2026/12/9 15:18:22　服务地址：http://localhost:8419</div>
 <div class="stats"><div class="stat"><b>6</b><span>本页用例</span></div><div class="stat ok"><b>6</b><span>通过</span></div><div class="stat bad"><b>0</b><span>失败</span></div><div class="stat"><b>17</b><span>全部用例</span></div></div>
 <section class="case pass"><header><span class="no">#01</span><span class="name">健康检查</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/health</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: 无</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "ok",
-  "message": "ok",
   "data": {
-    "uptime": 1650,
+    "uptime": 4754,
     "model": "deepseek-ai/DeepSeek-V4-Flash",
     "embed": "BAAI/bge-m3",
-    "database": "SQLite (backend/data/jd.sqlite)"
+    "database": "MySQL (yqh_jd)"
   }
 }</pre></div></div></section>
 <section class="case pass"><header><span class="no">#02</span><span class="name">商品列表（分页）</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/products/list?page=1&amp;size=10</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: 无</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "ok",
-  "message": "ok",
   "data": {
     "total": 27,
     "page": 1,
@@ -230,7 +228,6 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 <section class="case pass"><header><span class="no">#03</span><span class="name">商品详情（按 id）</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/products/detail?id=3</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: 无</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "ok",
-  "message": "ok",
   "data": {
     "id": 3,
     "title": "卡诗黑钻精油 修护受损发质 30ml 法国原装",
@@ -288,7 +285,6 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 <section class="case pass"><header><span class="no">#04</span><span class="name">商品搜索（关键词 + 分页）</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/products/search?kw=纸&amp;page=1&amp;size=5</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: 无</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "ok",
-  "message": "ok",
   "data": {
     "total": 5,
     "page": 1,
@@ -386,7 +382,6 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 <section class="case pass"><header><span class="no">#05</span><span class="name">推荐商品</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/products/hot?limit=4</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: 无</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "ok",
-  "message": "ok",
   "data": [
     {
       "id": 4,
@@ -461,7 +456,6 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 <section class="case pass"><header><span class="no">#06</span><span class="name">分类列表</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/categories/list</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: 无</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "ok",
-  "message": "ok",
   "data": [
     {
       "id": 1,

@@ -32,9 +32,9 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 <body>
 <div class="wrap">
 <h1>京东 APP 仿站 · 阶段 2 接口测试报告（后台 CRUD 与注册权限）</h1>
-<div class="sub">作者：于清华　学号：24002120419　测试时间：2026/12/8 21:58:30　服务地址：http://localhost:8325</div>
+<div class="sub">作者：于清华　学号：24002120419　测试时间：2026/12/9 15:18:22　服务地址：http://localhost:8419</div>
 <div class="stats"><div class="stat"><b>5</b><span>本页用例</span></div><div class="stat ok"><b>5</b><span>通过</span></div><div class="stat bad"><b>0</b><span>失败</span></div><div class="stat"><b>17</b><span>全部用例</span></div></div>
-<section class="case pass"><header><span class="no">#01</span><span class="name">修改商品 PUT /:id</span><span class="method m-PUT">PUT</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/products/32</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer da05e3d5…</div><pre>{
+<section class="case pass"><header><span class="no">#01</span><span class="name">修改商品 PUT /:id</span><span class="method m-PUT">PUT</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/products/30</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer 9f56c326…</div><pre>{
   "title": "接口测试临时商品（已修改）",
   "price": 19.9,
   "origin": 29.9,
@@ -43,46 +43,41 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 }</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "修改成功",
-  "message": "修改成功",
   "data": {}
 }</pre></div></div></section>
-<section class="case pass"><header><span class="no">#02</span><span class="name">删除商品 DELETE /:id</span><span class="method m-DELETE">DELETE</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/products/32</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer da05e3d5…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
+<section class="case pass"><header><span class="no">#02</span><span class="name">删除商品 DELETE /:id</span><span class="method m-DELETE">DELETE</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/products/30</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer 9f56c326…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "删除成功",
-  "message": "删除成功",
   "data": {}
 }</pre></div></div></section>
 <section class="case pass"><header><span class="no">#03</span><span class="name">用户注册</span><span class="method m-POST">POST</span><span class="status">HTTP 200</span></header><div class="path">/api/auth/register</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: 无</div><pre>{
-  "username": "uitest310457",
-  "phone": "13738310457",
+  "username": "uitest702295",
+  "phone": "13700702295",
   "password": "test123456",
   "nickname": "接口测试用户"
 }</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "注册成功",
-  "message": "注册成功",
   "data": {
-    "token": "f312ff731eef89018661afcee71f095f71538fda74ad3f52a0d5b740291eca6e",
+    "token": "54c8e7b57b126ebebb59ca151006f5b159c0c40734f27a6e9bd81422777429c7",
     "user": {
-      "id": 9,
-      "username": "uitest310457",
-      "phone": "13738310457",
+      "id": 10,
+      "username": "uitest702295",
+      "phone": "13700702295",
       "nickname": "接口测试用户",
       "role": "user",
-      "createdAt": "2026-12-08 21:58:30"
+      "createdAt": "2026-12-09 15:18:22"
     }
   }
 }</pre></div></div></section>
-<section class="case pass"><header><span class="no">#04</span><span class="name">普通用户访问后台（应 403）</span><span class="method m-GET">GET</span><span class="status">HTTP 403</span></header><div class="path">/api/admin/overview</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer f312ff73…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
+<section class="case pass"><header><span class="no">#04</span><span class="name">普通用户访问后台（应 403）</span><span class="method m-GET">GET</span><span class="status">HTTP 403</span></header><div class="path">/api/admin/overview</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer 54c8e7b5…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 403,
   "msg": "无后台管理权限",
-  "message": "无后台管理权限",
   "data": null
 }</pre></div></div></section>
-<section class="case pass"><header><span class="no">#05</span><span class="name">删除测试用户</span><span class="method m-DELETE">DELETE</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/users/9</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer da05e3d5…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
+<section class="case pass"><header><span class="no">#05</span><span class="name">删除测试用户</span><span class="method m-DELETE">DELETE</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/users/10</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer 9f56c326…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "删除成功",
-  "message": "删除成功",
   "data": {}
 }</pre></div></div></section>
 </div>

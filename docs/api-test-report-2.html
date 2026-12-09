@@ -32,7 +32,7 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 <body>
 <div class="wrap">
 <h1>京东 APP 仿站 · 阶段 2 接口测试报告（认证鉴权与后台查询）</h1>
-<div class="sub">作者：于清华　学号：24002120419　测试时间：2026/12/8 21:58:30　服务地址：http://localhost:8325</div>
+<div class="sub">作者：于清华　学号：24002120419　测试时间：2026/12/9 15:18:22　服务地址：http://localhost:8419</div>
 <div class="stats"><div class="stat"><b>6</b><span>本页用例</span></div><div class="stat ok"><b>6</b><span>通过</span></div><div class="stat bad"><b>0</b><span>失败</span></div><div class="stat"><b>17</b><span>全部用例</span></div></div>
 <section class="case pass"><header><span class="no">#01</span><span class="name">管理员登录</span><span class="method m-POST">POST</span><span class="status">HTTP 200</span></header><div class="path">/api/auth/login</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: 无</div><pre>{
   "account": "admin",
@@ -40,9 +40,8 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 }</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "登录成功",
-  "message": "登录成功",
   "data": {
-    "token": "da05e3d58ca07c4145c0d5a4d2748954af48592b5111b9ab0dce16a122a0ed44",
+    "token": "9f56c32623fe8762bd3fbdc95c5f04d2446940f1bfe5e7180af28c41d07b4889",
     "user": {
       "id": 1,
       "username": "admin",
@@ -53,10 +52,9 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
     }
   }
 }</pre></div></div></section>
-<section class="case pass"><header><span class="no">#02</span><span class="name">当前登录用户</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/auth/me</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer da05e3d5…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
+<section class="case pass"><header><span class="no">#02</span><span class="name">当前登录用户</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/auth/me</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer 9f56c326…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "ok",
-  "message": "ok",
   "data": {
     "id": 1,
     "username": "admin",
@@ -69,25 +67,18 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 <section class="case pass"><header><span class="no">#03</span><span class="name">未登录访问后台（应 401）</span><span class="method m-GET">GET</span><span class="status">HTTP 401</span></header><div class="path">/api/admin/overview</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: 无</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 401,
   "msg": "未登录或登录状态已过期",
-  "message": "未登录或登录状态已过期",
   "data": null
 }</pre></div></div></section>
-<section class="case pass"><header><span class="no">#04</span><span class="name">仪表盘统计</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/overview</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer da05e3d5…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
+<section class="case pass"><header><span class="no">#04</span><span class="name">仪表盘统计</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/overview</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer 9f56c326…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "ok",
-  "message": "ok",
   "data": {
     "productCount": 27,
     "categoryCount": 8,
-    "userCount": 2,
+    "userCount": 8,
     "orderCount": 50,
     "saleAmount": 4801.8,
     "series": [
-      {
-        "date": "2026-12-02",
-        "orders": 4,
-        "amount": 78
-      },
       {
         "date": "2026-12-03",
         "orders": 7,
@@ -117,6 +108,11 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
         "date": "2026-12-08",
         "orders": 8,
         "amount": 750.95
+      },
+      {
+        "date": "2026-12-09",
+        "orders": 0,
+        "amount": 0
       }
     ],
     "categoryDist": [
@@ -163,10 +159,9 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
     ]
   }
 }</pre></div></div></section>
-<section class="case pass"><header><span class="no">#05</span><span class="name">后台商品列表（搜索 + 分页）</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/products?page=1&amp;size=10&amp;kw=纸</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer da05e3d5…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
+<section class="case pass"><header><span class="no">#05</span><span class="name">后台商品列表（搜索 + 分页）</span><span class="method m-GET">GET</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/products?page=1&amp;size=10&amp;kw=纸</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer 9f56c326…</div><pre>（无请求体）</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "ok",
-  "message": "ok",
   "data": {
     "total": 5,
     "page": 1,
@@ -250,7 +245,7 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
     ]
   }
 }</pre></div></div></section>
-<section class="case pass"><header><span class="no">#06</span><span class="name">新增商品</span><span class="method m-POST">POST</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/products</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer da05e3d5…</div><pre>{
+<section class="case pass"><header><span class="no">#06</span><span class="name">新增商品</span><span class="method m-POST">POST</span><span class="status">HTTP 200</span></header><div class="path">/api/admin/products</div><div class="grid"><div><h4>请求</h4><div class="meta">Authorization: Bearer 9f56c326…</div><pre>{
   "title": "接口测试临时商品",
   "price": 9.9,
   "origin": 19.9,
@@ -260,9 +255,8 @@ pre{margin:0;background:#0f172a;color:#dbe6ff;border-radius:8px;padding:10px 12p
 }</pre></div><div><h4>响应</h4><div class="meta">Content-Type: application/json</div><pre>{
   "code": 0,
   "msg": "新增成功",
-  "message": "新增成功",
   "data": {
-    "id": 32
+    "id": 30
   }
 }</pre></div></div></section>
 </div>

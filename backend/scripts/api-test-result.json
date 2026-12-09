@@ -2,8 +2,8 @@
   "title": "京东 APP 仿站 阶段 2 接口测试报告",
   "author": "于清华",
   "studentId": "24002120419",
-  "time": "2026/12/8 21:58:30",
-  "base": "http://localhost:8325",
+  "time": "2026/12/9 15:18:22",
+  "base": "http://localhost:8419",
   "total": 17,
   "passed": 17,
   "failed": 0,
@@ -18,12 +18,11 @@
       "response": {
         "code": 0,
         "msg": "ok",
-        "message": "ok",
         "data": {
-          "uptime": 1650,
+          "uptime": 4754,
           "model": "deepseek-ai/DeepSeek-V4-Flash",
           "embed": "BAAI/bge-m3",
-          "database": "SQLite (backend/data/jd.sqlite)"
+          "database": "MySQL (yqh_jd)"
         }
       },
       "pass": true
@@ -38,7 +37,6 @@
       "response": {
         "code": 0,
         "msg": "ok",
-        "message": "ok",
         "data": {
           "total": 27,
           "page": 1,
@@ -229,7 +227,6 @@
       "response": {
         "code": 0,
         "msg": "ok",
-        "message": "ok",
         "data": {
           "id": 3,
           "title": "卡诗黑钻精油 修护受损发质 30ml 法国原装",
@@ -296,7 +293,6 @@
       "response": {
         "code": 0,
         "msg": "ok",
-        "message": "ok",
         "data": {
           "total": 5,
           "page": 1,
@@ -403,7 +399,6 @@
       "response": {
         "code": 0,
         "msg": "ok",
-        "message": "ok",
         "data": [
           {
             "id": 4,
@@ -487,7 +482,6 @@
       "response": {
         "code": 0,
         "msg": "ok",
-        "message": "ok",
         "data": [
           {
             "id": 1,
@@ -570,9 +564,8 @@
       "response": {
         "code": 0,
         "msg": "登录成功",
-        "message": "登录成功",
         "data": {
-          "token": "da05e3d58ca07c4145c0d5a4d2748954af48592b5111b9ab0dce16a122a0ed44",
+          "token": "9f56c32623fe8762bd3fbdc95c5f04d2446940f1bfe5e7180af28c41d07b4889",
           "user": {
             "id": 1,
             "username": "admin",
@@ -590,12 +583,11 @@
       "method": "GET",
       "path": "/api/auth/me",
       "requestBody": null,
-      "auth": "Bearer da05e3d5…",
+      "auth": "Bearer 9f56c326…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "ok",
-        "message": "ok",
         "data": {
           "id": 1,
           "username": "admin",
@@ -617,7 +609,6 @@
       "response": {
         "code": 401,
         "msg": "未登录或登录状态已过期",
-        "message": "未登录或登录状态已过期",
         "data": null
       },
       "pass": true
@@ -627,24 +618,18 @@
       "method": "GET",
       "path": "/api/admin/overview",
       "requestBody": null,
-      "auth": "Bearer da05e3d5…",
+      "auth": "Bearer 9f56c326…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "ok",
-        "message": "ok",
         "data": {
           "productCount": 27,
           "categoryCount": 8,
-          "userCount": 2,
+          "userCount": 8,
           "orderCount": 50,
           "saleAmount": 4801.8,
           "series": [
-            {
-              "date": "2026-12-02",
-              "orders": 4,
-              "amount": 78
-            },
             {
               "date": "2026-12-03",
               "orders": 7,
@@ -674,6 +659,11 @@
               "date": "2026-12-08",
               "orders": 8,
               "amount": 750.95
+            },
+            {
+              "date": "2026-12-09",
+              "orders": 0,
+              "amount": 0
             }
           ],
           "categoryDist": [
@@ -727,12 +717,11 @@
       "method": "GET",
       "path": "/api/admin/products?page=1&size=10&kw=纸",
       "requestBody": null,
-      "auth": "Bearer da05e3d5…",
+      "auth": "Bearer 9f56c326…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "ok",
-        "message": "ok",
         "data": {
           "total": 5,
           "page": 1,
@@ -830,14 +819,13 @@
         "stock": 10,
         "description": "用于接口自动化测试"
       },
-      "auth": "Bearer da05e3d5…",
+      "auth": "Bearer 9f56c326…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "新增成功",
-        "message": "新增成功",
         "data": {
-          "id": 32
+          "id": 30
         }
       },
       "pass": true
@@ -845,7 +833,7 @@
     {
       "name": "修改商品 PUT /:id",
       "method": "PUT",
-      "path": "/api/admin/products/32",
+      "path": "/api/admin/products/30",
       "requestBody": {
         "title": "接口测试临时商品（已修改）",
         "price": 19.9,
@@ -853,12 +841,11 @@
         "categoryId": 1,
         "stock": 20
       },
-      "auth": "Bearer da05e3d5…",
+      "auth": "Bearer 9f56c326…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "修改成功",
-        "message": "修改成功",
         "data": {}
       },
       "pass": true
@@ -866,14 +853,13 @@
     {
       "name": "删除商品 DELETE /:id",
       "method": "DELETE",
-      "path": "/api/admin/products/32",
+      "path": "/api/admin/products/30",
       "requestBody": null,
-      "auth": "Bearer da05e3d5…",
+      "auth": "Bearer 9f56c326…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "删除成功",
-        "message": "删除成功",
         "data": {}
       },
       "pass": true
@@ -883,8 +869,8 @@
       "method": "POST",
       "path": "/api/auth/register",
       "requestBody": {
-        "username": "uitest310457",
-        "phone": "13738310457",
+        "username": "uitest702295",
+        "phone": "13700702295",
         "password": "test123456",
         "nickname": "接口测试用户"
       },
@@ -893,16 +879,15 @@
       "response": {
         "code": 0,
         "msg": "注册成功",
-        "message": "注册成功",
         "data": {
-          "token": "f312ff731eef89018661afcee71f095f71538fda74ad3f52a0d5b740291eca6e",
+          "token": "54c8e7b57b126ebebb59ca151006f5b159c0c40734f27a6e9bd81422777429c7",
           "user": {
-            "id": 9,
-            "username": "uitest310457",
-            "phone": "13738310457",
+            "id": 10,
+            "username": "uitest702295",
+            "phone": "13700702295",
             "nickname": "接口测试用户",
             "role": "user",
-            "createdAt": "2026-12-08 21:58:30"
+            "createdAt": "2026-12-09 15:18:22"
           }
         }
       },
@@ -913,12 +898,11 @@
       "method": "GET",
       "path": "/api/admin/overview",
       "requestBody": null,
-      "auth": "Bearer f312ff73…",
+      "auth": "Bearer 54c8e7b5…",
       "status": 403,
       "response": {
         "code": 403,
         "msg": "无后台管理权限",
-        "message": "无后台管理权限",
         "data": null
       },
       "pass": true
@@ -926,14 +910,13 @@
     {
       "name": "删除测试用户",
       "method": "DELETE",
-      "path": "/api/admin/users/9",
+      "path": "/api/admin/users/10",
       "requestBody": null,
-      "auth": "Bearer da05e3d5…",
+      "auth": "Bearer 9f56c326…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "删除成功",
-        "message": "删除成功",
         "data": {}
       },
       "pass": true
