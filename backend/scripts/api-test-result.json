@@ -2,7 +2,7 @@
   "title": "京东 APP 仿站 全接口自动化测试报告",
   "author": "于清华",
   "studentId": "24002120419",
-  "time": "2026/12/9 16:58:02",
+  "time": "2026/12/10 15:32:48",
   "base": "http://localhost:8419",
   "total": 34,
   "passed": 34,
@@ -19,7 +19,7 @@
         "code": 0,
         "msg": "ok",
         "data": {
-          "uptime": 10732,
+          "uptime": 29,
           "model": "deepseek-ai/DeepSeek-V4-Flash",
           "embed": "BAAI/bge-m3",
           "database": "MySQL (yqh_jd)"
@@ -565,7 +565,7 @@
         "code": 0,
         "msg": "登录成功",
         "data": {
-          "token": "53cd15002ca0f30ce13735e61af3076b24a1c44fed60629194567d11fd02e89f",
+          "token": "test-token-redacted",
           "user": {
             "id": 1,
             "username": "admin",
@@ -583,7 +583,7 @@
       "method": "GET",
       "path": "/api/auth/me",
       "requestBody": null,
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -618,7 +618,7 @@
       "method": "GET",
       "path": "/api/admin/overview",
       "requestBody": null,
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -630,11 +630,6 @@
           "orderCount": 50,
           "saleAmount": 4801.8,
           "series": [
-            {
-              "date": "2026-12-03",
-              "orders": 7,
-              "amount": 452.95
-            },
             {
               "date": "2026-12-04",
               "orders": 5,
@@ -662,6 +657,11 @@
             },
             {
               "date": "2026-12-09",
+              "orders": 0,
+              "amount": 0
+            },
+            {
+              "date": "2026-12-10",
               "orders": 0,
               "amount": 0
             }
@@ -717,7 +717,7 @@
       "method": "GET",
       "path": "/api/admin/products?page=1&size=10&kw=纸",
       "requestBody": null,
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -819,13 +819,13 @@
         "stock": 10,
         "description": "用于接口自动化测试"
       },
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "新增成功",
         "data": {
-          "id": 32
+          "id": 33
         }
       },
       "pass": true
@@ -833,7 +833,7 @@
     {
       "name": "修改商品 PUT /:id",
       "method": "PUT",
-      "path": "/api/admin/products/32",
+      "path": "/api/admin/products/33",
       "requestBody": {
         "title": "接口测试临时商品（已修改）",
         "price": 19.9,
@@ -841,7 +841,7 @@
         "categoryId": 1,
         "stock": 20
       },
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -853,9 +853,9 @@
     {
       "name": "删除商品 DELETE /:id",
       "method": "DELETE",
-      "path": "/api/admin/products/32",
+      "path": "/api/admin/products/33",
       "requestBody": null,
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -869,8 +869,8 @@
       "method": "POST",
       "path": "/api/auth/register",
       "requestBody": {
-        "username": "uitest679895",
-        "phone": "13706679895",
+        "username": "uitest965516",
+        "phone": "13787965516",
         "password": "test123456",
         "nickname": "接口测试用户"
       },
@@ -880,14 +880,14 @@
         "code": 0,
         "msg": "注册成功",
         "data": {
-          "token": "df889c3282cb25208b18e4e2cd0debb3f2fe7a3e6a4fe5135854f44511024456",
+          "token": "430f51cc39706f114f07ca353b8e2e33f388e6fda662a779844393b2e943e8f2",
           "user": {
-            "id": 12,
-            "username": "uitest679895",
-            "phone": "13706679895",
+            "id": 14,
+            "username": "uitest965516",
+            "phone": "13787965516",
             "nickname": "接口测试用户",
             "role": "user",
-            "createdAt": "2026-12-09 16:58:00"
+            "createdAt": "2026-12-10 15:32:45"
           }
         }
       },
@@ -898,7 +898,7 @@
       "method": "GET",
       "path": "/api/admin/overview",
       "requestBody": null,
-      "auth": "Bearer df889c32…",
+      "auth": "Bearer 430f51cc…",
       "status": 403,
       "response": {
         "code": 403,
@@ -910,9 +910,9 @@
     {
       "name": "删除注册测试用户",
       "method": "DELETE",
-      "path": "/api/admin/users/12",
+      "path": "/api/admin/users/14",
       "requestBody": null,
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -926,7 +926,7 @@
       "method": "GET",
       "path": "/api/admin/categories?page=1&size=10&kw=手机",
       "requestBody": null,
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -954,18 +954,18 @@
       "method": "POST",
       "path": "/api/admin/categories",
       "requestBody": {
-        "name": "接口测试临时分类1796806679895",
+        "name": "接口测试临时分类1796887965516",
         "icon": "cube",
         "desc": "用于分类 CRUD 自动化测试",
         "sort": 99
       },
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "新增成功",
         "data": {
-          "id": 10
+          "id": 11
         }
       },
       "pass": true
@@ -973,14 +973,14 @@
     {
       "name": "修改分类 PUT /:id",
       "method": "PUT",
-      "path": "/api/admin/categories/10",
+      "path": "/api/admin/categories/11",
       "requestBody": {
         "name": "接口测试临时分类（已修改）",
         "icon": "book",
         "desc": "分类修改测试",
         "sort": 100
       },
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -992,9 +992,9 @@
     {
       "name": "删除分类 DELETE /:id",
       "method": "DELETE",
-      "path": "/api/admin/categories/10",
+      "path": "/api/admin/categories/11",
       "requestBody": null,
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -1008,7 +1008,7 @@
       "method": "GET",
       "path": "/api/admin/users?page=1&size=10&kw=admin",
       "requestBody": null,
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -1036,19 +1036,19 @@
       "method": "POST",
       "path": "/api/admin/users",
       "requestBody": {
-        "username": "admtest679895",
-        "phone": "13806679895",
+        "username": "admtest965516",
+        "phone": "13887965516",
         "password": "test123456",
         "nickname": "后台接口测试用户",
         "role": "user"
       },
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
         "msg": "新增成功",
         "data": {
-          "id": 13
+          "id": 15
         }
       },
       "pass": true
@@ -1056,14 +1056,14 @@
     {
       "name": "后台修改用户 PUT /:id",
       "method": "PUT",
-      "path": "/api/admin/users/13",
+      "path": "/api/admin/users/15",
       "requestBody": {
         "nickname": "后台接口测试用户（已修改）",
-        "phone": "13806679895",
+        "phone": "13887965516",
         "password": "test654321",
         "role": "user"
       },
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -1075,9 +1075,9 @@
     {
       "name": "后台删除用户 DELETE /:id",
       "method": "DELETE",
-      "path": "/api/admin/users/13",
+      "path": "/api/admin/users/15",
       "requestBody": null,
-      "auth": "Bearer 53cd1500…",
+      "auth": "Bearer test-token…",
       "status": 200,
       "response": {
         "code": 0,
@@ -1099,10 +1099,10 @@
         "code": 0,
         "msg": "ok",
         "data": {
-          "id": "a039f4bb-ac02-4e2d-b333-79da552ba346",
+          "id": "e2de8622-0b0f-4292-9c01-82c738db5f1f",
           "title": "接口自动化测试会话",
-          "createdAt": "2026-12-09 16:58:00",
-          "updatedAt": "2026-12-09 16:58:00"
+          "createdAt": "2026-12-10 15:32:46",
+          "updatedAt": "2026-12-10 15:32:46"
         }
       },
       "pass": true
@@ -1119,10 +1119,16 @@
         "msg": "ok",
         "data": [
           {
-            "id": "a039f4bb-ac02-4e2d-b333-79da552ba346",
+            "id": "e2de8622-0b0f-4292-9c01-82c738db5f1f",
             "title": "接口自动化测试会话",
-            "createdAt": "2026-12-09 16:58:00",
-            "updatedAt": "2026-12-09 16:58:00"
+            "createdAt": "2026-12-10 15:32:46",
+            "updatedAt": "2026-12-10 15:32:46"
+          },
+          {
+            "id": "39f98ef5-e956-4aeb-9964-68be91b35055",
+            "title": "问“京东自营满多少包邮？”",
+            "createdAt": "2026-12-10 12:43:51",
+            "updatedAt": "2026-12-10 12:43:58"
           },
           {
             "id": "82cc4931-e653-444c-9615-0c3e11644c76",
@@ -1241,7 +1247,7 @@
       "method": "POST",
       "path": "/api/ai/chat",
       "requestBody": {
-        "sessionId": "a039f4bb-ac02-4e2d-b333-79da552ba346",
+        "sessionId": "e2de8622-0b0f-4292-9c01-82c738db5f1f",
         "message": "退货政策是什么",
         "stream": false
       },
@@ -1251,8 +1257,8 @@
         "code": 0,
         "msg": "ok",
         "data": {
-          "sessionId": "a039f4bb-ac02-4e2d-b333-79da552ba346",
-          "content": "根据京东售后服务政策，自签收次日起 7 天内，在商品完好的前提下，消费者可申请无理由退货。商品完好指商品本身、配件、商标标识、说明书、外包装等齐全，无损坏、污损，不影响二次销售。但定制类、鲜活易腐、在线下载或拆封的音像制品、软件等数字化商品不支持七天无理由退货。此外，部分商品还提供价保服务，价保期内若商品降价，可在订单详情页申请价保退回差价。\n\n[来源: 京东售后服务政策.txt]",
+          "sessionId": "e2de8622-0b0f-4292-9c01-82c738db5f1f",
+          "content": "京东商城支持七天无理由退货：自签收次日起7天内，商品完好的前提下可申请退货。商品完好指商品本身、配件、商标标识、说明书、外包装等齐全，无损坏、污损，不影响二次销售。定制类、鲜活易腐、在线下载或拆封的音像制品、软件等数字化商品不支持七天无理由退货。\n\n[来源: 京东售后服务政策.txt]",
           "citations": [
             {
               "docName": "京东售后服务政策.txt",
@@ -1261,7 +1267,7 @@
             },
             {
               "docName": "京东售后服务政策.txt",
-              "score": 0.45,
+              "score": 0.449,
               "snippet": "京东支持开具电子普通发票与增值税专用发票。电子发票在订单完成后自动开具，可在订单详情页下载。如需增值税专用发票，需在下单时填写完整的开票信息，发票将在订单完成后 3 至 5 个工作日内寄出。\n\n六、PLUS 会员权益\n京东 PLUS 会员享"
             }
           ]
@@ -1272,7 +1278,7 @@
     {
       "name": "会话历史消息",
       "method": "GET",
-      "path": "/api/sessions/a039f4bb-ac02-4e2d-b333-79da552ba346/messages",
+      "path": "/api/sessions/e2de8622-0b0f-4292-9c01-82c738db5f1f/messages",
       "requestBody": null,
       "auth": "无",
       "status": 200,
@@ -1281,18 +1287,18 @@
         "msg": "ok",
         "data": [
           {
-            "id": "b520551f-0495-49de-a2d6-75ad600d556d",
-            "sessionId": "a039f4bb-ac02-4e2d-b333-79da552ba346",
+            "id": "f2480be7-213a-4275-8388-f6dec9844a1e",
+            "sessionId": "e2de8622-0b0f-4292-9c01-82c738db5f1f",
             "role": "user",
             "content": "退货政策是什么",
             "citations": null,
-            "createdAt": "2026-12-09 16:58:00"
+            "createdAt": "2026-12-10 15:32:46"
           },
           {
-            "id": "2c513a7b-b5c3-4c75-a84f-74bdbb4de21a",
-            "sessionId": "a039f4bb-ac02-4e2d-b333-79da552ba346",
+            "id": "f5945542-872c-4490-bd7d-b5a5f38eb902",
+            "sessionId": "e2de8622-0b0f-4292-9c01-82c738db5f1f",
             "role": "assistant",
-            "content": "根据京东售后服务政策，自签收次日起 7 天内，在商品完好的前提下，消费者可申请无理由退货。商品完好指商品本身、配件、商标标识、说明书、外包装等齐全，无损坏、污损，不影响二次销售。但定制类、鲜活易腐、在线下载或拆封的音像制品、软件等数字化商品不支持七天无理由退货。此外，部分商品还提供价保服务，价保期内若商品降价，可在订单详情页申请价保退回差价。\n\n[来源: 京东售后服务政策.txt]",
+            "content": "京东商城支持七天无理由退货：自签收次日起7天内，商品完好的前提下可申请退货。商品完好指商品本身、配件、商标标识、说明书、外包装等齐全，无损坏、污损，不影响二次销售。定制类、鲜活易腐、在线下载或拆封的音像制品、软件等数字化商品不支持七天无理由退货。\n\n[来源: 京东售后服务政策.txt]",
             "citations": [
               {
                 "docName": "京东售后服务政策.txt",
@@ -1301,11 +1307,11 @@
               },
               {
                 "docName": "京东售后服务政策.txt",
-                "score": 0.45,
+                "score": 0.449,
                 "snippet": "京东支持开具电子普通发票与增值税专用发票。电子发票在订单完成后自动开具，可在订单详情页下载。如需增值税专用发票，需在下单时填写完整的开票信息，发票将在订单完成后 3 至 5 个工作日内寄出。\n\n六、PLUS 会员权益\n京东 PLUS 会员享"
               }
             ],
-            "createdAt": "2026-12-09 16:58:03"
+            "createdAt": "2026-12-10 15:32:48"
           }
         ]
       },
@@ -1314,7 +1320,7 @@
     {
       "name": "删除会话 DELETE /:id",
       "method": "DELETE",
-      "path": "/api/sessions/a039f4bb-ac02-4e2d-b333-79da552ba346",
+      "path": "/api/sessions/e2de8622-0b0f-4292-9c01-82c738db5f1f",
       "requestBody": null,
       "auth": "无",
       "status": 200,
@@ -1330,7 +1336,7 @@
       "method": "POST",
       "path": "/api/kb/upload",
       "requestBody": {
-        "file": "api-test-1796806679895.txt",
+        "file": "api-test-1796887965516.txt",
         "content": "接口自动化测试知识库。京东自营商品支持七天无理由退货，具体以商品页面说明为准。"
       },
       "auth": "无",
@@ -1339,13 +1345,13 @@
         "code": 0,
         "msg": "上传并解析成功",
         "data": {
-          "id": "d094ccd9-8fa2-49ba-b257-b0865f84f806",
-          "name": "api-test-1796806679895.txt",
+          "id": "5fe53d7a-ae1c-4f03-9e65-690268ea920f",
+          "name": "api-test-1796887965516.txt",
           "type": "txt",
           "size": 117,
           "chunkCount": 1,
           "status": "ready",
-          "createdAt": "2026-12-09T08:58:02.963Z"
+          "createdAt": "2026-12-10T07:32:48.554Z"
         }
       },
       "pass": true
@@ -1363,13 +1369,13 @@
         "data": {
           "documents": [
             {
-              "id": "d094ccd9-8fa2-49ba-b257-b0865f84f806",
-              "name": "api-test-1796806679895.txt",
+              "id": "5fe53d7a-ae1c-4f03-9e65-690268ea920f",
+              "name": "api-test-1796887965516.txt",
               "type": "txt",
               "size": 117,
               "chunkCount": 1,
               "status": "ready",
-              "createdAt": "2026-12-09 16:58:03"
+              "createdAt": "2026-12-10 15:32:49"
             },
             {
               "id": "yqh-seed-document-08",
@@ -1478,7 +1484,7 @@
     {
       "name": "删除知识库文档 DELETE /:id",
       "method": "DELETE",
-      "path": "/api/kb/d094ccd9-8fa2-49ba-b257-b0865f84f806",
+      "path": "/api/kb/5fe53d7a-ae1c-4f03-9e65-690268ea920f",
       "requestBody": null,
       "auth": "无",
       "status": 200,
