@@ -176,17 +176,119 @@ npm start
 
 ### 交互与动画清单（对应评分点）
 
-| 类型 | 位置 | 说明 |
-|------|------|------|
-| CSS 过渡 transition | 全站按钮、分类切换、弹窗、Tab | hover/active 颜色与位移过渡 |
-| CSS 关键帧 animation | AI 悬浮球呼吸光晕、首页轮播、消息页骨架屏 | `@keyframes` 定义 |
-| Canvas 动画 | 后台仪表盘柱状图 | `requestAnimationFrame` 缓动绘制，数据来自接口 |
-| JS 效果 1 | AI 悬浮球 | 可拖动、位置记忆、点击展开 |
-| JS 效果 2 | 分类页 | 分类切换后重新请求接口、分页（上一页/下一页） |
-| JS 效果 3 | 搜索页 | 关键词搜索、销量/价格排序、分页 |
-| JS 效果 4 | 登录/注册 | 实时校验、密码强度条、登录态保持 |
-| JS 效果 5 | 后台管理 | 搜索、分页、弹窗增删改查 |
-| JS 效果 6 | 知识库 | 点击/拖拽上传、进度条、删除 |
+> 以下参数逐项对照当前源码整理。CSS 未显式填写 `timing-function` 时，按规范使用浏览器默认 `ease`；`setInterval` 的切换间隔、`setTimeout` 的延迟与单次动画时长分开说明；接口请求和文件上传没有虚构固定时长。
+
+#### 1. 已实现动画：触发条件、时长、缓动与关键代码
+
+| 编号 | 动画与位置 | 触发条件 | 时长 / 周期 | 缓动 | 关键代码与源码 |
+|------|------------|----------|-------------|------|----------------|
+| A1 | Toast 淡入淡出 | 调用 `yqh_toast()`；默认展示 1800ms 后移除 `yqh_is-show` 显示类 | 单次淡入、淡出各 250ms | 默认 `ease` | `opacity:0; transition:opacity .25s`；`yuqinghua.css` L187-L193、`app.js` L95-L108 |
+| A2 | 分页按钮按压与 hover | 按下按钮缩放至 `.96`；hover 改文字和边框颜色 | 200ms | `ease` | `transition:all .2s ease; transform:scale(.96)`；`yuqinghua.css` L201-L208 |
+| A3 | 页脚链接颜色过渡 | 鼠标 hover 页脚链接 | 200ms | `ease` | `transition:color .2s ease`；`yuqinghua.css` L219-L220 |
+| A4 | 返回顶部平滑滚动 | 首页滚动超过 200px、特价页超过 300px 显示按钮；点击按钮回到顶部 | 浏览器根据滚动距离控制，无固定 ms | 浏览器 `smooth` 算法，无 CSS 缓动值 | `scrollTo({ top:0, behavior:'smooth' })`；`app.js` L255-L267、`index.html` L508、`tejia.html` L433 |
+| A5 | 购物车金额数字滚动 | 数量、勾选状态变化后重新计算总额 | 500ms | `easeOutCubic`：`1-(1-p)^3` | `yqh_countUp(yqh_el, total, 500)`；`cart.html` L167、`app.js` L211-L226 |
+| A6 | 逛页金币数字滚动 | 点击金币卡片 | 700ms | `easeOutCubic`：`1-(1-p)^3` | `yqh_countUp(..., 10, 700)`；`explore.html` L216-L218 |
+| A7 | 后台 Canvas 柱状图生长 | 仪表盘接口返回后绘制；增删改后重新加载仪表盘 | 700ms，逐帧重绘 | `easeOutCubic`：`1-(1-p)^3` | `yqh_frame(1-Math.pow(1-yqh_p,3))`；`admin.html` L294-L337 |
+| A8 | 后台导航 hover / 选中过渡 | hover 或点击左侧导航，改变背景、文字和左边框颜色 | 180ms | 默认 `ease` | `transition:.18s`；`admin.html` L17-L20 |
+| A9 | AI 悬浮球按压缩放 | 鼠标或手指按下球体，`:active` 时缩放至 `.94` | 120ms | 默认 `ease` | `transition:transform .12s; transform:scale(.94)`；`ai-widget.js` L17-L18 |
+| A10 | AI 面板弹出 | 未发生拖动的点击后，面板由 `display:none` 改为 `flex` | 180ms，仅打开时执行 | `ease-out` | `animation:yqh_aiPop .18s ease-out`；`ai-widget.js` L23-L24、L153-L163 |
+| A11 | AI 等待圆点闪烁 | 发送问题后显示等待节点；首个流式文本到达、请求结束或出错时移除 | 1000ms / 次，无限循环 | 默认 `ease` | `animation:yqh_aiBlink 1s infinite`；`ai-widget.js` L35-L36、L246-L272、L303-L307 |
+| A12 | 逛页点赞脉冲 | 点击点赞，添加 `yqh_is-liked` 类 | 450ms / 次 | 默认 `ease` | `animation:yqh_pulse .45s`；`explore.html` L49-L50 |
+| A13 | 逛页上滑提示 | 页面加载后自动运行，提示图标上浮并淡入淡出 | 1200ms / 次，无限往返 | 默认 `ease`；`alternate` | `animation:yqh_fade-up 1.2s infinite alternate`；`explore.html` L72-L73 |
+| A14 | 登录协议勾选与按钮状态过渡 | 点击协议勾选框；输入内容切换登录按钮的 `yqh_is-on` 高亮类 | 勾选框 150ms，按钮 180ms | 默认 `ease` | `transition:.15s`、`transition:.18s`；`login.html` L25-L32 |
+| A15 | 注册密码强度条 | 密码输入时按长度、字母数字和特殊字符计算分数 | 宽度 300ms、背景色 300ms | 宽度 `ease`；背景未指定，默认 `ease` | `transition:width .3s ease,background .3s`；`register.html` L33、L133-L140 |
+| A16 | 知识库拖放区高亮 | `dragenter/dragover` 添加 `yqh_is-over`，离开或 drop 移除 | 200ms | 默认 `ease` | `transition:.2s`；`knowledge.html` L24-L25、`knowledge.js` L131-L140 |
+| A17 | 知识库上传进度条 | `XMLHttpRequest.upload.onprogress` 返回新的上传百分比 | 每次宽度变化 200ms；完整上传耗时取决于网络与解析 | 默认 `ease` | `transition:width .2s` + `style.width=pct%`；`knowledge.html` L32、`knowledge.js` L94-L101 |
+| A18 | 秒杀抢购进度条 | 商品渲染完成 200ms 后，把宽度从 0 改为实际百分比 | 延迟 200ms，过渡 900ms | `ease` | `transition:width .9s ease`；`seckill.html` L77、L197-L201 |
+
+#### 2. 公共动画能力与当前挂载状态
+
+| 能力 | 调用 / 触发方式 | 时长与缓动 | 当前状态及关键代码 |
+|------|-----------------|------------|--------------------|
+| 通用上浮进入 `.yqh_anim-up` | 给元素添加该类 | 450ms，`ease`，`both` 填充 | `animation:yqh_fade-up .45s ease both`；已定义但当前页面未引用；`yuqinghua.css` L180、L183 |
+| 通用脉冲 `.yqh_anim-pulse` | 给元素添加该类 | 1600ms，`ease-in-out`，无限循环 | `animation:yqh_pulse 1.6s ease-in-out infinite`；已定义但当前页面未引用；`yuqinghua.css` L181、L184 |
+| 通用 shimmer 关键帧 | 需要另行绑定 `animation` 才有动画 | 当前未配置时长和缓动 | `@keyframes yqh_shimmer`；仅定义关键帧，无挂载实例；`yuqinghua.css` L182 |
+| 公共轮播 `yqh_initCarousel` | 调用后每 3500ms 自动切换；也支持圆点点击和位移超过 40px 的触摸滑动 | 自动切换间隔 3500ms；首页预留透明度过渡 600ms，默认 `ease` | `setInterval(..., yqh_interval || 3500)`、`transition:opacity .6s`；函数与样式已封装，但当前页面没有调用；`app.js` L228-L253、`index.html` L121-L125 |
+
+**边界说明**：后台弹窗和通用 Tab 当前通过类或 `display/hidden` 即时切换，没有声明过渡，不应写成“200ms 弹窗动画”；消息页当前没有骨架屏实例；AI 球当前是按压缩放而非“呼吸光晕”。这些项目均不虚构动画参数。
+
+#### 3. 报告可用的关键代码摘录
+
+**（1）CSS 过渡：Toast 与分页按钮**
+
+```css
+.yqh_toast {
+  opacity: 0;
+  transition: opacity .25s; /* 未填写缓动，浏览器默认 ease */
+}
+.yqh_toast.yqh_is-show { opacity: 1; }
+.yqh_pager__btn { transition: all .2s ease; }
+.yqh_pager__btn:active { transform: scale(.96); }
+```
+
+**（2）JS 数字滚动：requestAnimationFrame + 三次方缓出**
+
+```javascript
+const yqh_p = Math.min((yqh_ts - yqh_t0) / yqh_duration, 1);
+const yqh_ease = 1 - Math.pow(1 - yqh_p, 3);
+yqh_el.textContent = Math.round(yqh_start + (yqh_target - yqh_start) * yqh_ease);
+if (yqh_p < 1) requestAnimationFrame(yqh_step);
+```
+
+购物车传入 500ms，金币传入 700ms；公共函数未传时长时才使用默认值 900ms。
+
+**（3）Canvas 柱状图：接口数据驱动的 700ms 生长动画**
+
+```javascript
+const yqh_anim = yqh_ts => {
+  if (!yqh_t0) yqh_t0 = yqh_ts;
+  const yqh_p = Math.min(1, (yqh_ts - yqh_t0) / 700);
+  yqh_frame(1 - Math.pow(1 - yqh_p, 3));
+  if (yqh_p < 1) requestAnimationFrame(yqh_anim);
+};
+requestAnimationFrame(yqh_anim);
+```
+
+`yqh_frame()` 每帧先清空画布，再按当前进度计算柱高并调用 `fillRect()`，因此柱高而非整个页面元素参与动画。
+
+**（4）AI 面板关键帧与拖动点击判定**
+
+```javascript
+'.yqh_ai-panel{transform-origin:bottom right;animation:yqh_aiPop .18s ease-out}',
+'@keyframes yqh_aiPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}',
+
+// pointermove 中更新位置；pointerup 时保存，位移不超过 4px 才视为点击
+if (Math.abs(yqh_dx) > 4 || Math.abs(yqh_dy) > 4) yqh_moved = true;
+yqh_pos = yqh_setPos(yqh_ox + yqh_dx, yqh_oy + yqh_dy);
+if (!yqh_moved) yqh_togglePanel();
+```
+
+拖动本身逐事件更新坐标，没有固定动画时长或缓动；面板打开才执行 180ms `ease-out` 动画，关闭是即时隐藏。
+
+**（5）知识库上传：真实上传进度驱动，不使用模拟定时器**
+
+```javascript
+yqh_xhr.upload.onprogress = yqh_e => {
+  if (yqh_e.lengthComputable) {
+    const yqh_pct = Math.round(yqh_e.loaded / yqh_e.total * 100);
+    yqh_progressBar.style.width = `${yqh_pct}%`;
+    yqh_progressTxt.textContent = `上传中 ${yqh_pct}% …`;
+  }
+};
+```
+
+CSS 的 `transition:width .2s` 只让相邻百分比之间平滑变化，不能把 200ms 写成整个文件的上传耗时。
+
+#### 4. 六组 JS 交互效果的触发与时序说明
+
+| JS 效果 | 触发条件与关键代码 | 动画时长 | 缓动 |
+|---------|--------------------|----------|------|
+| AI 悬浮球拖动、位置记忆、点击展开 | `pointerdown/pointermove/pointerup`；`localStorage.setItem('yqh_ai_widget_pos', ...)` | 拖动无固定时长；展开 180ms | 拖动不适用；展开 `ease-out` |
+| 分类切换与分页 | 点击分类或上一页 / 下一页后执行 `await yqh_api('/products/list?...')` 并重新渲染 | 取决于接口响应，无补间动画 | 不适用 |
+| 搜索、排序与分页 | 点击搜索、回车、排序或分页后执行 `await yqh_api('/products/search?...')` | 取决于接口响应，无补间动画 | 不适用 |
+| 登录 / 注册实时校验 | `input` 计算密码强度，`blur` 校验字段，提交时调用认证接口 | 强度条 300ms；接口请求无固定时长 | 强度条 `ease`；接口不适用 |
+| 后台搜索、分页、弹窗 CRUD | 点击保存或删除后执行带 `method` 的 `yqh_api()`，成功后刷新列表与仪表盘 | 弹窗即时切换；图表刷新 700ms | 弹窗不适用；图表 `easeOutCubic` |
+| 知识库点击 / 拖拽上传、进度与删除 | drop / 文件选择触发 XHR；`onprogress` 更新宽度；删除后重新请求列表 | 相邻进度 200ms；总上传与解析耗时动态 | 进度条默认 `ease` |
 
 ---
 
@@ -196,7 +298,7 @@ npm start
 
 | 序号 | 页面文件 | 页面名称 | 层级 | 是否必选 | 主要功能 |
 |------|----------|----------|------|----------|----------|
-| 1 | index.html | 首页 | 一级 | 必选 | 导航、轮播、金刚区、推荐列表、页脚 |
+| 1 | index.html | 首页 | 一级 | 必选 | 导航、金刚区、推荐列表、页脚 |
 | 2 | list.html | 栏目/列表页（分类） | 二级 | 必选 | 分类筛选、卡片列表、分页 |
 | 3 | detail.html | 内容/详情页 | 三级 | 必选 | URL 传参 id、详情内容、相关推荐 |
 | 4 | login.html | 登录页 | — | 必选 | 表单校验、登录接口、登录态保持 |
