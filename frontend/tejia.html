@@ -10,7 +10,7 @@
 <title>特价 · 于清华 24002120419</title>
 <link rel="stylesheet" href="css/yuqinghua.css?v=20261204b">
 <style>
-/* ===== 特价频道页专用样式（均以 yu- 开头，按 430 设计稿实测） ===== */
+/* ===== 特价频道页专用样式（统一以 yqh_ 开头，按 430 设计稿实测） ===== */
 
 /* ---------- 金刚区（本页 6 项，可横向滚动） ---------- */
 .yqh_tk__king{display:flex;padding:4px 0 0;overflow-x:auto;scrollbar-width:none}
@@ -171,7 +171,7 @@
         </svg>
         <i class="yqh_search__ai">AI</i>
       </span>
-      <button class="yqh_search__btn" id="yuTkSearch">搜索</button>
+      <button class="yqh_search__btn" id="yqh_tejia__search">搜索</button>
     </div>
   </div>
 
@@ -277,7 +277,7 @@
   </div>
 
   <!-- ================= 分类 Tab ================= -->
-  <div class="yqh_ctab" style="padding:12px 12px 8px" id="yuTkCtab">
+  <div class="yqh_ctab" style="padding:12px 12px 8px" id="yqh_tejia__tabs">
     <span class="yqh_ctab__item yqh_is-on" style="font-size:17px">推荐</span>
     <span class="yqh_ctab__item" style="font-size:15px">电脑数码</span>
     <span class="yqh_ctab__item" style="font-size:15px">京喜自营</span>
@@ -405,28 +405,28 @@
 <script src="js/app.js"></script>
 <script>
 /* 特价频道页交互：搜索跳转、领券提示、分类 tab、返回顶部、底部导航 */
-(function () {
-  document.getElementById('yuTkSearch').addEventListener('click', function () {
-    location.href = 'search.html?kw=' + encodeURIComponent('桔子姑娘抽纸巾');
+(() => {
+  document.getElementById('yqh_tejia__search').addEventListener('click', () => {
+    location.href = `search.html?kw=${encodeURIComponent('桔子姑娘抽纸巾')}`;
   });
 
   /* 领券（事件委托） */
-  document.addEventListener('click', function (yqh_e) {
-    var yqh_btn = yqh_e.target.closest('[data-coupon], .yqh_tk__cc em, .yqh_tk__c-btn, .yqh_tk__all, .yqh_tk__cou');
+  document.addEventListener('click', yqh_e => {
+    const yqh_btn = yqh_e.target.closest('[data-coupon], .yqh_tk__cc em, .yqh_tk__c-btn, .yqh_tk__all, .yqh_tk__cou');
     if (yqh_btn) {
       yqh_e.preventDefault();
-      var yqh_name = yqh_btn.getAttribute('data-coupon') || yqh_btn.textContent.trim();
-      yqh_toast('已领取「' + (yqh_name || '优惠券') + '」');
+      const yqh_name = yqh_btn.getAttribute('data-coupon') || yqh_btn.textContent.trim();
+      yqh_toast(`已领取「${yqh_name || '优惠券'}」`);
     }
   });
 
   /* 分类 tab */
-  var yqh_tabs = document.querySelectorAll('#yuTkCtab .yqh_ctab__item');
-  yqh_tabs.forEach(function (yqh_t) {
-    yqh_t.addEventListener('click', function () {
-      yqh_tabs.forEach(function (yqh_x) { yqh_x.classList.remove('yqh_is-on'); });
+  const yqh_tabs = document.querySelectorAll('#yqh_tejia__tabs .yqh_ctab__item');
+  yqh_tabs.forEach(yqh_t => {
+    yqh_t.addEventListener('click', () => {
+      yqh_tabs.forEach(yqh_x => { yqh_x.classList.remove('yqh_is-on'); });
       yqh_t.classList.add('yqh_is-on');
-      yqh_toast('切换到「' + yqh_t.textContent.trim() + '」');
+      yqh_toast(`切换到「${yqh_t.textContent.trim()}」`);
     });
   });
 

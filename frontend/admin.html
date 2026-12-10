@@ -7,7 +7,7 @@
 <title>后台管理 · 于清华 24002120419</title>
 <link rel="stylesheet" href="css/yuqinghua.css">
 <style>
-/* ===== 后台管理页样式（桌面布局，类名以 yu- 开头） ===== */
+/* ===== 后台管理页样式（桌面布局，类名以 yqh_ 开头） ===== */
 body{background:#f0f2f5}
 .yqh_admin{display:flex;min-height:100vh;max-width:none}
 .yqh_admin__side{width:214px;background:#001529;color:#fff;flex-shrink:0;display:flex;flex-direction:column}
@@ -63,7 +63,7 @@ body{background:#f0f2f5}
 .yqh_admin__pager button{border:1px solid #ddd;background:#fff;border-radius:4px;padding:5px 11px;font-size:12px;color:#444}
 .yqh_admin__pager button:disabled{opacity:.45;cursor:not-allowed}
 .yqh_admin__chart-wrap{position:relative;width:100%;height:230px}
-#yuChart{width:100%;height:230px;display:block}
+#yqh_admin__chart{width:100%;height:230px;display:block}
 .yqh_admin__legend{display:flex;gap:18px;font-size:12px;color:#666;margin-top:8px}
 .yqh_admin__legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#1890ff;margin-right:5px;vertical-align:-1px}
 
@@ -105,35 +105,35 @@ body{background:#f0f2f5}
 <div class="yqh_admin">
   <aside class="yqh_admin__side">
     <div class="yqh_admin__logo"><img src="images/joy.svg" alt=""><span>京东管理后台</span></div>
-    <nav class="yqh_admin__nav" id="yuAdminNav">
+    <nav class="yqh_admin__nav" id="yqh_admin__nav">
       <div class="yqh_admin__nav-item yqh_is-on" data-panel="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>仪表盘</span></div>
       <div class="yqh_admin__nav-item" data-panel="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18l-2 13H5zM8 7V4h8v3"/></svg><span>商品管理</span></div>
       <div class="yqh_admin__nav-item" data-panel="categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>分类管理</span></div>
       <div class="yqh_admin__nav-item" data-panel="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg><span>用户管理</span></div>
     </nav>
-    <button class="yqh_admin__logout" id="yuAdminLogout">退出登录</button>
+    <button class="yqh_admin__logout" id="yqh_admin__logout">退出登录</button>
   </aside>
 
   <div class="yqh_admin__main">
     <div class="yqh_admin__top">
-      <h1 id="yuAdminTitle">仪表盘</h1>
-      <div class="yqh_admin__top-user"><img src="images/avatar.svg" alt=""><span id="yuAdminUser">管理员</span></div>
+      <h1 id="yqh_admin__title">仪表盘</h1>
+      <div class="yqh_admin__top-user"><img src="images/avatar.svg" alt=""><span id="yqh_admin__user">管理员</span></div>
     </div>
 
     <div class="yqh_admin__content">
       <!-- 仪表盘 -->
       <section id="panel-dash">
         <div class="yqh_admin__cards">
-          <div class="yqh_admin__card yqh_admin__card--red"><div><p>商品总数</p><b id="yuCardGoods">-</b></div><div class="yqh_ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18l-2 13H5zM8 7V4h8v3"/></svg></div></div>
-          <div class="yqh_admin__card yqh_admin__card--blue"><div><p>分类总数</p><b id="yuCardCats">-</b></div><div class="yqh_ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div></div>
-          <div class="yqh_admin__card yqh_admin__card--green"><div><p>注册用户</p><b id="yuCardUsers">-</b></div><div class="yqh_ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div></div>
-          <div class="yqh_admin__card yqh_admin__card--orange"><div><p>累计销售额</p><b id="yuCardSale">-</b></div><div class="yqh_ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H7"/></svg></div></div>
+          <div class="yqh_admin__card yqh_admin__card--red"><div><p>商品总数</p><b id="yqh_admin__goods-count">-</b></div><div class="yqh_ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18l-2 13H5zM8 7V4h8v3"/></svg></div></div>
+          <div class="yqh_admin__card yqh_admin__card--blue"><div><p>分类总数</p><b id="yqh_admin__category-count">-</b></div><div class="yqh_ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div></div>
+          <div class="yqh_admin__card yqh_admin__card--green"><div><p>注册用户</p><b id="yqh_admin__user-count">-</b></div><div class="yqh_ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div></div>
+          <div class="yqh_admin__card yqh_admin__card--orange"><div><p>累计销售额</p><b id="yqh_admin__sale-amount">-</b></div><div class="yqh_ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H7"/></svg></div></div>
         </div>
 
         <div class="yqh_admin__panel">
-          <div class="yqh_admin__panel-hd"><h2>近 7 日订单量<span class="yqh_sub">数据来源：GET /api/admin/overview</span></h2><span class="yqh_sub" id="yuChartTotal"></span></div>
-          <div class="yqh_admin__chart-wrap"><canvas id="yuChart"></canvas></div>
-          <div class="yqh_admin__legend"><span><i></i>订单量（单）</span><span>共 <b id="yuOrderCount">-</b> 笔订单</span></div>
+          <div class="yqh_admin__panel-hd"><h2>近 7 日订单量<span class="yqh_sub">数据来源：GET /api/admin/overview</span></h2><span class="yqh_sub" id="yqh_admin__chart-total"></span></div>
+          <div class="yqh_admin__chart-wrap"><canvas id="yqh_admin__chart"></canvas></div>
+          <div class="yqh_admin__legend"><span><i></i>订单量（单）</span><span>共 <b id="yqh_admin__order-count">-</b> 笔订单</span></div>
         </div>
 
         <div class="yqh_admin__panel">
@@ -141,7 +141,7 @@ body{background:#f0f2f5}
           <div class="yqh_admin__tablewrap">
             <table class="yqh_admin__table">
               <thead><tr><th>分类</th><th>商品数量</th><th>占比</th></tr></thead>
-              <tbody id="yuCatDist"></tbody>
+              <tbody id="yqh_admin__category-distribution"></tbody>
             </table>
           </div>
         </div>
@@ -153,18 +153,18 @@ body{background:#f0f2f5}
           <div class="yqh_admin__panel-hd">
             <h2>商品列表</h2>
             <div class="yqh_admin__tools">
-              <input id="yuProductKw" placeholder="搜索商品名称 / 分类 / 店铺">
-              <button class="yqh_admin__btn yqh_admin__btn--plain" id="yuProductSearch">搜索</button>
-              <button class="yqh_admin__btn" id="yuProductAdd">+ 新增商品</button>
+              <input id="yqh_admin__product-keyword" placeholder="搜索商品名称 / 分类 / 店铺">
+              <button class="yqh_admin__btn yqh_admin__btn--plain" id="yqh_admin__product-search">搜索</button>
+              <button class="yqh_admin__btn" id="yqh_admin__product-add">+ 新增商品</button>
             </div>
           </div>
           <div class="yqh_admin__tablewrap">
             <table class="yqh_admin__table">
               <thead><tr><th>ID</th><th>商品</th><th>分类</th><th>价格</th><th>销量</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
-              <tbody id="yuProductTable"></tbody>
+              <tbody id="yqh_admin__product-table"></tbody>
             </table>
           </div>
-          <div class="yqh_admin__pager" id="yuProductPager"></div>
+          <div class="yqh_admin__pager" id="yqh_admin__product-pager"></div>
         </div>
       </section>
 
@@ -174,18 +174,18 @@ body{background:#f0f2f5}
           <div class="yqh_admin__panel-hd">
             <h2>分类列表</h2>
             <div class="yqh_admin__tools">
-              <input id="yuCatKw" placeholder="搜索分类名称 / 描述">
-              <button class="yqh_admin__btn yqh_admin__btn--plain" id="yuCatSearch">搜索</button>
-              <button class="yqh_admin__btn" id="yuCatAdd">+ 新增分类</button>
+              <input id="yqh_admin__category-keyword" placeholder="搜索分类名称 / 描述">
+              <button class="yqh_admin__btn yqh_admin__btn--plain" id="yqh_admin__category-search">搜索</button>
+              <button class="yqh_admin__btn" id="yqh_admin__category-add">+ 新增分类</button>
             </div>
           </div>
           <div class="yqh_admin__tablewrap">
             <table class="yqh_admin__table">
               <thead><tr><th>ID</th><th>名称</th><th>图标</th><th>描述</th><th>商品数</th><th>排序</th><th>操作</th></tr></thead>
-              <tbody id="yuCatTable"></tbody>
+              <tbody id="yqh_admin__category-table"></tbody>
             </table>
           </div>
-          <div class="yqh_admin__pager" id="yuCatPager"></div>
+          <div class="yqh_admin__pager" id="yqh_admin__category-pager"></div>
         </div>
       </section>
 
@@ -195,18 +195,18 @@ body{background:#f0f2f5}
           <div class="yqh_admin__panel-hd">
             <h2>用户列表</h2>
             <div class="yqh_admin__tools">
-              <input id="yuUserKw" placeholder="搜索用户名 / 昵称 / 手机号">
-              <button class="yqh_admin__btn yqh_admin__btn--plain" id="yuUserSearch">搜索</button>
-              <button class="yqh_admin__btn" id="yuUserAdd">+ 新增用户</button>
+              <input id="yqh_admin__user-keyword" placeholder="搜索用户名 / 昵称 / 手机号">
+              <button class="yqh_admin__btn yqh_admin__btn--plain" id="yqh_admin__user-search">搜索</button>
+              <button class="yqh_admin__btn" id="yqh_admin__user-add">+ 新增用户</button>
             </div>
           </div>
           <div class="yqh_admin__tablewrap">
             <table class="yqh_admin__table">
               <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>
-              <tbody id="yuUserTable"></tbody>
+              <tbody id="yqh_admin__user-table"></tbody>
             </table>
           </div>
-          <div class="yqh_admin__pager" id="yuUserPager"></div>
+          <div class="yqh_admin__pager" id="yqh_admin__user-pager"></div>
         </div>
       </section>
     </div>
@@ -214,13 +214,13 @@ body{background:#f0f2f5}
 </div>
 
 <!-- 通用弹窗 -->
-<div class="yqh_modal" id="yuModal">
+<div class="yqh_modal" id="yqh_admin__modal">
   <div class="yqh_modal__box">
-    <div class="yqh_modal__hd"><h3 id="yuModalTitle">编辑</h3><button class="yqh_modal__close" id="yuModalClose">×</button></div>
-    <form id="yuModalForm">
-      <div class="yqh_modal__body" id="yuModalBody"></div>
+    <div class="yqh_modal__hd"><h3 id="yqh_admin__modal-title">编辑</h3><button class="yqh_modal__close" id="yqh_admin__modal-close">×</button></div>
+    <form id="yqh_admin__modal-form">
+      <div class="yqh_modal__body" id="yqh_admin__modal-body"></div>
       <div class="yqh_modal__ft">
-        <button type="button" class="yqh_admin__btn yqh_admin__btn--plain" id="yuModalCancel">取消</button>
+        <button type="button" class="yqh_admin__btn yqh_admin__btn--plain" id="yqh_admin__modal-cancel">取消</button>
         <button type="submit" class="yqh_admin__btn">保存</button>
       </div>
     </form>
@@ -230,90 +230,94 @@ body{background:#f0f2f5}
 <script src="js/app.js"></script>
 <script>
 /* 后台管理：登录校验 + 仪表盘 + 3 实体 CRUD/搜索/分页 */
-(function () {
-  var yqh_titles = { dash: '仪表盘', products: '商品管理', categories: '分类管理', users: '用户管理' };
-  var yqh_state = {
+(() => {
+  const yqh_titles = { dash: '仪表盘', products: '商品管理', categories: '分类管理', users: '用户管理' };
+  const yqh_state = {
     panel: 'dash',
     products: { page: 1, size: 10, kw: '', total: 0, list: [] },
     categories: { page: 1, size: 10, kw: '', total: 0, list: [] },
     users: { page: 1, size: 10, kw: '', total: 0, list: [] }
   };
-  var yqh_cats = [];
-  var yqh_modalMode = '';
+  let yqh_cats = [];
+  let yqh_modalMode = '';
 
-  if (!localStorage.getItem('yu_token')) {
+  if (!localStorage.getItem('yqh_token')) {
     location.href = 'login.html?redirect=admin.html';
     return;
   }
 
   /* 校验登录态与角色 */
-  yqh_api('/auth/me').then(function (yqh_res) {
-    var yqh_u = yqh_res.data;
-    document.getElementById('yuAdminUser').textContent = (yqh_u.nickname || yqh_u.username) + '（' + yqh_u.role + '）';
-    if (yqh_u.role !== 'admin') {
-      yqh_toast('当前账号不是管理员，正在返回个人中心');
-      setTimeout(function () { location.href = 'profile.html'; }, 900);
-      return;
+  (async () => {
+    try {
+      const yqh_res = await yqh_api('/auth/me');
+      const yqh_u = yqh_res.data;
+      document.getElementById('yqh_admin__user').textContent = `${yqh_u.nickname || yqh_u.username}（${yqh_u.role}）`;
+      if (yqh_u.role !== 'admin') {
+        yqh_toast('当前账号不是管理员，正在返回个人中心');
+        setTimeout(() => { location.href = 'profile.html'; }, 900);
+        return;
+      }
+      yqh_loadDash();
+      yqh_loadCats();
+    } catch (yqh_err) {
+      yqh_clearAuth();
+      location.href = 'login.html?redirect=admin.html';
     }
-    yqh_loadDash();
-    yqh_loadCats();
-  }).catch(function (yqh_err) {
-    yqh_clearAuth();
-    location.href = 'login.html?redirect=admin.html';
-  });
+  })();
 
-  document.getElementById('yuAdminLogout').addEventListener('click', function () { yqh_logout(); });
+  document.getElementById('yqh_admin__logout').addEventListener('click', () => { yqh_logout(); });
 
   /* ---------------- 仪表盘 ---------------- */
-  function yqh_loadDash() {
-    yqh_api('/admin/overview').then(function (yqh_res) {
-      var yqh_d = yqh_res.data;
-      document.getElementById('yuCardGoods').textContent = yqh_d.productCount;
-      document.getElementById('yuCardCats').textContent = yqh_d.categoryCount;
-      document.getElementById('yuCardUsers').textContent = yqh_d.userCount;
-      document.getElementById('yuCardSale').textContent = '¥' + Number(yqh_d.saleAmount).toLocaleString();
-      document.getElementById('yuOrderCount').textContent = yqh_d.orderCount;
-      document.getElementById('yuChartTotal').textContent = '7 日合计 ' + yqh_d.series.reduce(function (yqh_a, yqh_b) { return yqh_a + yqh_b.orders; }, 0) + ' 单';
+  async function yqh_loadDash() {
+    try {
+      const yqh_res = await yqh_api('/admin/overview');
+      const yqh_d = yqh_res.data;
+      document.getElementById('yqh_admin__goods-count').textContent = yqh_d.productCount;
+      document.getElementById('yqh_admin__category-count').textContent = yqh_d.categoryCount;
+      document.getElementById('yqh_admin__user-count').textContent = yqh_d.userCount;
+      document.getElementById('yqh_admin__sale-amount').textContent = `¥${Number(yqh_d.saleAmount).toLocaleString()}`;
+      document.getElementById('yqh_admin__order-count').textContent = yqh_d.orderCount;
+      document.getElementById('yqh_admin__chart-total').textContent = `7 日合计 ${yqh_d.series.reduce((yqh_a, yqh_b) => yqh_a + yqh_b.orders, 0)} 单`;
       yqh_drawChart(yqh_d.series);
-      var yqh_total = yqh_d.categoryDist.reduce(function (yqh_a, yqh_b) { return yqh_a + yqh_b.value; }, 0) || 1;
-      document.getElementById('yuCatDist').innerHTML = yqh_d.categoryDist.map(function (yqh_c) {
-        var yqh_pct = Math.round(yqh_c.value / yqh_total * 100);
-        return '<tr><td>' + yqh_c.name + '</td><td>' + yqh_c.value + '</td><td>' +
-          '<div style="background:#f0f0f0;border-radius:4px;height:8px;width:180px;display:inline-block;vertical-align:middle;margin-right:8px"><i style="display:block;height:8px;border-radius:4px;background:#1890ff;width:' + yqh_pct + '%"></i></div>' + yqh_pct + '%</td></tr>';
+      const yqh_total = yqh_d.categoryDist.reduce((yqh_a, yqh_b) => yqh_a + yqh_b.value, 0) || 1;
+      document.getElementById('yqh_admin__category-distribution').innerHTML = yqh_d.categoryDist.map(yqh_c => {
+        const yqh_pct = Math.round(yqh_c.value / yqh_total * 100);
+        return `<tr><td>${yqh_c.name}</td><td>${yqh_c.value}</td><td>` +
+          `<div style="background:#f0f0f0;border-radius:4px;height:8px;width:180px;display:inline-block;vertical-align:middle;margin-right:8px"><i style="display:block;height:8px;border-radius:4px;background:#1890ff;width:${yqh_pct}%"></i></div>${yqh_pct}%</td></tr>`;
       }).join('');
-    }).catch(function (yqh_err) {
+    } catch (yqh_err) {
       if (yqh_err.status === 401 || yqh_err.status === 403) { yqh_clearAuth(); location.href = 'login.html?redirect=admin.html'; }
       else yqh_toast(yqh_err.message);
-    });
+    }
   }
 
   function yqh_drawChart(yqh_series) {
-    var yqh_canvas = document.getElementById('yuChart');
-    var yqh_wrap = yqh_canvas.parentElement;
-    var yqh_w = yqh_wrap.clientWidth || 900, yqh_h = 230, yqh_pad = { l: 44, r: 16, t: 18, b: 34 };
-    var yqh_dpr = window.devicePixelRatio || 1;
+    const yqh_canvas = document.getElementById('yqh_admin__chart');
+    const yqh_wrap = yqh_canvas.parentElement;
+    const yqh_w = yqh_wrap.clientWidth || 900, yqh_h = 230, yqh_pad = { l: 44, r: 16, t: 18, b: 34 };
+    const yqh_dpr = window.devicePixelRatio || 1;
     yqh_canvas.width = yqh_w * yqh_dpr; yqh_canvas.height = yqh_h * yqh_dpr;
-    yqh_canvas.style.width = yqh_w + 'px'; yqh_canvas.style.height = yqh_h + 'px';
-    var yqh_ctx = yqh_canvas.getContext('2d');
+    yqh_canvas.style.width = `${yqh_w}px`; yqh_canvas.style.height = `${yqh_h}px`;
+    const yqh_ctx = yqh_canvas.getContext('2d');
     yqh_ctx.scale(yqh_dpr, yqh_dpr);
-    var yqh_max = Math.max.apply(null, yqh_series.map(function (yqh_s) { return yqh_s.orders; }).concat([5]));
-    var yqh_innerW = yqh_w - yqh_pad.l - yqh_pad.r, yqh_innerH = yqh_h - yqh_pad.t - yqh_pad.b;
-    var yqh_barW = Math.min(46, yqh_innerW / yqh_series.length * 0.5);
+    const yqh_max = Math.max(...yqh_series.map(yqh_s => yqh_s.orders), 5);
+    const yqh_innerW = yqh_w - yqh_pad.l - yqh_pad.r, yqh_innerH = yqh_h - yqh_pad.t - yqh_pad.b;
+    const yqh_barW = Math.min(46, yqh_innerW / yqh_series.length * 0.5);
 
-    function yqh_frame(yqh_p) {
+    const yqh_frame = yqh_p => {
       yqh_ctx.clearRect(0, 0, yqh_w, yqh_h);
       /* 网格与 Y 轴刻度 */
       yqh_ctx.strokeStyle = '#eef0f4'; yqh_ctx.fillStyle = '#999'; yqh_ctx.font = '11px sans-serif'; yqh_ctx.textAlign = 'right';
-      for (var yqh_i = 0; yqh_i <= 4; yqh_i++) {
-        var yqh_y = yqh_pad.t + yqh_innerH * yqh_i / 4;
+      for (let yqh_i = 0; yqh_i <= 4; yqh_i++) {
+        const yqh_y = yqh_pad.t + yqh_innerH * yqh_i / 4;
         yqh_ctx.beginPath(); yqh_ctx.moveTo(yqh_pad.l, yqh_y); yqh_ctx.lineTo(yqh_w - yqh_pad.r, yqh_y); yqh_ctx.stroke();
         yqh_ctx.fillText(Math.round(yqh_max * (4 - yqh_i) / 4), yqh_pad.l - 8, yqh_y + 4);
       }
-      yqh_series.forEach(function (yqh_s, yqh_i) {
-        var yqh_cx = yqh_pad.l + yqh_innerW / yqh_series.length * (yqh_i + 0.5);
-        var yqh_bh = yqh_innerH * (yqh_s.orders / yqh_max) * yqh_p;
-        var yqh_y = yqh_pad.t + yqh_innerH - yqh_bh;
-        var yqh_grad = yqh_ctx.createLinearGradient(0, yqh_y, 0, yqh_pad.t + yqh_innerH);
+      yqh_series.forEach((yqh_s, yqh_i) => {
+        const yqh_cx = yqh_pad.l + yqh_innerW / yqh_series.length * (yqh_i + 0.5);
+        const yqh_bh = yqh_innerH * (yqh_s.orders / yqh_max) * yqh_p;
+        const yqh_y = yqh_pad.t + yqh_innerH - yqh_bh;
+        const yqh_grad = yqh_ctx.createLinearGradient(0, yqh_y, 0, yqh_pad.t + yqh_innerH);
         yqh_grad.addColorStop(0, '#69b1ff'); yqh_grad.addColorStop(1, '#1890ff');
         yqh_ctx.fillStyle = yqh_grad;
         yqh_ctx.fillRect(yqh_cx - yqh_barW / 2, yqh_y, yqh_barW, yqh_bh);
@@ -322,27 +326,27 @@ body{background:#f0f2f5}
         yqh_ctx.fillStyle = '#999'; yqh_ctx.font = '11px sans-serif';
         yqh_ctx.fillText(yqh_s.date.slice(5), yqh_cx, yqh_h - 12);
       });
-    }
-    var yqh_t0 = null;
-    function yqh_anim(yqh_ts) {
+    };
+    let yqh_t0 = null;
+    const yqh_anim = yqh_ts => {
       if (!yqh_t0) yqh_t0 = yqh_ts;
-      var yqh_p = Math.min(1, (yqh_ts - yqh_t0) / 700);
+      const yqh_p = Math.min(1, (yqh_ts - yqh_t0) / 700);
       yqh_frame(1 - Math.pow(1 - yqh_p, 3));
       if (yqh_p < 1) requestAnimationFrame(yqh_anim);
-    }
+    };
     requestAnimationFrame(yqh_anim);
   }
 
   /* ---------------- 面板切换 ---------------- */
-  document.getElementById('yuAdminNav').addEventListener('click', function (yqh_e) {
-    var yqh_item = yqh_e.target.closest('.yqh_admin__nav-item');
+  document.getElementById('yqh_admin__nav').addEventListener('click', yqh_e => {
+    const yqh_item = yqh_e.target.closest('.yqh_admin__nav-item');
     if (!yqh_item) return;
-    this.querySelectorAll('.yqh_admin__nav-item').forEach(function (yqh_x) { yqh_x.classList.remove('yqh_is-on'); });
+    yqh_e.currentTarget.querySelectorAll('.yqh_admin__nav-item').forEach(yqh_x => { yqh_x.classList.remove('yqh_is-on'); });
     yqh_item.classList.add('yqh_is-on');
     yqh_state.panel = yqh_item.getAttribute('data-panel');
-    document.getElementById('yuAdminTitle').textContent = yqh_titles[yqh_state.panel];
-    ['dash', 'products', 'categories', 'users'].forEach(function (yqh_p) {
-      document.getElementById(yqh_p === 'dash' ? 'panel-dash' : 'panel-' + yqh_p).hidden = (yqh_p !== yqh_state.panel);
+    document.getElementById('yqh_admin__title').textContent = yqh_titles[yqh_state.panel];
+    ['dash', 'products', 'categories', 'users'].forEach(yqh_p => {
+      document.getElementById(yqh_p === 'dash' ? 'panel-dash' : `panel-${yqh_p}`).hidden = (yqh_p !== yqh_state.panel);
     });
     if (yqh_state.panel === 'products') yqh_loadProducts();
     if (yqh_state.panel === 'categories') yqh_loadCategories();
@@ -351,205 +355,236 @@ body{background:#f0f2f5}
 
   /* ---------------- 通用分页 ---------------- */
   function yqh_pager(yqh_el, yqh_s, yqh_reload) {
-    var yqh_pages = Math.max(1, Math.ceil(yqh_s.total / yqh_s.size));
-    yqh_el.innerHTML = '<span>共 ' + yqh_s.total + ' 条，第 ' + yqh_s.page + ' / ' + yqh_pages + ' 页</span>' +
-      '<button data-go="-1"' + (yqh_s.page <= 1 ? ' disabled' : '') + '>上一页</button>' +
-      '<button data-go="1"' + (yqh_s.page >= yqh_pages ? ' disabled' : '') + '>下一页</button>' +
-      '<select data-size><option value="10"' + (yqh_s.size === 10 ? ' selected' : '') + '>10 条/页</option>' +
-      '<option value="20"' + (yqh_s.size === 20 ? ' selected' : '') + '>20 条/页</option>' +
-      '<option value="50"' + (yqh_s.size === 50 ? ' selected' : '') + '>50 条/页</option></select>';
-    yqh_el.onclick = function (yqh_e) {
-      var yqh_b = yqh_e.target.closest('button');
+    const yqh_pages = Math.max(1, Math.ceil(yqh_s.total / yqh_s.size));
+    yqh_el.innerHTML = `<span>共 ${yqh_s.total} 条，第 ${yqh_s.page} / ${yqh_pages} 页</span>` +
+      `<button data-go="-1"${yqh_s.page <= 1 ? ' disabled' : ''}>上一页</button>` +
+      `<button data-go="1"${yqh_s.page >= yqh_pages ? ' disabled' : ''}>下一页</button>` +
+      `<select data-size><option value="10"${yqh_s.size === 10 ? ' selected' : ''}>10 条/页</option>` +
+      `<option value="20"${yqh_s.size === 20 ? ' selected' : ''}>20 条/页</option>` +
+      `<option value="50"${yqh_s.size === 50 ? ' selected' : ''}>50 条/页</option></select>`;
+    yqh_el.onclick = yqh_e => {
+      const yqh_b = yqh_e.target.closest('button');
       if (!yqh_b || yqh_b.disabled) return;
       yqh_s.page = Math.max(1, Math.min(yqh_pages, yqh_s.page + Number(yqh_b.getAttribute('data-go'))));
       yqh_reload();
     };
-    yqh_el.querySelector('[data-size]').onchange = function () {
-      yqh_s.size = Number(this.value); yqh_s.page = 1; yqh_reload();
+    yqh_el.querySelector('[data-size]').onchange = yqh_e => {
+      yqh_s.size = Number(yqh_e.currentTarget.value); yqh_s.page = 1; yqh_reload();
     };
   }
 
   /* ---------------- 商品 ---------------- */
-  function yqh_loadProducts() {
-    var yqh_s = yqh_state.products;
-    yqh_api('/admin/products?page=' + yqh_s.page + '&size=' + yqh_s.size + '&kw=' + encodeURIComponent(yqh_s.kw)).then(function (yqh_res) {
-      yqh_s.total = yqh_res.data.total; yqh_s.list = yqh_res.data.list;
-      document.getElementById('yuProductTable').innerHTML = yqh_s.list.map(function (yqh_p) {
-        return '<tr>' +
-          '<td>' + yqh_p.id + '</td>' +
-          '<td class="yqh_ellipsis"><img src="images/' + yqh_p.img + '.svg" alt="">' + yqh_p.title + '</td>' +
-          '<td>' + (yqh_p.cat || '-') + '</td>' +
-          '<td style="color:#e1251b;font-weight:700">¥' + yqh_p.price + '</td>' +
-          '<td>' + yqh_p.sales + '</td><td>' + yqh_p.stock + '</td>' +
-          '<td>' + (yqh_p.status ? '<span class="yqh_status-ok">在售</span>' : '<span class="yqh_status-off">下架</span>') + '</td>' +
-          '<td><button class="yqh_admin__btn yqh_admin__btn--sm" data-edit="' + yqh_p.id + '">编辑</button> ' +
-          '<button class="yqh_admin__btn yqh_admin__btn--sm yqh_admin__btn--del" data-del="' + yqh_p.id + '">删除</button></td>' +
-          '</tr>';
-      }).join('') || '<tr><td colspan="8" class="yqh_admin__empty">没有匹配的商品</td></tr>';
-      yqh_pager(document.getElementById('yuProductPager'), yqh_s, yqh_loadProducts);
-    }).catch(yqh_showErr);
-    document.getElementById('yuProductTable').onclick = function (yqh_e) {
-      var yqh_ed = yqh_e.target.getAttribute('data-edit'), yqh_del = yqh_e.target.getAttribute('data-del');
+  async function yqh_loadProducts() {
+    const yqh_s = yqh_state.products;
+    const yqh_req = yqh_api(`/admin/products?page=${yqh_s.page}&size=${yqh_s.size}&kw=${encodeURIComponent(yqh_s.kw)}`);
+    document.getElementById('yqh_admin__product-table').onclick = async yqh_e => {
+      const yqh_ed = yqh_e.target.getAttribute('data-edit'), yqh_del = yqh_e.target.getAttribute('data-del');
       if (yqh_ed) yqh_openProduct(+yqh_ed);
       if (yqh_del && confirm('确定删除该商品吗？')) {
-        yqh_api('/admin/products/' + yqh_del, { method: 'DELETE' }).then(function () {
+        try {
+          await yqh_api(`/admin/products/${yqh_del}`, { method: 'DELETE' });
           yqh_toast('删除成功'); yqh_loadProducts(); yqh_loadDash();
-        }).catch(yqh_showErr);
+        } catch (yqh_err) {
+          yqh_showErr(yqh_err);
+        }
       }
     };
+    try {
+      const yqh_res = await yqh_req;
+      yqh_s.total = yqh_res.data.total; yqh_s.list = yqh_res.data.list;
+      document.getElementById('yqh_admin__product-table').innerHTML = yqh_s.list.map(yqh_p => {
+        return `<tr>` +
+          `<td>${yqh_p.id}</td>` +
+          `<td class="yqh_ellipsis"><img src="images/${yqh_p.img}.svg" alt="">${yqh_p.title}</td>` +
+          `<td>${yqh_p.cat || '-'}</td>` +
+          `<td style="color:#e1251b;font-weight:700">¥${yqh_p.price}</td>` +
+          `<td>${yqh_p.sales}</td><td>${yqh_p.stock}</td>` +
+          `<td>${yqh_p.status ? '<span class="yqh_status-ok">在售</span>' : '<span class="yqh_status-off">下架</span>'}</td>` +
+          `<td><button class="yqh_admin__btn yqh_admin__btn--sm" data-edit="${yqh_p.id}">编辑</button> ` +
+          `<button class="yqh_admin__btn yqh_admin__btn--sm yqh_admin__btn--del" data-del="${yqh_p.id}">删除</button></td>` +
+          `</tr>`;
+      }).join('') || '<tr><td colspan="8" class="yqh_admin__empty">没有匹配的商品</td></tr>';
+      yqh_pager(document.getElementById('yqh_admin__product-pager'), yqh_s, yqh_loadProducts);
+    } catch (yqh_err) {
+      yqh_showErr(yqh_err);
+    }
   }
 
   function yqh_openProduct(yqh_id) {
-    var yqh_p = yqh_id ? yqh_state.products.list.find(function (yqh_x) { return yqh_x.id === yqh_id; }) : null;
+    const yqh_p = yqh_id ? yqh_state.products.list.find(yqh_x => yqh_x.id === yqh_id) : null;
     yqh_modalMode = 'product';
-    document.getElementById('yuModalTitle').textContent = yqh_p ? '编辑商品 #' + yqh_p.id : '新增商品';
-    document.getElementById('yuModalBody').innerHTML =
-      '<div class="yqh_field"><label>商品名称</label><input name="title" value="' + (yqh_p ? yqh_esc(yqh_p.title) : '') + '" required></div>' +
-      '<div class="yqh_modal__row">' +
-        '<div class="yqh_field"><label>售价（元）</label><input name="price" type="number" step="0.01" value="' + (yqh_p ? yqh_p.price : '') + '" required></div>' +
-        '<div class="yqh_field"><label>原价（元）</label><input name="origin" type="number" step="0.01" value="' + (yqh_p ? yqh_p.origin : '') + '"></div>' +
-      '</div>' +
-      '<div class="yqh_modal__row">' +
-        '<div class="yqh_field"><label>分类</label><select name="categoryId">' + yqh_cats.map(function (yqh_c) {
-          return '<option value="' + yqh_c.id + '"' + (yqh_p && yqh_p.categoryId === yqh_c.id ? ' selected' : '') + '>' + yqh_c.name + '</option>';
-        }).join('') + '</select></div>' +
-        '<div class="yqh_field"><label>库存</label><input name="stock" type="number" value="' + (yqh_p ? yqh_p.stock : 999) + '"></div>' +
-      '</div>' +
-      '<div class="yqh_modal__row">' +
-        '<div class="yqh_field"><label>销量展示</label><input name="sales" value="' + (yqh_p ? yqh_esc(yqh_p.sales) : '0') + '"></div>' +
-        '<div class="yqh_field"><label>状态</label><select name="status"><option value="1"' + (!yqh_p || yqh_p.status ? ' selected' : '') + '>在售</option><option value="0"' + (yqh_p && !yqh_p.status ? ' selected' : '') + '>下架</option></select></div>' +
-      '</div>' +
-      '<div class="yqh_modal__row">' +
-        '<div class="yqh_field"><label>标签</label><input name="tag" value="' + (yqh_p ? yqh_esc(yqh_p.tag) : '自营') + '"></div>' +
-        '<div class="yqh_field"><label>图片名（images/xxx.svg）</label><input name="img" value="' + (yqh_p ? yqh_esc(yqh_p.img) : 'holder') + '"></div>' +
-      '</div>' +
-      '<div class="yqh_field"><label>店铺</label><input name="shop" value="' + (yqh_p ? yqh_esc(yqh_p.shop) : '京东自营') + '"></div>' +
-      '<div class="yqh_field"><label>商品描述（详情页展示）</label><textarea name="description">' + (yqh_p ? yqh_esc(yqh_p.description) : '') + '</textarea></div>';
+    document.getElementById('yqh_admin__modal-title').textContent = yqh_p ? `编辑商品 #${yqh_p.id}` : '新增商品';
+    document.getElementById('yqh_admin__modal-body').innerHTML =
+      `<div class="yqh_field"><label>商品名称</label><input name="title" value="${yqh_p ? yqh_esc(yqh_p.title) : ''}" required></div>` +
+      `<div class="yqh_modal__row">` +
+        `<div class="yqh_field"><label>售价（元）</label><input name="price" type="number" step="0.01" value="${yqh_p ? yqh_p.price : ''}" required></div>` +
+        `<div class="yqh_field"><label>原价（元）</label><input name="origin" type="number" step="0.01" value="${yqh_p ? yqh_p.origin : ''}"></div>` +
+      `</div>` +
+      `<div class="yqh_modal__row">` +
+        `<div class="yqh_field"><label>分类</label><select name="categoryId">${yqh_cats.map(yqh_c => {
+          return `<option value="${yqh_c.id}"${yqh_p && yqh_p.categoryId === yqh_c.id ? ' selected' : ''}>${yqh_c.name}</option>`;
+        }).join('')}</select></div>` +
+        `<div class="yqh_field"><label>库存</label><input name="stock" type="number" value="${yqh_p ? yqh_p.stock : 999}"></div>` +
+      `</div>` +
+      `<div class="yqh_modal__row">` +
+        `<div class="yqh_field"><label>销量展示</label><input name="sales" value="${yqh_p ? yqh_esc(yqh_p.sales) : '0'}"></div>` +
+        `<div class="yqh_field"><label>状态</label><select name="status"><option value="1"${!yqh_p || yqh_p.status ? ' selected' : ''}>在售</option><option value="0"${yqh_p && !yqh_p.status ? ' selected' : ''}>下架</option></select></div>` +
+      `</div>` +
+      `<div class="yqh_modal__row">` +
+        `<div class="yqh_field"><label>标签</label><input name="tag" value="${yqh_p ? yqh_esc(yqh_p.tag) : '自营'}"></div>` +
+        `<div class="yqh_field"><label>图片名（images/xxx.svg）</label><input name="img" value="${yqh_p ? yqh_esc(yqh_p.img) : 'holder'}"></div>` +
+      `</div>` +
+      `<div class="yqh_field"><label>店铺</label><input name="shop" value="${yqh_p ? yqh_esc(yqh_p.shop) : '京东自营'}"></div>` +
+      `<div class="yqh_field"><label>商品描述（详情页展示）</label><textarea name="description">${yqh_p ? yqh_esc(yqh_p.description) : ''}</textarea></div>`;
     yqh_openModal();
-    document.getElementById('yuModalForm').onsubmit = function (yqh_e) {
+    document.getElementById('yqh_admin__modal-form').onsubmit = async yqh_e => {
       yqh_e.preventDefault();
-      var yqh_body = yqh_formData(this);
-      var yqh_req = yqh_p ? yqh_api('/admin/products/' + yqh_p.id, { method: 'PUT', body: yqh_body }) : yqh_api('/admin/products', { method: 'POST', body: yqh_body });
-      yqh_req.then(function () {
+      const yqh_body = yqh_formData(yqh_e.currentTarget);
+      try {
+        const yqh_req = yqh_p ? yqh_api(`/admin/products/${yqh_p.id}`, { method: 'PUT', body: yqh_body }) : yqh_api('/admin/products', { method: 'POST', body: yqh_body });
+        await yqh_req;
         yqh_closeModal(); yqh_toast(yqh_p ? '修改成功' : '新增成功'); yqh_loadProducts(); yqh_loadDash();
-      }).catch(yqh_showErr);
+      } catch (yqh_err) {
+        yqh_showErr(yqh_err);
+      }
     };
   }
 
   /* ---------------- 分类 ---------------- */
-  function yqh_loadCats() {
-    yqh_api('/categories/list').then(function (yqh_res) {
+  async function yqh_loadCats() {
+    try {
+      const yqh_res = await yqh_api('/categories/list');
       yqh_cats = yqh_res.data;
-      var yqh_sel = document.querySelector('#yuModalBody select[name="categoryId"]');
-      if (yqh_sel) yqh_sel.innerHTML = yqh_cats.map(function (yqh_c) { return '<option value="' + yqh_c.id + '">' + yqh_c.name + '</option>'; }).join('');
-    }).catch(function () {});
+      const yqh_sel = document.querySelector('#yqh_admin__modal-body select[name="categoryId"]');
+      if (yqh_sel) yqh_sel.innerHTML = yqh_cats.map(yqh_c => `<option value="${yqh_c.id}">${yqh_c.name}</option>`).join('');
+    } catch (yqh_err) {}
   }
 
-  function yqh_loadCategories() {
-    var yqh_s = yqh_state.categories;
-    yqh_api('/admin/categories?page=' + yqh_s.page + '&size=' + yqh_s.size + '&kw=' + encodeURIComponent(yqh_s.kw)).then(function (yqh_res) {
-      yqh_s.total = yqh_res.data.total; yqh_s.list = yqh_res.data.list;
-      document.getElementById('yuCatTable').innerHTML = yqh_s.list.map(function (yqh_c) {
-        return '<tr><td>' + yqh_c.id + '</td><td>' + yqh_c.name + '</td><td>' + (yqh_c.icon || '-') + '</td>' +
-          '<td class="yqh_ellipsis">' + (yqh_c.desc || '-') + '</td><td>' + yqh_c.productCount + '</td><td>' + yqh_c.sort + '</td>' +
-          '<td><button class="yqh_admin__btn yqh_admin__btn--sm" data-edit="' + yqh_c.id + '">编辑</button> ' +
-          '<button class="yqh_admin__btn yqh_admin__btn--sm yqh_admin__btn--del" data-del="' + yqh_c.id + '">删除</button></td></tr>';
-      }).join('') || '<tr><td colspan="7" class="yqh_admin__empty">没有匹配的分类</td></tr>';
-      yqh_pager(document.getElementById('yuCatPager'), yqh_s, yqh_loadCategories);
-    }).catch(yqh_showErr);
-    document.getElementById('yuCatTable').onclick = function (yqh_e) {
-      var yqh_ed = yqh_e.target.getAttribute('data-edit'), yqh_del = yqh_e.target.getAttribute('data-del');
+  async function yqh_loadCategories() {
+    const yqh_s = yqh_state.categories;
+    const yqh_req = yqh_api(`/admin/categories?page=${yqh_s.page}&size=${yqh_s.size}&kw=${encodeURIComponent(yqh_s.kw)}`);
+    document.getElementById('yqh_admin__category-table').onclick = async yqh_e => {
+      const yqh_ed = yqh_e.target.getAttribute('data-edit'), yqh_del = yqh_e.target.getAttribute('data-del');
       if (yqh_ed) yqh_openCategory(+yqh_ed);
       if (yqh_del && confirm('确定删除该分类吗？')) {
-        yqh_api('/admin/categories/' + yqh_del, { method: 'DELETE' }).then(function () {
+        try {
+          await yqh_api(`/admin/categories/${yqh_del}`, { method: 'DELETE' });
           yqh_toast('删除成功'); yqh_loadCategories(); yqh_loadCats(); yqh_loadDash();
-        }).catch(yqh_showErr);
+        } catch (yqh_err) {
+          yqh_showErr(yqh_err);
+        }
       }
     };
+    try {
+      const yqh_res = await yqh_req;
+      yqh_s.total = yqh_res.data.total; yqh_s.list = yqh_res.data.list;
+      document.getElementById('yqh_admin__category-table').innerHTML = yqh_s.list.map(yqh_c => {
+        return `<tr><td>${yqh_c.id}</td><td>${yqh_c.name}</td><td>${yqh_c.icon || '-'}</td>` +
+          `<td class="yqh_ellipsis">${yqh_c.desc || '-'}</td><td>${yqh_c.productCount}</td><td>${yqh_c.sort}</td>` +
+          `<td><button class="yqh_admin__btn yqh_admin__btn--sm" data-edit="${yqh_c.id}">编辑</button> ` +
+          `<button class="yqh_admin__btn yqh_admin__btn--sm yqh_admin__btn--del" data-del="${yqh_c.id}">删除</button></td></tr>`;
+      }).join('') || '<tr><td colspan="7" class="yqh_admin__empty">没有匹配的分类</td></tr>';
+      yqh_pager(document.getElementById('yqh_admin__category-pager'), yqh_s, yqh_loadCategories);
+    } catch (yqh_err) {
+      yqh_showErr(yqh_err);
+    }
   }
 
   function yqh_openCategory(yqh_id) {
-    var yqh_c = yqh_id ? yqh_state.categories.list.find(function (yqh_x) { return yqh_x.id === yqh_id; }) : null;
+    const yqh_c = yqh_id ? yqh_state.categories.list.find(yqh_x => yqh_x.id === yqh_id) : null;
     yqh_modalMode = 'category';
-    document.getElementById('yuModalTitle').textContent = yqh_c ? '编辑分类 #' + yqh_c.id : '新增分类';
-    document.getElementById('yuModalBody').innerHTML =
-      '<div class="yqh_field"><label>分类名称</label><input name="name" value="' + (yqh_c ? yqh_esc(yqh_c.name) : '') + '" required></div>' +
-      '<div class="yqh_modal__row">' +
-        '<div class="yqh_field"><label>图标标识</label><input name="icon" value="' + (yqh_c ? yqh_esc(yqh_c.icon) : 'cube') + '"></div>' +
-        '<div class="yqh_field"><label>排序（越小越前）</label><input name="sort" type="number" value="' + (yqh_c ? yqh_c.sort : 0) + '"></div>' +
-      '</div>' +
-      '<div class="yqh_field"><label>分类描述</label><textarea name="desc">' + (yqh_c ? yqh_esc(yqh_c.desc) : '') + '</textarea></div>';
+    document.getElementById('yqh_admin__modal-title').textContent = yqh_c ? `编辑分类 #${yqh_c.id}` : '新增分类';
+    document.getElementById('yqh_admin__modal-body').innerHTML =
+      `<div class="yqh_field"><label>分类名称</label><input name="name" value="${yqh_c ? yqh_esc(yqh_c.name) : ''}" required></div>` +
+      `<div class="yqh_modal__row">` +
+        `<div class="yqh_field"><label>图标标识</label><input name="icon" value="${yqh_c ? yqh_esc(yqh_c.icon) : 'cube'}"></div>` +
+        `<div class="yqh_field"><label>排序（越小越前）</label><input name="sort" type="number" value="${yqh_c ? yqh_c.sort : 0}"></div>` +
+      `</div>` +
+      `<div class="yqh_field"><label>分类描述</label><textarea name="desc">${yqh_c ? yqh_esc(yqh_c.desc) : ''}</textarea></div>`;
     yqh_openModal();
-    document.getElementById('yuModalForm').onsubmit = function (yqh_e) {
+    document.getElementById('yqh_admin__modal-form').onsubmit = async yqh_e => {
       yqh_e.preventDefault();
-      var yqh_body = yqh_formData(this);
-      var yqh_req = yqh_c ? yqh_api('/admin/categories/' + yqh_c.id, { method: 'PUT', body: yqh_body }) : yqh_api('/admin/categories', { method: 'POST', body: yqh_body });
-      yqh_req.then(function () {
+      const yqh_body = yqh_formData(yqh_e.currentTarget);
+      try {
+        const yqh_req = yqh_c ? yqh_api(`/admin/categories/${yqh_c.id}`, { method: 'PUT', body: yqh_body }) : yqh_api('/admin/categories', { method: 'POST', body: yqh_body });
+        await yqh_req;
         yqh_closeModal(); yqh_toast(yqh_c ? '修改成功' : '新增成功'); yqh_loadCategories(); yqh_loadCats(); yqh_loadDash();
-      }).catch(yqh_showErr);
+      } catch (yqh_err) {
+        yqh_showErr(yqh_err);
+      }
     };
   }
 
   /* ---------------- 用户 ---------------- */
-  function yqh_loadUsers() {
-    var yqh_s = yqh_state.users;
-    yqh_api('/admin/users?page=' + yqh_s.page + '&size=' + yqh_s.size + '&kw=' + encodeURIComponent(yqh_s.kw)).then(function (yqh_res) {
-      yqh_s.total = yqh_res.data.total; yqh_s.list = yqh_res.data.list;
-      document.getElementById('yuUserTable').innerHTML = yqh_s.list.map(function (yqh_u) {
-        return '<tr><td>' + yqh_u.id + '</td><td>' + yqh_u.username + '</td><td>' + (yqh_u.nickname || '-') + '</td>' +
-          '<td>' + (yqh_u.phone || '-') + '</td><td>' + (yqh_u.role === 'admin' ? '管理员' : '普通用户') + '</td>' +
-          '<td>' + (yqh_u.createdAt || '').slice(0, 10) + '</td>' +
-          '<td><button class="yqh_admin__btn yqh_admin__btn--sm" data-edit="' + yqh_u.id + '">编辑</button> ' +
-          '<button class="yqh_admin__btn yqh_admin__btn--sm yqh_admin__btn--del" data-del="' + yqh_u.id + '">删除</button></td></tr>';
-      }).join('') || '<tr><td colspan="7" class="yqh_admin__empty">没有匹配的用户</td></tr>';
-      yqh_pager(document.getElementById('yuUserPager'), yqh_s, yqh_loadUsers);
-    }).catch(yqh_showErr);
-    document.getElementById('yuUserTable').onclick = function (yqh_e) {
-      var yqh_ed = yqh_e.target.getAttribute('data-edit'), yqh_del = yqh_e.target.getAttribute('data-del');
+  async function yqh_loadUsers() {
+    const yqh_s = yqh_state.users;
+    const yqh_req = yqh_api(`/admin/users?page=${yqh_s.page}&size=${yqh_s.size}&kw=${encodeURIComponent(yqh_s.kw)}`);
+    document.getElementById('yqh_admin__user-table').onclick = async yqh_e => {
+      const yqh_ed = yqh_e.target.getAttribute('data-edit'), yqh_del = yqh_e.target.getAttribute('data-del');
       if (yqh_ed) yqh_openUser(+yqh_ed);
       if (yqh_del && confirm('确定删除该用户吗？')) {
-        yqh_api('/admin/users/' + yqh_del, { method: 'DELETE' }).then(function () {
+        try {
+          await yqh_api(`/admin/users/${yqh_del}`, { method: 'DELETE' });
           yqh_toast('删除成功'); yqh_loadUsers(); yqh_loadDash();
-        }).catch(yqh_showErr);
+        } catch (yqh_err) {
+          yqh_showErr(yqh_err);
+        }
       }
     };
+    try {
+      const yqh_res = await yqh_req;
+      yqh_s.total = yqh_res.data.total; yqh_s.list = yqh_res.data.list;
+      document.getElementById('yqh_admin__user-table').innerHTML = yqh_s.list.map(yqh_u => {
+        return `<tr><td>${yqh_u.id}</td><td>${yqh_u.username}</td><td>${yqh_u.nickname || '-'}</td>` +
+          `<td>${yqh_u.phone || '-'}</td><td>${yqh_u.role === 'admin' ? '管理员' : '普通用户'}</td>` +
+          `<td>${(yqh_u.createdAt || '').slice(0, 10)}</td>` +
+          `<td><button class="yqh_admin__btn yqh_admin__btn--sm" data-edit="${yqh_u.id}">编辑</button> ` +
+          `<button class="yqh_admin__btn yqh_admin__btn--sm yqh_admin__btn--del" data-del="${yqh_u.id}">删除</button></td></tr>`;
+      }).join('') || '<tr><td colspan="7" class="yqh_admin__empty">没有匹配的用户</td></tr>';
+      yqh_pager(document.getElementById('yqh_admin__user-pager'), yqh_s, yqh_loadUsers);
+    } catch (yqh_err) {
+      yqh_showErr(yqh_err);
+    }
   }
 
   function yqh_openUser(yqh_id) {
-    var yqh_u = yqh_id ? yqh_state.users.list.find(function (yqh_x) { return yqh_x.id === yqh_id; }) : null;
+    const yqh_u = yqh_id ? yqh_state.users.list.find(yqh_x => yqh_x.id === yqh_id) : null;
     yqh_modalMode = 'user';
-    document.getElementById('yuModalTitle').textContent = yqh_u ? '编辑用户 #' + yqh_u.id : '新增用户';
-    document.getElementById('yuModalBody').innerHTML =
-      '<div class="yqh_modal__row">' +
-        '<div class="yqh_field"><label>用户名</label><input name="username" value="' + (yqh_u ? yqh_esc(yqh_u.username) : '') + '"' + (yqh_u ? ' disabled' : '') + ' required></div>' +
-        '<div class="yqh_field"><label>手机号</label><input name="phone" value="' + (yqh_u ? yqh_esc(yqh_u.phone || '') : '') + '" required></div>' +
-      '</div>' +
-      '<div class="yqh_modal__row">' +
-        '<div class="yqh_field"><label>昵称</label><input name="nickname" value="' + (yqh_u ? yqh_esc(yqh_u.nickname || '') : '') + '"></div>' +
-        '<div class="yqh_field"><label>角色</label><select name="role"><option value="user"' + (!yqh_u || yqh_u.role !== 'admin' ? ' selected' : '') + '>普通用户</option><option value="admin"' + (yqh_u && yqh_u.role === 'admin' ? ' selected' : '') + '>管理员</option></select></div>' +
-      '</div>' +
-      '<div class="yqh_field"><label>' + (yqh_u ? '重置密码（留空则不修改）' : '初始密码（至少 6 位）') + '</label><input name="password" type="password" ' + (yqh_u ? '' : 'required') + '></div>';
+    document.getElementById('yqh_admin__modal-title').textContent = yqh_u ? `编辑用户 #${yqh_u.id}` : '新增用户';
+    document.getElementById('yqh_admin__modal-body').innerHTML =
+      `<div class="yqh_modal__row">` +
+        `<div class="yqh_field"><label>用户名</label><input name="username" value="${yqh_u ? yqh_esc(yqh_u.username) : ''}"${yqh_u ? ' disabled' : ''} required></div>` +
+        `<div class="yqh_field"><label>手机号</label><input name="phone" value="${yqh_u ? yqh_esc(yqh_u.phone || '') : ''}" required></div>` +
+      `</div>` +
+      `<div class="yqh_modal__row">` +
+        `<div class="yqh_field"><label>昵称</label><input name="nickname" value="${yqh_u ? yqh_esc(yqh_u.nickname || '') : ''}"></div>` +
+        `<div class="yqh_field"><label>角色</label><select name="role"><option value="user"${!yqh_u || yqh_u.role !== 'admin' ? ' selected' : ''}>普通用户</option><option value="admin"${yqh_u && yqh_u.role === 'admin' ? ' selected' : ''}>管理员</option></select></div>` +
+      `</div>` +
+      `<div class="yqh_field"><label>${yqh_u ? '重置密码（留空则不修改）' : '初始密码（至少 6 位）'}</label><input name="password" type="password" ${yqh_u ? '' : 'required'}></div>`;
     yqh_openModal();
-    document.getElementById('yuModalForm').onsubmit = function (yqh_e) {
+    document.getElementById('yqh_admin__modal-form').onsubmit = async yqh_e => {
       yqh_e.preventDefault();
-      var yqh_body = yqh_formData(this);
+      const yqh_body = yqh_formData(yqh_e.currentTarget);
       if (yqh_u) delete yqh_body.username;
-      var yqh_req = yqh_u ? yqh_api('/admin/users/' + yqh_u.id, { method: 'PUT', body: yqh_body }) : yqh_api('/admin/users', { method: 'POST', body: yqh_body });
-      yqh_req.then(function () {
+      try {
+        const yqh_req = yqh_u ? yqh_api(`/admin/users/${yqh_u.id}`, { method: 'PUT', body: yqh_body }) : yqh_api('/admin/users', { method: 'POST', body: yqh_body });
+        await yqh_req;
         yqh_closeModal(); yqh_toast(yqh_u ? '修改成功' : '新增成功'); yqh_loadUsers(); yqh_loadDash();
-      }).catch(yqh_showErr);
+      } catch (yqh_err) {
+        yqh_showErr(yqh_err);
+      }
     };
   }
 
   /* ---------------- 工具 ---------------- */
   function yqh_esc(yqh_s) {
-    return String(yqh_s == null ? '' : yqh_s).replace(/[&<>"']/g, function (yqh_c) {
+    return String(yqh_s == null ? '' : yqh_s).replace(/[&<>"']/g, yqh_c => {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[yqh_c];
     });
   }
   function yqh_formData(yqh_form) {
-    var yqh_o = {};
-    Array.prototype.forEach.call(yqh_form.elements, function (yqh_el) {
+    const yqh_o = {};
+    [...yqh_form.elements].forEach(yqh_el => {
       if (!yqh_el.name) return;
       yqh_o[yqh_el.name] = yqh_el.value;
     });
@@ -559,26 +594,30 @@ body{background:#f0f2f5}
     yqh_toast(yqh_err.message || '操作失败');
     if (yqh_err.status === 401) { yqh_clearAuth(); location.href = 'login.html?redirect=admin.html'; }
   }
-  function yqh_openModal() { document.getElementById('yuModal').classList.add('yqh_is-open'); }
-  function yqh_closeModal() { document.getElementById('yuModal').classList.remove('yqh_is-open'); }
-  document.getElementById('yuModalClose').onclick = yqh_closeModal;
-  document.getElementById('yuModalCancel').onclick = yqh_closeModal;
-  document.getElementById('yuModal').onclick = function (yqh_e) { if (yqh_e.target === this) yqh_closeModal(); };
+  function yqh_openModal() { document.getElementById('yqh_admin__modal').classList.add('yqh_is-open'); }
+  function yqh_closeModal() { document.getElementById('yqh_admin__modal').classList.remove('yqh_is-open'); }
+  document.getElementById('yqh_admin__modal-close').onclick = yqh_closeModal;
+  document.getElementById('yqh_admin__modal-cancel').onclick = yqh_closeModal;
+  document.getElementById('yqh_admin__modal').onclick = yqh_e => { if (yqh_e.target === yqh_e.currentTarget) yqh_closeModal(); };
 
   /* ---------------- 搜索绑定 ---------------- */
   function yqh_bindSearch(yqh_inputId, yqh_btnId, yqh_key) {
-    var yqh_input = document.getElementById(yqh_inputId);
-    function yqh_run() { yqh_state[yqh_key].kw = yqh_input.value.trim(); yqh_state[yqh_key].page = 1; ({ products: yqh_loadProducts, categories: yqh_loadCategories, users: yqh_loadUsers })[yqh_key](); }
+    const yqh_input = document.getElementById(yqh_inputId);
+    const yqh_run = () => {
+      yqh_state[yqh_key].kw = yqh_input.value.trim();
+      yqh_state[yqh_key].page = 1;
+      ({ products: yqh_loadProducts, categories: yqh_loadCategories, users: yqh_loadUsers })[yqh_key]();
+    };
     document.getElementById(yqh_btnId).onclick = yqh_run;
-    yqh_input.addEventListener('keydown', function (yqh_e) { if (yqh_e.key === 'Enter') { yqh_e.preventDefault(); yqh_run(); } });
+    yqh_input.addEventListener('keydown', yqh_e => { if (yqh_e.key === 'Enter') { yqh_e.preventDefault(); yqh_run(); } });
   }
-  yqh_bindSearch('yuProductKw', 'yuProductSearch', 'products');
-  yqh_bindSearch('yuCatKw', 'yuCatSearch', 'categories');
-  yqh_bindSearch('yuUserKw', 'yuUserSearch', 'users');
+  yqh_bindSearch('yqh_admin__product-keyword', 'yqh_admin__product-search', 'products');
+  yqh_bindSearch('yqh_admin__category-keyword', 'yqh_admin__category-search', 'categories');
+  yqh_bindSearch('yqh_admin__user-keyword', 'yqh_admin__user-search', 'users');
 
-  document.getElementById('yuProductAdd').onclick = function () { yqh_openProduct(0); };
-  document.getElementById('yuCatAdd').onclick = function () { yqh_openCategory(0); };
-  document.getElementById('yuUserAdd').onclick = function () { yqh_openUser(0); };
+  document.getElementById('yqh_admin__product-add').onclick = () => { yqh_openProduct(0); };
+  document.getElementById('yqh_admin__category-add').onclick = () => { yqh_openCategory(0); };
+  document.getElementById('yqh_admin__user-add').onclick = () => { yqh_openUser(0); };
 })();
 </script>
 </body>

@@ -48,32 +48,32 @@
     <p>注册后可同步购物车、订单与智能客服会话</p>
   </div>
 
-  <form id="yuRegForm" novalidate>
+  <form id="yqh_register__form" novalidate>
     <div class="yqh_reg__field" id="fUser">
       <label>用户名</label>
-      <input id="yuRegUser" type="text" maxlength="20" autocomplete="username" placeholder="3-20 位字母、数字或中文">
+      <input id="yqh_register__username" type="text" maxlength="20" autocomplete="username" placeholder="3-20 位字母、数字或中文">
     </div>
     <div class="yqh_reg__field" id="fPhone">
       <label>手机号</label>
-      <input id="yuRegPhone" type="tel" maxlength="11" inputmode="numeric" placeholder="请输入 11 位手机号">
+      <input id="yqh_register__phone" type="tel" maxlength="11" inputmode="numeric" placeholder="请输入 11 位手机号">
     </div>
     <div class="yqh_reg__field" id="fPwd">
       <label>密码</label>
-      <input id="yuRegPwd" type="password" maxlength="20" autocomplete="new-password" placeholder="6-20 位，建议字母+数字">
+      <input id="yqh_register__password" type="password" maxlength="20" autocomplete="new-password" placeholder="6-20 位，建议字母+数字">
     </div>
-    <div class="yqh_reg__strength"><i id="yuStrength"></i></div>
+    <div class="yqh_reg__strength"><i id="yqh_register__strength"></i></div>
     <div class="yqh_reg__field" id="fPwd2">
       <label>确认密码</label>
-      <input id="yuRegPwd2" type="password" maxlength="20" autocomplete="new-password" placeholder="请再次输入密码">
+      <input id="yqh_register__password-confirm" type="password" maxlength="20" autocomplete="new-password" placeholder="请再次输入密码">
     </div>
-    <div class="yqh_reg__tip" id="yuRegTip"></div>
+    <div class="yqh_reg__tip" id="yqh_register__tip"></div>
 
-    <div class="yqh_reg__agree" id="yuRegAgree">
+    <div class="yqh_reg__agree" id="yqh_register__agreement">
       <span class="yqh_reg__radio"></span>
       <span>我已阅读并同意 <a href="#agreement">《京东用户服务协议》</a> 与 <a href="#agreement">《京东隐私政策》</a></span>
     </div>
 
-    <button class="yqh_reg__btn" id="yuRegBtn" type="submit">立即注册</button>
+    <button class="yqh_reg__btn" id="yqh_register__submit" type="submit">立即注册</button>
   </form>
 
   <div class="yqh_reg__login">已有账号？<a href="login.html">直接登录</a></div>
@@ -89,53 +89,59 @@
 <script src="js/app.js"></script>
 <script>
 /* 注册页交互：实时校验 + 密码强度 + 调用注册接口 */
-(function () {
-  var yqh_user = document.getElementById('yuRegUser');
-  var yqh_phone = document.getElementById('yuRegPhone');
-  var yqh_pwd = document.getElementById('yuRegPwd');
-  var yqh_pwd2 = document.getElementById('yuRegPwd2');
-  var yqh_agree = document.getElementById('yuRegAgree');
-  var yqh_tip = document.getElementById('yuRegTip');
-  var yqh_btn = document.getElementById('yuRegBtn');
-  var yqh_strength = document.getElementById('yuStrength');
+(() => {
+  const yqh_user = document.getElementById('yqh_register__username');
+  const yqh_phone = document.getElementById('yqh_register__phone');
+  const yqh_pwd = document.getElementById('yqh_register__password');
+  const yqh_pwd2 = document.getElementById('yqh_register__password-confirm');
+  const yqh_agree = document.getElementById('yqh_register__agreement');
+  const yqh_tip = document.getElementById('yqh_register__tip');
+  const yqh_btn = document.getElementById('yqh_register__submit');
+  const yqh_strength = document.getElementById('yqh_register__strength');
 
-  yqh_agree.addEventListener('click', function () { yqh_agree.classList.toggle('yqh_is-checked'); });
+  yqh_agree.addEventListener('click', () => yqh_agree.classList.toggle('yqh_is-checked'));
 
-  function yqh_mark(yqh_id, yqh_ok) {
+  const yqh_mark = (yqh_id, yqh_ok) => {
     document.getElementById(yqh_id).classList.toggle('yqh_is-error', !yqh_ok);
-  }
+  };
 
-  function yqh_checkUser() {
-    var yqh_ok = /^[A-Za-z0-9_\u4e00-\u9fa5]{3,20}$/.test(yqh_user.value.trim());
-    yqh_mark('fUser', yqh_ok); return yqh_ok;
-  }
-  function yqh_checkPhone() {
-    var yqh_ok = /^1[3-9]\d{9}$/.test(yqh_phone.value.trim());
-    yqh_mark('fPhone', yqh_ok); return yqh_ok;
-  }
-  function yqh_checkPwd() {
-    var yqh_v = yqh_pwd.value.trim();
-    var yqh_ok = yqh_v.length >= 6 && yqh_v.length <= 20;
-    yqh_mark('fPwd', yqh_ok); return yqh_ok;
-  }
-  function yqh_checkPwd2() {
-    var yqh_ok = yqh_pwd2.value.trim() === yqh_pwd.value.trim() && yqh_pwd2.value.length > 0;
-    yqh_mark('fPwd2', yqh_ok); return yqh_ok;
-  }
+  const yqh_checkUser = () => {
+    const yqh_ok = /^[A-Za-z0-9_\u4e00-\u9fa5]{3,20}$/.test(yqh_user.value.trim());
+    yqh_mark('fUser', yqh_ok);
+    return yqh_ok;
+  };
+  const yqh_checkPhone = () => {
+    const yqh_ok = /^1[3-9]\d{9}$/.test(yqh_phone.value.trim());
+    yqh_mark('fPhone', yqh_ok);
+    return yqh_ok;
+  };
+  const yqh_checkPwd = () => {
+    const yqh_v = yqh_pwd.value.trim();
+    const yqh_ok = yqh_v.length >= 6 && yqh_v.length <= 20;
+    yqh_mark('fPwd', yqh_ok);
+    return yqh_ok;
+  };
+  const yqh_checkPwd2 = () => {
+    const yqh_ok = yqh_pwd2.value.trim() === yqh_pwd.value.trim() && yqh_pwd2.value.length > 0;
+    yqh_mark('fPwd2', yqh_ok);
+    return yqh_ok;
+  };
 
-  yqh_phone.addEventListener('input', function () { yqh_phone.value = yqh_phone.value.replace(/\D/g, ''); });
-  yqh_pwd.addEventListener('input', function () {
-    var yqh_v = yqh_pwd.value;
-    var yqh_score = 0;
+  yqh_phone.addEventListener('input', () => {
+    yqh_phone.value = yqh_phone.value.replace(/\D/g, '');
+  });
+  yqh_pwd.addEventListener('input', () => {
+    const yqh_v = yqh_pwd.value;
+    let yqh_score = 0;
     if (yqh_v.length >= 6) yqh_score++;
     if (/[A-Za-z]/.test(yqh_v) && /\d/.test(yqh_v)) yqh_score++;
     if (/[^A-Za-z0-9]/.test(yqh_v) && yqh_v.length >= 8) yqh_score++;
-    yqh_strength.style.width = (yqh_score * 33) + '%';
+    yqh_strength.style.width = `${yqh_score * 33}%`;
     yqh_strength.style.background = yqh_score >= 3 ? '#2e9e5b' : (yqh_score === 2 ? '#f09300' : '#e1251b');
   });
 
-  [yqh_user, yqh_phone, yqh_pwd, yqh_pwd2].forEach(function (yqh_el) {
-    yqh_el.addEventListener('blur', function () {
+  [yqh_user, yqh_phone, yqh_pwd, yqh_pwd2].forEach((yqh_el) => {
+    yqh_el.addEventListener('blur', () => {
       if (yqh_el === yqh_user) yqh_checkUser();
       if (yqh_el === yqh_phone) yqh_checkPhone();
       if (yqh_el === yqh_pwd) yqh_checkPwd();
@@ -143,32 +149,33 @@
     });
   });
 
-  document.getElementById('yuRegForm').addEventListener('submit', function (yqh_e) {
+  document.getElementById('yqh_register__form').addEventListener('submit', async (yqh_e) => {
     yqh_e.preventDefault();
     yqh_tip.textContent = '';
-    var yqh_ok = yqh_checkUser() && yqh_checkPhone() && yqh_checkPwd() && yqh_checkPwd2();
+    const yqh_ok = yqh_checkUser() && yqh_checkPhone() && yqh_checkPwd() && yqh_checkPwd2();
     if (!yqh_ok) { yqh_tip.textContent = '请按提示修正表单后再提交'; return; }
     if (!yqh_agree.classList.contains('yqh_is-checked')) { yqh_tip.textContent = '请先阅读并同意用户协议'; return; }
 
     yqh_btn.disabled = true;
     yqh_btn.textContent = '注册中...';
-    yqh_api('/auth/register', {
-      method: 'POST',
-      body: {
-        username: yqh_user.value.trim(),
-        phone: yqh_phone.value.trim(),
-        password: yqh_pwd.value.trim(),
-        nickname: yqh_user.value.trim()
-      }
-    }).then(function (yqh_res) {
+    try {
+      const yqh_res = await yqh_api('/auth/register', {
+        method: 'POST',
+        body: {
+          username: yqh_user.value.trim(),
+          phone: yqh_phone.value.trim(),
+          password: yqh_pwd.value.trim(),
+          nickname: yqh_user.value.trim()
+        }
+      });
       yqh_saveAuth(yqh_res.data.token, yqh_res.data.user);
       yqh_toast('注册成功，正在进入个人中心');
-      setTimeout(function () { location.href = 'profile.html'; }, 600);
-    }).catch(function (yqh_err) {
+      setTimeout(() => { location.href = 'profile.html'; }, 600);
+    } catch (yqh_err) {
       yqh_tip.textContent = yqh_err.message || '注册失败';
       yqh_btn.disabled = false;
       yqh_btn.textContent = '立即注册';
-    });
+    }
   });
 })();
 </script>

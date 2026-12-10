@@ -107,18 +107,18 @@
     <div class="yqh_cart__filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></svg>筛选</div>
   </div>
 
-  <div id="yuCartList"></div>
+  <div id="yqh_cart__list"></div>
   <div class="yqh_cart__placeholder"></div>
 
   <!-- 结算栏 -->
   <div class="yqh_cart__checkout">
-    <div class="yqh_check yqh_is-on" id="yuCheckAll"></div>
+    <div class="yqh_check yqh_is-on" id="yqh_cart__check-all"></div>
     <label>全选</label>
     <div class="yqh_cart__sum">
       <p>共减 ¥7.00 <span style="color:#e1251b">明细 ∧</span></p>
-      <b>¥<span id="yuTotal">16.00</span></b>
+      <b>¥<span id="yqh_cart__total">16.00</span></b>
     </div>
-    <button class="yqh_cart__pay" id="yuPayBtn">领券结算(2)</button>
+    <button class="yqh_cart__pay" id="yqh_cart__pay">领券结算(2)</button>
   </div>
 
                 <div class="yqh_tabbar">
@@ -148,101 +148,119 @@
 <script src="js/app.js"></script>
 <script>
 /* 购物车交互：fetch 数据、复选框、数量加减、金额计算、Tab切换（JS效果 5 组） */
-(function(){
+(() => {
   yqh_initTabbar('cart');
-  var yqh_cartData = [], yqh_root = document.getElementById('yuCartList');
-
-  /* 效果1：fetch 渲染购物车 */
-  yqh_fetch('cart').then(function(yqh_res){
-    yqh_cartData = yqh_res.data || yqh_res;
-    yqh_render();
-  });
-
-  function yqh_render(){
-    var yqh_shops = {}, yqh_order = [];
-    yqh_cartData.forEach(function(yqh_it){
-      if(!yqh_shops[yqh_it.shop]){ yqh_shops[yqh_it.shop] = []; yqh_order.push(yqh_it.shop); }
-      yqh_shops[yqh_it.shop].push(yqh_it);
-    });
-    yqh_root.innerHTML = yqh_order.map(function(yqh_shop){
-      var yqh_items = yqh_shops[yqh_shop];
-      var yqh_isFirst = yqh_order.indexOf(yqh_shop) === 0;
-      return '<div class="yqh_cart__shop">'+
-        '<div class="yqh_cart__shop-hd">'+
-          '<div class="yqh_check yqh_is-on yqh_shop-check"></div>'+
-          '<span class="yqh_cart__shop-name">'+(yqh_isFirst?'<span class="yqh_badge" style="font-size:9px">秒送</span> ':'<span class="yqh_badge" style="font-size:9px">秒送</span> ')+yqh_shop+' <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 3l5 5-5 5"/></svg></span>'+
-          '<span class="yqh_cart__shop-time">⚡约'+(yqh_isFirst?20:45)+'分钟</span>'+
-        '</div>'+
-        '<div class="yqh_cart__shop-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>格林豪泰酒店(西安路星海广场店) ›</div>'+
-        yqh_items.map(function(yqh_it){
-          return '<div class="yqh_cart__item" data-id="'+yqh_it.id+'">'+
-            '<div class="yqh_check yqh_is-on yqh_item-check"></div>'+
-            '<a href="detail.html?id='+yqh_it.id+'"><img class="yqh_cart__item-img" src="images/'+yqh_it.img+'.svg" alt=""></a>'+
-            '<div class="yqh_cart__item-main">'+
-              '<div class="yqh_cart__item-title">'+yqh_it.title+'</div>'+
-              '<div class="yqh_cart__item-spec">'+yqh_it.spec+'</div>'+
-              '<div class="yqh_cart__item-promo">'+yqh_it.promo+'</div>'+
-              '<div class="yqh_cart__item-bottom">'+
-                '<div class="yqh_cart__price-box"><span class="yqh_cart__price">¥'+yqh_it.price+'<small>到手价</small></span><span class="yqh_cart__price-origin">¥'+yqh_it.origin+'</span></div>'+
-                '<div class="yqh_cart__stepper">'+
-                  '<button class="yqh_minus">−</button><span class="yqh_qty">'+yqh_it.qty+'</span><button class="yqh_plus">+</button>'+
-                '</div>'+
-              '</div>'+
-            '</div>'+
-          '</div>';
-        }).join('')+
-      '</div>';
-    }).join('');
-    yqh_updateTotal();
-  }
-
-  /* 效果2：数量加减 */
-  yqh_root.addEventListener('click', function(yqh_e){
-    var yqh_item = yqh_e.target.closest('.yqh_cart__item');
-    if(!yqh_item) return;
-    var yqh_id = +yqh_item.getAttribute('data-id');
-    var yqh_it = yqh_cartData.find(function(yqh_x){ return yqh_x.id === yqh_id; });
-    if(yqh_e.target.classList.contains('yqh_plus')){ yqh_it.qty++; yqh_item.querySelector('.yqh_qty').textContent = yqh_it.qty; yqh_updateTotal(); }
-    if(yqh_e.target.classList.contains('yqh_minus')){
-      if(yqh_it.qty > 1){ yqh_it.qty--; yqh_item.querySelector('.yqh_qty').textContent = yqh_it.qty; yqh_updateTotal(); }
-      else yqh_toast('再减就没有啦');
-    }
-    if(yqh_e.target.classList.contains('yqh_item-check')){
-      yqh_e.target.classList.toggle('yqh_is-on'); yqh_updateTotal();
-    }
-  });
+  let yqh_cartData = [];
+  const yqh_root = document.getElementById('yqh_cart__list');
 
   /* 效果3：金额计算（含数字滚动） */
-  function yqh_updateTotal(){
-    var yqh_sum = 0;
-    document.querySelectorAll('.yqh_cart__item').forEach(function(yqh_item){
-      if(yqh_item.querySelector('.yqh_item-check').classList.contains('yqh_is-on')){
-        var yqh_id = +yqh_item.getAttribute('data-id');
-        var yqh_it = yqh_cartData.find(function(yqh_x){ return yqh_x.id === yqh_id; });
-        if(yqh_it) yqh_sum += yqh_it.price * yqh_it.qty;
+  const yqh_updateTotal = () => {
+    let yqh_sum = 0;
+    document.querySelectorAll('.yqh_cart__item').forEach(yqh_item => {
+      if (yqh_item.querySelector('.yqh_item-check').classList.contains('yqh_is-on')) {
+        const yqh_id = +yqh_item.getAttribute('data-id');
+        const yqh_it = yqh_cartData.find(yqh_x => yqh_x.id === yqh_id);
+        if (yqh_it) yqh_sum += yqh_it.price * yqh_it.qty;
       }
     });
-    var yqh_el = document.getElementById('yuTotal');
-    yqh_countUp(yqh_el, Math.round(yqh_sum*100)/100, 500);
-  }
+    const yqh_el = document.getElementById('yqh_cart__total');
+    yqh_countUp(yqh_el, Math.round(yqh_sum * 100) / 100, 500);
+  };
+
+  const yqh_render = () => {
+    const yqh_shops = {};
+    const yqh_order = [];
+    yqh_cartData.forEach(yqh_it => {
+      if (!yqh_shops[yqh_it.shop]) {
+        yqh_shops[yqh_it.shop] = [];
+        yqh_order.push(yqh_it.shop);
+      }
+      yqh_shops[yqh_it.shop].push(yqh_it);
+    });
+    yqh_root.innerHTML = yqh_order.map(yqh_shop => {
+      const yqh_items = yqh_shops[yqh_shop];
+      const yqh_isFirst = yqh_order.indexOf(yqh_shop) === 0;
+      return `
+        <div class="yqh_cart__shop">
+          <div class="yqh_cart__shop-hd">
+            <div class="yqh_check yqh_is-on yqh_shop-check"></div>
+            <span class="yqh_cart__shop-name"><span class="yqh_badge" style="font-size:9px">秒送</span> ${yqh_shop} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 3l5 5-5 5"/></svg></span>
+            <span class="yqh_cart__shop-time">⚡约${yqh_isFirst ? 20 : 45}分钟</span>
+          </div>
+          <div class="yqh_cart__shop-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>格林豪泰酒店(西安路星海广场店) ›</div>
+          ${yqh_items.map(yqh_it => `
+            <div class="yqh_cart__item" data-id="${yqh_it.id}">
+              <div class="yqh_check yqh_is-on yqh_item-check"></div>
+              <a href="detail.html?id=${yqh_it.id}"><img class="yqh_cart__item-img" src="images/${yqh_it.img}.svg" alt=""></a>
+              <div class="yqh_cart__item-main">
+                <div class="yqh_cart__item-title">${yqh_it.title}</div>
+                <div class="yqh_cart__item-spec">${yqh_it.spec}</div>
+                <div class="yqh_cart__item-promo">${yqh_it.promo}</div>
+                <div class="yqh_cart__item-bottom">
+                  <div class="yqh_cart__price-box"><span class="yqh_cart__price">¥${yqh_it.price}<small>到手价</small></span><span class="yqh_cart__price-origin">¥${yqh_it.origin}</span></div>
+                  <div class="yqh_cart__stepper">
+                    <button class="yqh_minus">−</button><span class="yqh_qty">${yqh_it.qty}</span><button class="yqh_plus">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }).join('');
+    yqh_updateTotal();
+  };
+
+  /* 效果1：fetch 渲染购物车 */
+  const yqh_loadCart = async () => {
+    const yqh_res = await yqh_fetch('cart');
+    yqh_cartData = yqh_res.data || yqh_res;
+    yqh_render();
+  };
+  yqh_loadCart();
+
+  /* 效果2：数量加减 */
+  yqh_root.addEventListener('click', yqh_e => {
+    const yqh_item = yqh_e.target.closest('.yqh_cart__item');
+    if (!yqh_item) return;
+    const yqh_id = +yqh_item.getAttribute('data-id');
+    const yqh_it = yqh_cartData.find(yqh_x => yqh_x.id === yqh_id);
+    if (yqh_e.target.classList.contains('yqh_plus')) {
+      yqh_it.qty += 1;
+      yqh_item.querySelector('.yqh_qty').textContent = yqh_it.qty;
+      yqh_updateTotal();
+    }
+    if (yqh_e.target.classList.contains('yqh_minus')) {
+      if (yqh_it.qty > 1) {
+        yqh_it.qty -= 1;
+        yqh_item.querySelector('.yqh_qty').textContent = yqh_it.qty;
+        yqh_updateTotal();
+      } else {
+        yqh_toast('再减就没有啦');
+      }
+    }
+    if (yqh_e.target.classList.contains('yqh_item-check')) {
+      yqh_e.target.classList.toggle('yqh_is-on');
+      yqh_updateTotal();
+    }
+  });
 
   /* 效果4：全选 */
-  document.getElementById('yuCheckAll').addEventListener('click', function(){
-    var yqh_on = !this.classList.contains('yqh_is-on');
-    this.classList.toggle('yqh_is-on', yqh_on);
-    document.querySelectorAll('.yqh_check').forEach(function(yqh_c){ yqh_c.classList.toggle('yqh_is-on', yqh_on); });
+  const yqh_checkAll = document.getElementById('yqh_cart__check-all');
+  yqh_checkAll.addEventListener('click', () => {
+    const yqh_on = !yqh_checkAll.classList.contains('yqh_is-on');
+    yqh_checkAll.classList.toggle('yqh_is-on', yqh_on);
+    document.querySelectorAll('.yqh_check').forEach(yqh_c => { yqh_c.classList.toggle('yqh_is-on', yqh_on); });
     yqh_updateTotal();
   });
 
   /* 效果5：结算 */
-  document.getElementById('yuPayBtn').addEventListener('click', function(){
+  document.getElementById('yqh_cart__pay').addEventListener('click', () => {
     yqh_toast('结算成功，共2件商品');
   });
 
   /* 效果6：Tab 切换 */
-  document.querySelectorAll('.yqh_cart__tab').forEach(function(yqh_t){
-    yqh_t.addEventListener('click', function(){
-      document.querySelectorAll('.yqh_cart__tab').forEach(function(yqh_x){yqh_x.classList.remove('yqh_is-on');});
+  document.querySelectorAll('.yqh_cart__tab').forEach(yqh_t => {
+    yqh_t.addEventListener('click', () => {
+      document.querySelectorAll('.yqh_cart__tab').forEach(yqh_x => { yqh_x.classList.remove('yqh_is-on'); });
       yqh_t.classList.add('yqh_is-on');
     });
   });

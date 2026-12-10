@@ -77,7 +77,7 @@
 </style>
 </head>
 <body>
-<div class="yqh_phone yqh_explore" id="yuStage">
+<div class="yqh_phone yqh_explore" id="yqh_explore__stage">
 
   <!-- 视频画面 -->
   <div class="yqh_explore__stage">
@@ -108,15 +108,15 @@
       <div class="yqh_explore__coin-tip">赚现金<br>上滑2次<br>领金币</div>
     </div>
     <div class="yqh_explore__avatar"><img src="images/avatar.svg" alt=""><span>+</span></div>
-    <div class="yqh_explore__act" id="yuLike">
+    <div class="yqh_explore__act" id="yqh_explore__like">
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 21s-9-5.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 11-9 11z"/></svg>
-      <span id="yuLikeNum">628</span>
+      <span id="yqh_explore__like-count">628</span>
     </div>
     <div class="yqh_explore__act">
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 5h16v12H9l-5 4z"/></svg>
       <span>500万+</span>
     </div>
-    <div class="yqh_explore__act" id="yuFav">
+    <div class="yqh_explore__act" id="yqh_explore__favorite">
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3l2.8 6.2 6.7.7-5 4.6 1.4 6.5L12 17.6 6.1 21l1.4-6.5-5-4.6 6.7-.7z"/></svg>
       <span>4</span>
     </div>
@@ -127,7 +127,7 @@
   </div>
 
   <!-- 字幕与信息 -->
-  <div class="yqh_explore__subtitle" id="yuSubtitle">带着上学就很够用</div>
+  <div class="yqh_explore__subtitle" id="yqh_explore__subtitle">带着上学就很够用</div>
   <div class="yqh_explore__info">
     <div class="yqh_explore__author">@冬日好物分享</div>
     <div class="yqh_explore__desc">三层厚实纸，擦拭不易破损掉屑<br>学生宿舍囤货首选，1元包邮到家</div>
@@ -137,7 +137,7 @@
         <p>心相印抽纸茶语纸面巾纸卫生…</p>
         <span>买贵双倍赔　好评率90%</span>
       </div>
-      <button class="yqh_explore__goods-btn" id="yuBuyBtn">去看看</button>
+      <button class="yqh_explore__goods-btn" id="yqh_explore__buy">去看看</button>
     </div>
   </div>
 
@@ -174,50 +174,58 @@
 <script src="js/app.js"></script>
 <script>
 /* 逛页交互：点赞、收藏、上滑换视频、金币领取、Tab 切换（JS效果 5 组） */
-(function(){
+(() => {
   yqh_initTabbar('explore');
 
   /* 效果1：点赞 */
-  var yqh_like = document.getElementById('yuLike'), yqh_num = document.getElementById('yuLikeNum'), yqh_liked = false;
-  yqh_like.addEventListener('click', function(){
-    yqh_liked = !yqh_liked; yqh_like.classList.toggle('yqh_is-liked', yqh_liked);
+  const yqh_like = document.getElementById('yqh_explore__like');
+  const yqh_num = document.getElementById('yqh_explore__like-count');
+  let yqh_liked = false;
+  yqh_like.addEventListener('click', () => {
+    yqh_liked = !yqh_liked;
+    yqh_like.classList.toggle('yqh_is-liked', yqh_liked);
     yqh_num.textContent = yqh_liked ? 629 : 628;
   });
 
   /* 效果2：收藏 */
-  var yqh_fav = document.getElementById('yuFav');
-  yqh_fav.addEventListener('click', function(){
+  const yqh_fav = document.getElementById('yqh_explore__favorite');
+  yqh_fav.addEventListener('click', () => {
     yqh_fav.classList.toggle('yqh_is-faved');
     yqh_toast(yqh_fav.classList.contains('yqh_is-faved') ? '已收藏' : '已取消收藏');
   });
 
   /* 效果3：上滑/下滑切换视频文案 */
-  var yqh_subtitles = ['带着上学就很够用', '一包能用一学期', '纸巾就要选厚实的', '1元包邮太划算了'];
-  var yqh_idx = 0, yqh_startY = 0;
-  var yqh_stage = document.getElementById('yuStage'), yqh_sub = document.getElementById('yuSubtitle');
-  yqh_stage.addEventListener('touchstart', function(yqh_e){ yqh_startY = yqh_e.touches[0].clientY; }, {passive:true});
-  yqh_stage.addEventListener('touchend', function(yqh_e){
-    var yqh_dy = yqh_e.changedTouches[0].clientY - yqh_startY;
-    if(Math.abs(yqh_dy) > 50){
+  const yqh_subtitles = ['带着上学就很够用', '一包能用一学期', '纸巾就要选厚实的', '1元包邮太划算了'];
+  let yqh_idx = 0;
+  let yqh_startY = 0;
+  const yqh_stage = document.getElementById('yqh_explore__stage');
+  const yqh_sub = document.getElementById('yqh_explore__subtitle');
+  yqh_stage.addEventListener('touchstart', yqh_e => { yqh_startY = yqh_e.touches[0].clientY; }, { passive: true });
+  yqh_stage.addEventListener('touchend', yqh_e => {
+    const yqh_dy = yqh_e.changedTouches[0].clientY - yqh_startY;
+    if (Math.abs(yqh_dy) > 50) {
       yqh_idx = (yqh_idx + (yqh_dy < 0 ? 1 : yqh_subtitles.length - 1)) % yqh_subtitles.length;
       yqh_sub.textContent = yqh_subtitles[yqh_idx];
-      yqh_sub.style.animation = 'none'; void yqh_sub.offsetWidth; yqh_sub.style.animation = 'yqh_fade-up .4s';
+      yqh_sub.style.animation = 'none';
+      void yqh_sub.offsetWidth;
+      yqh_sub.style.animation = 'yqh_fade-up .4s';
     }
-  }, {passive:true});
+  }, { passive: true });
 
   /* 效果4：金币领取 */
-  document.querySelector('.yqh_explore__coin-card').addEventListener('click', function(){
-    yqh_countUp(this.querySelector('b'), 10, 700);
+  const yqh_coinCard = document.querySelector('.yqh_explore__coin-card');
+  yqh_coinCard.addEventListener('click', () => {
+    yqh_countUp(yqh_coinCard.querySelector('b'), 10, 700);
     yqh_toast('恭喜获得10金币');
   });
 
   /* 效果5：商品跳转 */
-  document.getElementById('yuBuyBtn').addEventListener('click', function(){ location.href = 'detail.html?id=2'; });
+  document.getElementById('yqh_explore__buy').addEventListener('click', () => { location.href = 'detail.html?id=2'; });
 
   /* 效果6：顶部频道切换 */
-  document.querySelectorAll('.yqh_explore__top-item').forEach(function(yqh_t){
-    yqh_t.addEventListener('click', function(){
-      document.querySelectorAll('.yqh_explore__top-item').forEach(function(yqh_x){yqh_x.classList.remove('yqh_is-on');});
+  document.querySelectorAll('.yqh_explore__top-item').forEach(yqh_t => {
+    yqh_t.addEventListener('click', () => {
+      document.querySelectorAll('.yqh_explore__top-item').forEach(yqh_x => { yqh_x.classList.remove('yqh_is-on'); });
       yqh_t.classList.add('yqh_is-on');
     });
   });

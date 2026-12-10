@@ -114,7 +114,7 @@
     <div class="yqh_msg__bar-r">4条新消息 下拉刷新 ⌄</div>
   </div>
 
-  <div class="yqh_msg__acts" id="yuActs">
+  <div class="yqh_msg__acts" id="yqh_message__actions">
     <div class="yqh_msg__act"><img src="images/kerastase.svg" alt=""><p>月黑风高<br><b>1折抢大牌</b></p></div>
     <div class="yqh_msg__act"><img src="images/shampoo.svg" alt=""><p>洗护小美盒<br><b>9.9起试</b></p></div>
     <div class="yqh_msg__act"><img src="images/battery.svg" alt=""><p>十点抢新<br><b>限量1元</b></p></div>
@@ -127,19 +127,19 @@
     <div class="yqh_msg__reco-hd"><b>活动推荐</b><span>›</span></div>
     <div class="yqh_msg__reco-body">
       <p>精选　采销甄选　<span style="color:#e1251b">刚刚想看</span><br>低至五折，限时福利，快去看看吧~</p>
-      <button class="yqh_msg__reco-btn" id="yuRecoBtn">去看看</button>
+      <button class="yqh_msg__reco-btn" id="yqh_message__recommend">去看看</button>
     </div>
   </div>
 
   <!-- 消息列表 -->
-  <div class="yqh_msg__list" id="yuMsgList"></div>
+  <div class="yqh_msg__list" id="yqh_message__list"></div>
 
   <!-- 推荐商品 -->
   <div class="yqh_msg__feed">
     <div class="yqh_msg__feed-hd">
       <span class="yqh_is-on">推荐</span><span>JK制服小腿袜</span><span>学院JK裙穿搭</span>
     </div>
-    <div class="yqh_msg__feed-list" id="yuMsgFeed"></div>
+    <div class="yqh_msg__feed-list" id="yqh_message__feed"></div>
   </div>
 
                 <div class="yqh_tabbar">
@@ -169,59 +169,61 @@
 <script src="js/app.js"></script>
 <script>
 /* 消息页交互：fetch 消息数据、下拉刷新、横滑活动、Tab切换（JS效果 4 组） */
-(function(){
+(() => {
   yqh_initTabbar('message');
 
   /* 效果1：fetch 渲染消息列表 */
-  var yqh_list = document.getElementById('yuMsgList');
-  yqh_fetch('messages').then(function(yqh_res){
-    var yqh_items = yqh_res.data || yqh_res;
-    yqh_list.innerHTML = yqh_items.map(function(yqh_m){
-      var yqh_colors = {'精选':'yellow','好物推荐':'red','物流':'blue','优惠':'red'};
-      return '<div class="yqh_msg__item">'+
-        '<div class="yqh_msg__av yqh_msg__av--'+(yqh_colors[yqh_m.type]||'blue')+'">'+
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v12H9l-5 4z"/></svg>'+
-        '</div>'+
-        '<div class="yqh_msg__body">'+
-          '<div class="yqh_msg__body-top"><b>'+yqh_m.title+'</b><span class="yqh_msg__tag">'+yqh_m.type+'</span></div>'+
-          '<p>'+yqh_m.desc+'</p>'+
-        '</div>'+
-        '<span class="yqh_msg__time">'+yqh_m.time+'</span>'+
-      '</div>';
-    }).join('');
-  });
+  const yqh_list = document.getElementById('yqh_message__list');
+  const yqh_loadMessages = async () => {
+    const yqh_res = await yqh_fetch('messages');
+    const yqh_items = yqh_res.data || yqh_res;
+    const yqh_colors = { '精选': 'yellow', '好物推荐': 'red', '物流': 'blue', '优惠': 'red' };
+    yqh_list.innerHTML = yqh_items.map(yqh_m => `
+      <div class="yqh_msg__item">
+        <div class="yqh_msg__av yqh_msg__av--${yqh_colors[yqh_m.type] || 'blue'}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v12H9l-5 4z"/></svg>
+        </div>
+        <div class="yqh_msg__body">
+          <div class="yqh_msg__body-top"><b>${yqh_m.title}</b><span class="yqh_msg__tag">${yqh_m.type}</span></div>
+          <p>${yqh_m.desc}</p>
+        </div>
+        <span class="yqh_msg__time">${yqh_m.time}</span>
+      </div>`).join('');
+  };
+  yqh_loadMessages();
 
   /* 效果2：fetch 渲染推荐商品 */
-  var yqh_feed = document.getElementById('yuMsgFeed');
-  yqh_fetch('products').then(function(yqh_res){
-    yqh_feed.innerHTML = ((yqh_res.data||yqh_res).slice(0,4)).map(function(yqh_p){
-      return '<a class="yqh_goods" href="detail.html?id='+yqh_p.id+'">'+
-        '<div class="yqh_goods__img"><img src="images/'+yqh_p.img+'.svg" alt=""></div>'+
-        '<p class="yqh_goods__title">'+yqh_p.title+'</p>'+
-        '<span class="yqh_goods__price">¥'+yqh_p.price+'</span>'+
-      '</a>';
-    }).join('');
-  });
+  const yqh_feed = document.getElementById('yqh_message__feed');
+  const yqh_loadFeed = async () => {
+    const yqh_res = await yqh_fetch('products');
+    yqh_feed.innerHTML = (yqh_res.data || yqh_res).slice(0, 4).map(yqh_p => `
+      <a class="yqh_goods" href="detail.html?id=${yqh_p.id}">
+        <div class="yqh_goods__img"><img src="images/${yqh_p.img}.svg" alt=""></div>
+        <p class="yqh_goods__title">${yqh_p.title}</p>
+        <span class="yqh_goods__price">¥${yqh_p.price}</span>
+      </a>`).join('');
+  };
+  yqh_loadFeed();
 
   /* 效果3：下拉刷新 */
-  var yqh_startY = 0;
-  document.addEventListener('touchstart', function(yqh_e){ yqh_startY = yqh_e.touches[0].clientY; }, {passive:true});
-  document.addEventListener('touchend', function(yqh_e){
-    if(yqh_e.changedTouches[0].clientY - yqh_startY > 80 && window.scrollY === 0){
+  let yqh_startY = 0;
+  document.addEventListener('touchstart', yqh_e => { yqh_startY = yqh_e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', yqh_e => {
+    if (yqh_e.changedTouches[0].clientY - yqh_startY > 80 && window.scrollY === 0) {
       yqh_toast('已是最新消息');
     }
-  }, {passive:true});
+  }, { passive: true });
 
   /* 效果4：活动推荐按钮 */
-  document.getElementById('yuRecoBtn').addEventListener('click', function(){
+  document.getElementById('yqh_message__recommend').addEventListener('click', () => {
     yqh_toast('正在进入采销甄选会场');
-    setTimeout(function(){ location.href='list.html'; }, 700);
+    setTimeout(() => { location.href = 'list.html'; }, 700);
   });
 
   /* 效果5：推荐 Tab 切换 */
-  document.querySelectorAll('.yqh_msg__feed-hd span').forEach(function(yqh_t){
-    yqh_t.addEventListener('click', function(){
-      document.querySelectorAll('.yqh_msg__feed-hd span').forEach(function(yqh_x){yqh_x.classList.remove('yqh_is-on');});
+  document.querySelectorAll('.yqh_msg__feed-hd span').forEach(yqh_t => {
+    yqh_t.addEventListener('click', () => {
+      document.querySelectorAll('.yqh_msg__feed-hd span').forEach(yqh_x => { yqh_x.classList.remove('yqh_is-on'); });
       yqh_t.classList.add('yqh_is-on');
     });
   });

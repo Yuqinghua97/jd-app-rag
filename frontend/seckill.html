@@ -95,7 +95,7 @@
     
     <!-- 顶部导航 -->
     <div class="yqh_seckill__nav">
-      <svg class="yqh_seckill__back" id="yuBack" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>
+      <svg class="yqh_seckill__back" id="yqh_seckill__back" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>
       <h1>京东秒杀</h1>
       <div class="yqh_seckill__search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
@@ -109,7 +109,7 @@
     </div>
 
     <!-- 频道图标 -->
-    <div class="yqh_seckill__icons" id="yuSeckillIcons">
+    <div class="yqh_seckill__icons" id="yqh_seckill__icons">
       <div class="yqh_seckill__icon yqh_is-on"><div class="yqh_seckill__icon-ico" style="background:linear-gradient(135deg,#ffcf5a,#ff8f1f)"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3l3.2 6.5 7.2 1-5.2 5.1 1.2 7.2L16 19.7 9.6 22.8l1.2-7.2L5.6 10.5l7.2-1z"/></svg></div><span>推荐</span></div>
       <div class="yqh_seckill__icon"><div class="yqh_seckill__icon-ico" style="background:linear-gradient(135deg,#ff8a5b,#f1331e)"><svg viewBox="0 0 32 32" fill="#fff"><path d="M17 2 L7 18 h7 l-2 12 12-17 h-8z"/></svg><span class="yqh_seckill__icon-badge">抢</span></div><span>秒杀</span></div>
       <div class="yqh_seckill__icon"><div class="yqh_seckill__icon-ico" style="background:linear-gradient(135deg,#b06bff,#6b2fd6)"><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="11" fill="#fff" opacity=".25"/><path d="M16 4l3 6 6 1-4.5 4.4 1 6.2L16 18.6l-5.5 3 1-6.2L7 11l6-1z" fill="#ffd400"/></svg></div><span>月黑风高</span></div>
@@ -124,7 +124,7 @@
         <div class="yqh_seckill__card-title">天天领豆 <span>可抵 ¥0.02</span></div>
         <div class="yqh_seckill__sign"><span>昨天</span><span class="yqh_seckill__sign-dot"></span><span class="yqh_seckill__sign-line"></span><span>今天</span><span class="yqh_seckill__sign-dot"></span><span>最高10</span></div>
         <div style="font-size:9px;color:#e1251b;text-align:center;margin-top:4px">再签3天</div>
-        <div class="yqh_seckill__sign-btn" id="yuSignBtn">签到领京豆</div>
+        <div class="yqh_seckill__sign-btn" id="yqh_seckill__sign">签到领京豆</div>
       </div>
       <div class="yqh_seckill__card">
         <div class="yqh_seckill__card-title">特价秒杀</div>
@@ -142,8 +142,8 @@
   </div>
 
   <!-- 时间场次 -->
-  <div class="yqh_seckill__times" id="yuTimes">
-    <div class="yqh_seckill__time yqh_is-on"><b>12:00场</b><span id="yuCountdown">00:10:04</span></div>
+  <div class="yqh_seckill__times" id="yqh_seckill__times">
+    <div class="yqh_seckill__time yqh_is-on"><b>12:00场</b><span id="yqh_seckill__countdown">00:10:04</span></div>
     <div class="yqh_seckill__time"><b>16:00</b></div>
     <div class="yqh_seckill__time"><b>18:00</b></div>
     <div class="yqh_seckill__time"><b>20:00</b></div>
@@ -151,7 +151,7 @@
   </div>
 
   <!-- 分类 -->
-  <div class="yqh_seckill__cats" id="yuCats">
+  <div class="yqh_seckill__cats" id="yqh_seckill__categories">
     <div class="yqh_seckill__cat yqh_is-on">推荐</div>
     <div class="yqh_seckill__cat">超级秒杀</div>
     <div class="yqh_seckill__cat">个人护理</div>
@@ -161,11 +161,11 @@
   </div>
 
   <!-- 商品列表 -->
-  <div class="yqh_seckill__list" id="yuSeckillList"></div>
+  <div class="yqh_seckill__list" id="yqh_seckill__list"></div>
 
   <!-- 右侧悬浮 -->
-  <div class="yqh_seckill__float" id="yuFloat">
-    <span class="yqh_seckill__float-close" id="yuFloatClose">×</span>
+  <div class="yqh_seckill__float" id="yqh_seckill__float">
+    <span class="yqh_seckill__float-close" id="yqh_seckill__float-close">×</span>
     <span class="yqh_seckill__float-extra">晚8加码</span>
     <img src="images/treasure.svg" alt="">
     <p>点我寻宝<br>赢88元</p>
@@ -175,87 +175,92 @@
 <script src="js/app.js"></script>
 <script>
 /* 秒杀页交互：fetch 数据、倒计时、Tab切换、抢购、签到、悬浮关闭（JS效果 7 组） */
-(function(){
+(() => {
   /* 效果1：fetch 秒杀商品接口 */
-  yqh_fetch('seckill').then(function(yqh_res){
-    var yqh_items = yqh_res.data || yqh_res;
-    document.getElementById('yuSeckillList').innerHTML = yqh_items.map(function(yqh_p){
-      var yqh_tags = yqh_p.tags.map(function(yqh_t,yqh_i){
-        return '<span class="'+(yqh_i>=2?'yqh_gray':'')+'">'+yqh_t+'</span>';
-      }).join('');
-      return '<a class="yqh_seckill__item" href="detail.html?id='+yqh_p.id+'">'+
-        '<img class="yqh_seckill__item-img" src="images/'+yqh_p.img+'.svg" alt="">'+
-        '<div class="yqh_seckill__item-main">'+
-          '<div class="yqh_seckill__item-title">'+(yqh_p.exclusive?'<span style="color:#e1251b;font-size:11px">专享价</span> ':'')+(yqh_p.self?'<span style="color:#e1251b;font-size:11px">自营</span> ':'')+yqh_p.title+'</div>'+
-          '<div class="yqh_seckill__item-tags">'+yqh_tags+'</div>'+
-          '<div class="yqh_seckill__price-row"><span class="yqh_seckill__price"><small>¥</small>'+yqh_p.price+'</span><span class="yqh_seckill__discount">'+yqh_p.discount+'</span><span class="yqh_seckill__origin">日常价¥'+yqh_p.origin+'</span></div>'+
-          '<div class="yqh_seckill__progress"><div class="yqh_seckill__bar"><i data-p="'+yqh_p.progress+'"></i></div><span>已抢'+yqh_p.progress+'%</span></div>'+
-          '<div class="yqh_seckill__shop">'+yqh_p.sales+' '+yqh_p.shop+'</div>'+
-        '</div>'+
-        '<span class="yqh_seckill__grab" data-id="'+yqh_p.id+'">抢</span>'+
-      '</a>';
+  yqh_fetch('seckill').then((yqh_res) => {
+    const yqh_items = yqh_res.data || yqh_res;
+    document.getElementById('yqh_seckill__list').innerHTML = yqh_items.map((yqh_p) => {
+      const yqh_tags = yqh_p.tags.map((yqh_t, yqh_i) => `<span class="${yqh_i >= 2 ? 'yqh_gray' : ''}">${yqh_t}</span>`).join('');
+      return `
+        <a class="yqh_seckill__item" href="detail.html?id=${yqh_p.id}">
+          <img class="yqh_seckill__item-img" src="images/${yqh_p.img}.svg" alt="">
+          <div class="yqh_seckill__item-main">
+            <div class="yqh_seckill__item-title">${yqh_p.exclusive ? '<span style="color:#e1251b;font-size:11px">专享价</span> ' : ''}${yqh_p.self ? '<span style="color:#e1251b;font-size:11px">自营</span> ' : ''}${yqh_p.title}</div>
+            <div class="yqh_seckill__item-tags">${yqh_tags}</div>
+            <div class="yqh_seckill__price-row"><span class="yqh_seckill__price"><small>¥</small>${yqh_p.price}</span><span class="yqh_seckill__discount">${yqh_p.discount}</span><span class="yqh_seckill__origin">日常价¥${yqh_p.origin}</span></div>
+            <div class="yqh_seckill__progress"><div class="yqh_seckill__bar"><i data-p="${yqh_p.progress}"></i></div><span>已抢${yqh_p.progress}%</span></div>
+            <div class="yqh_seckill__shop">${yqh_p.sales} ${yqh_p.shop}</div>
+          </div>
+          <span class="yqh_seckill__grab" data-id="${yqh_p.id}">抢</span>
+        </a>`;
     }).join('');
-    setTimeout(function(){
-      document.querySelectorAll('.yqh_seckill__bar i').forEach(function(yqh_b){ yqh_b.style.width = yqh_b.getAttribute('data-p') + '%'; });
+    setTimeout(() => {
+      document.querySelectorAll('.yqh_seckill__bar i').forEach((yqh_b) => {
+        yqh_b.style.width = `${yqh_b.getAttribute('data-p')}%`;
+      });
     }, 200);
   });
 
   /* 效果2：场次倒计时（每秒递减） */
-  var yqh_remain = 10*60 + 4;
-  var yqh_cd = document.getElementById('yuCountdown');
-  setInterval(function(){
-    yqh_remain = yqh_remain > 0 ? yqh_remain - 1 : 10*60;
-    var yqh_h = String(Math.floor(yqh_remain/3600)).padStart(2,'0');
-    var yqh_m = String(Math.floor(yqh_remain%3600/60)).padStart(2,'0');
-    var yqh_s = String(yqh_remain%60).padStart(2,'0');
-    yqh_cd.textContent = yqh_h+':'+yqh_m+':'+yqh_s;
+  let yqh_remain = 10 * 60 + 4;
+  const yqh_cd = document.getElementById('yqh_seckill__countdown');
+  setInterval(() => {
+    yqh_remain = yqh_remain > 0 ? yqh_remain - 1 : 10 * 60;
+    const yqh_h = String(Math.floor(yqh_remain / 3600)).padStart(2, '0');
+    const yqh_m = String(Math.floor(yqh_remain % 3600 / 60)).padStart(2, '0');
+    const yqh_s = String(yqh_remain % 60).padStart(2, '0');
+    yqh_cd.textContent = `${yqh_h}:${yqh_m}:${yqh_s}`;
   }, 1000);
 
   /* 效果3：时间场次切换 */
-  document.getElementById('yuTimes').addEventListener('click', function(yqh_e){
-    var yqh_t = yqh_e.target.closest('.yqh_seckill__time');
-    if(!yqh_t) return;
-    this.querySelectorAll('.yqh_seckill__time').forEach(function(yqh_x){yqh_x.classList.remove('yqh_is-on');});
+  document.getElementById('yqh_seckill__times').addEventListener('click', (yqh_e) => {
+    const yqh_t = yqh_e.target.closest('.yqh_seckill__time');
+    if (!yqh_t) return;
+    yqh_e.currentTarget.querySelectorAll('.yqh_seckill__time').forEach((yqh_x) => yqh_x.classList.remove('yqh_is-on'));
     yqh_t.classList.add('yqh_is-on');
-    yqh_toast('已切换到 ' + yqh_t.querySelector('b').textContent + ' 场次');
+    yqh_toast(`已切换到 ${yqh_t.querySelector('b').textContent} 场次`);
   });
 
   /* 效果4：分类 Tab 切换 */
-  document.getElementById('yuCats').addEventListener('click', function(yqh_e){
-    var yqh_c = yqh_e.target.closest('.yqh_seckill__cat');
-    if(!yqh_c) return;
-    this.querySelectorAll('.yqh_seckill__cat').forEach(function(yqh_x){yqh_x.classList.remove('yqh_is-on');});
+  document.getElementById('yqh_seckill__categories').addEventListener('click', (yqh_e) => {
+    const yqh_c = yqh_e.target.closest('.yqh_seckill__cat');
+    if (!yqh_c) return;
+    yqh_e.currentTarget.querySelectorAll('.yqh_seckill__cat').forEach((yqh_x) => yqh_x.classList.remove('yqh_is-on'));
     yqh_c.classList.add('yqh_is-on');
   });
 
   /* 效果5：频道图标切换 */
-  document.getElementById('yuSeckillIcons').addEventListener('click', function(yqh_e){
-    var yqh_i = yqh_e.target.closest('.yqh_seckill__icon');
-    if(!yqh_i) return;
-    this.querySelectorAll('.yqh_seckill__icon').forEach(function(yqh_x){yqh_x.classList.remove('yqh_is-on');});
+  document.getElementById('yqh_seckill__icons').addEventListener('click', (yqh_e) => {
+    const yqh_i = yqh_e.target.closest('.yqh_seckill__icon');
+    if (!yqh_i) return;
+    yqh_e.currentTarget.querySelectorAll('.yqh_seckill__icon').forEach((yqh_x) => yqh_x.classList.remove('yqh_is-on'));
     yqh_i.classList.add('yqh_is-on');
   });
 
   /* 效果6：抢购按钮 */
-  document.getElementById('yuSeckillList').addEventListener('click', function(yqh_e){
-    var yqh_g = yqh_e.target.closest('.yqh_seckill__grab');
-    if(yqh_g){ yqh_e.preventDefault(); yqh_e.stopPropagation(); yqh_toast('抢购成功，正在跳转结算'); }
+  document.getElementById('yqh_seckill__list').addEventListener('click', (yqh_e) => {
+    const yqh_g = yqh_e.target.closest('.yqh_seckill__grab');
+    if (yqh_g) {
+      yqh_e.preventDefault();
+      yqh_e.stopPropagation();
+      yqh_toast('抢购成功，正在跳转结算');
+    }
   });
 
   /* 效果7：签到 */
-  document.getElementById('yuSignBtn').addEventListener('click', function(){
-    this.textContent = '已签到 +2京豆';
-    this.style.background = '#ccc';
+  document.getElementById('yqh_seckill__sign').addEventListener('click', (yqh_e) => {
+    yqh_e.currentTarget.textContent = '已签到 +2京豆';
+    yqh_e.currentTarget.style.background = '#ccc';
     yqh_toast('签到成功，获得2京豆');
   });
 
   /* 效果8：悬浮关闭 */
-  document.getElementById('yuFloatClose').addEventListener('click', function(){
-    document.getElementById('yuFloat').style.display = 'none';
+  document.getElementById('yqh_seckill__float-close').addEventListener('click', () => {
+    document.getElementById('yqh_seckill__float').style.display = 'none';
   });
 
   /* 效果9：返回 */
-  document.getElementById('yuBack').addEventListener('click', function(){ history.back(); });
+  document.getElementById('yqh_seckill__back').addEventListener('click', () => history.back());
 })();
 </script>
 </body>

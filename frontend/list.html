@@ -33,18 +33,18 @@
   <div class="yqh_cat__search">
     <div class="yqh_search">
       <div class="yqh_search__scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg></div>
-      <input class="yqh_search__input" id="yuCatKw" placeholder="搜索商品">
-      <button class="yqh_search__btn" id="yuCatSearch">搜索</button>
+      <input class="yqh_search__input" id="yqh_cat__keyword" placeholder="搜索商品">
+      <button class="yqh_search__btn" id="yqh_cat__search">搜索</button>
     </div>
   </div>
 
   <div class="yqh_cat__body">
-    <div class="yqh_cat__side" id="yuCatSide"></div>
-    <div class="yqh_cat__main" id="yuCatMain">
+    <div class="yqh_cat__side" id="yqh_cat__side"></div>
+    <div class="yqh_cat__main" id="yqh_cat__main">
       <div class="yqh_cat__banner"><b>品质好物 限时特惠</b><span>国家补贴 · 买贵双倍赔</span></div>
       <div class="yqh_cat__title">热门分类 <span>为你精选 ›</span></div>
-      <div class="yqh_cat__grid" id="yuCatGrid"></div>
-      <div class="yqh_pager" id="yuCatPager"></div>
+      <div class="yqh_cat__grid" id="yqh_cat__grid"></div>
+      <div class="yqh_pager" id="yqh_cat__pager"></div>
     </div>
   </div>
 
@@ -75,75 +75,92 @@
 <script src="js/app.js"></script>
 <script>
 /* 分类页交互：接口加载分类与商品、左侧分类切换、跳转搜索（JS 效果 4 组） */
-(function(){
+(() => {
   yqh_initTabbar('home');
-  var yqh_cats = [], yqh_curCat = null, yqh_page = 1, yqh_size = 9, yqh_total = 0;
-  var yqh_presetCat = +(new URLSearchParams(location.search).get('cat') || 0);
-  var yqh_side = document.getElementById('yuCatSide'), yqh_grid = document.getElementById('yuCatGrid');
-  var yqh_main = document.getElementById('yuCatMain'), yqh_pager = document.getElementById('yuCatPager');
-  var yqh_banner = document.querySelector('.yqh_cat__banner b');
-  var yqh_title = document.querySelector('.yqh_cat__title');
-
-  /* 效果1：GET /api/categories/list 渲染左侧分类 */
-  yqh_api('/categories/list').then(function(yqh_res){
-    yqh_cats = yqh_res.data || [];
-    var yqh_cur = yqh_cats[0];
-    yqh_side.innerHTML = yqh_cats.map(function(yqh_c,yqh_i){
-      if(yqh_c.id === yqh_presetCat) yqh_cur = yqh_c;
-      return '<div class="yqh_cat__side-item'+(yqh_c.id === yqh_presetCat || (yqh_i===0 && !yqh_presetCat) ?' yqh_is-on':'')+'" data-i="'+yqh_i+'">'+yqh_c.name+'</div>';
-    }).join('');
-    if(yqh_cats.length) yqh_loadProducts(yqh_cur, 1);
-  }).catch(function(yqh_err){ yqh_toast(yqh_err.message || '分类加载失败'); });
+  let yqh_cats = [], yqh_curCat = null, yqh_page = 1, yqh_total = 0;
+  const yqh_size = 9;
+  const yqh_presetCat = +(new URLSearchParams(location.search).get('cat') || 0);
+  const yqh_side = document.getElementById('yqh_cat__side'), yqh_grid = document.getElementById('yqh_cat__grid');
+  const yqh_main = document.getElementById('yqh_cat__main'), yqh_pager = document.getElementById('yqh_cat__pager');
+  const yqh_banner = document.querySelector('.yqh_cat__banner b');
+  const yqh_title = document.querySelector('.yqh_cat__title');
 
   /* 效果2：GET /api/products/list?categoryId=&page=&size= 渲染商品 + 分页 */
-  function yqh_loadProducts(yqh_cat, yqh_p){
+  const yqh_loadProducts = async (yqh_cat, yqh_p = 1) => {
     yqh_curCat = yqh_cat;
-    yqh_page = yqh_p || 1;
-    yqh_banner.textContent = yqh_cat.name + ' · 品质好物';
-    yqh_title.firstChild.nodeValue = yqh_cat.name + ' 热门商品 ';
-    yqh_api('/products/list?categoryId=' + yqh_cat.id + '&page=' + yqh_page + '&size=' + yqh_size).then(function(yqh_res){
-      var yqh_data = yqh_res.data || {};
-      yqh_total = yqh_data.total || 0;
-      var yqh_items = yqh_data.list || [];
-      yqh_grid.innerHTML = yqh_items.map(function(yqh_p){
-        return '<a class="yqh_cat__grid-item" href="detail.html?id='+yqh_p.id+'">'+
-          '<img src="images/'+yqh_p.img+'.svg" alt="'+yqh_p.title+'">'+yqh_p.title.slice(0,8)+'</a>';
-      }).join('') || '<div class="yqh_empty">该分类暂无商品</div>';
-      yqh_renderPager();
-    }).catch(function(yqh_err){ yqh_toast(yqh_err.message || '商品加载失败'); });
+    yqh_page = yqh_p;
+    yqh_banner.textContent = `${yqh_cat.name} · 品质好物`;
+    yqh_title.firstChild.nodeValue = `${yqh_cat.name} 热门商品 `;
     if (yqh_main) yqh_main.scrollTop = 0;
-  }
+    try {
+      const yqh_res = await yqh_api(`/products/list?categoryId=${yqh_cat.id}&page=${yqh_page}&size=${yqh_size}`);
+      const yqh_data = yqh_res.data || {};
+      yqh_total = yqh_data.total || 0;
+      const yqh_items = yqh_data.list || [];
+      yqh_grid.innerHTML = yqh_items.map((yqh_p) => `
+        <a class="yqh_cat__grid-item" href="detail.html?id=${yqh_p.id}">
+          <img src="images/${yqh_p.img}.svg" alt="${yqh_p.title}">${yqh_p.title.slice(0, 8)}
+        </a>`).join('') || '<div class="yqh_empty">该分类暂无商品</div>';
+      yqh_renderPager();
+    } catch (yqh_err) {
+      yqh_toast(yqh_err.message || '商品加载失败');
+    }
+  };
 
   /* 效果3：分页（上一页 / 下一页，页码来自接口 total） */
-  function yqh_renderPager(){
-    var yqh_pages = Math.max(1, Math.ceil(yqh_total / yqh_size));
-    yqh_pager.innerHTML =
-      '<button class="yqh_pager__btn" data-p="prev"' + (yqh_page <= 1 ? ' disabled' : '') + '>上一页</button>' +
-      '<span>第 ' + yqh_page + ' / ' + yqh_pages + ' 页 · 共 ' + yqh_total + ' 件</span>' +
-      '<button class="yqh_pager__btn" data-p="next"' + (yqh_page >= yqh_pages ? ' disabled' : '') + '>下一页</button>';
-  }
-  yqh_pager.addEventListener('click', function(yqh_e){
-    var yqh_btn = yqh_e.target.closest('.yqh_pager__btn');
-    if(!yqh_btn || yqh_btn.disabled || !yqh_curCat) return;
-    if(yqh_btn.getAttribute('data-p') === 'prev'){ if(yqh_page > 1) yqh_loadProducts(yqh_curCat, yqh_page - 1); }
-    else if(yqh_page * yqh_size < yqh_total){ yqh_loadProducts(yqh_curCat, yqh_page + 1); }
+  const yqh_renderPager = () => {
+    const yqh_pages = Math.max(1, Math.ceil(yqh_total / yqh_size));
+    yqh_pager.innerHTML = `
+      <button class="yqh_pager__btn" data-p="prev"${yqh_page <= 1 ? ' disabled' : ''}>上一页</button>
+      <span>第 ${yqh_page} / ${yqh_pages} 页 · 共 ${yqh_total} 件</span>
+      <button class="yqh_pager__btn" data-p="next"${yqh_page >= yqh_pages ? ' disabled' : ''}>下一页</button>`;
+  };
+
+  /* 效果1：GET /api/categories/list 渲染左侧分类 */
+  const yqh_loadCategories = async () => {
+    try {
+      const yqh_res = await yqh_api('/categories/list');
+      yqh_cats = yqh_res.data || [];
+      let yqh_cur = yqh_cats[0];
+      yqh_side.innerHTML = yqh_cats.map((yqh_c, yqh_i) => {
+        if (yqh_c.id === yqh_presetCat) yqh_cur = yqh_c;
+        const yqh_active = yqh_c.id === yqh_presetCat || (yqh_i === 0 && !yqh_presetCat);
+        return `<div class="yqh_cat__side-item${yqh_active ? ' yqh_is-on' : ''}" data-i="${yqh_i}">${yqh_c.name}</div>`;
+      }).join('');
+      if (yqh_cats.length) yqh_loadProducts(yqh_cur);
+    } catch (yqh_err) {
+      yqh_toast(yqh_err.message || '分类加载失败');
+    }
+  };
+
+  yqh_pager.addEventListener('click', (yqh_e) => {
+    const yqh_btn = yqh_e.target.closest('.yqh_pager__btn');
+    if (!yqh_btn || yqh_btn.disabled || !yqh_curCat) return;
+    if (yqh_btn.getAttribute('data-p') === 'prev') {
+      if (yqh_page > 1) yqh_loadProducts(yqh_curCat, yqh_page - 1);
+    } else if (yqh_page * yqh_size < yqh_total) {
+      yqh_loadProducts(yqh_curCat, yqh_page + 1);
+    }
   });
 
   /* 效果4：左侧分类切换（重置到第 1 页） */
-  yqh_side.addEventListener('click', function(yqh_e){
-    var yqh_item = yqh_e.target.closest('.yqh_cat__side-item');
-    if(!yqh_item) return;
-    yqh_side.querySelectorAll('.yqh_cat__side-item').forEach(function(yqh_x){yqh_x.classList.remove('yqh_is-on');});
+  yqh_side.addEventListener('click', (yqh_e) => {
+    const yqh_item = yqh_e.target.closest('.yqh_cat__side-item');
+    if (!yqh_item) return;
+    yqh_side.querySelectorAll('.yqh_cat__side-item').forEach((yqh_x) => yqh_x.classList.remove('yqh_is-on'));
     yqh_item.classList.add('yqh_is-on');
-    var yqh_c = yqh_cats[+yqh_item.getAttribute('data-i')];
-    yqh_loadProducts(yqh_c, 1);
-    yqh_toast('已切换到「'+yqh_c.name+'」');
+    const yqh_c = yqh_cats[+yqh_item.getAttribute('data-i')];
+    yqh_loadProducts(yqh_c);
+    yqh_toast(`已切换到「${yqh_c.name}」`);
   });
 
   /* 效果5：搜索跳转（携带关键词） */
-  document.getElementById('yuCatSearch').addEventListener('click', function(){
-    location.href = 'search.html?kw=' + encodeURIComponent(document.getElementById('yuCatKw').value.trim());
+  document.getElementById('yqh_cat__search').addEventListener('click', () => {
+    const yqh_kw = document.getElementById('yqh_cat__keyword').value.trim();
+    location.href = `search.html?kw=${encodeURIComponent(yqh_kw)}`;
   });
+
+  yqh_loadCategories();
 })();
 </script>
 </body>
