@@ -162,6 +162,7 @@ async function yqh_count(yqh_table) {
 }
 
 async function yqh_migrateSqlite() {
+  /* yu_* 为旧版 SQLite 中真实存在的历史表名，仅作为迁移来源读取；当前 MySQL 表统一使用 yqh_*。 */
   const yqh_file = yqh_path.join(__dirname, '..', 'data', 'jd.sqlite');
   if (!yqh_fs.existsSync(yqh_file)) return;
   const { DatabaseSync: YqhDatabaseSync } = require('node:sqlite');

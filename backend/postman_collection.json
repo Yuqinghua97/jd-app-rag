@@ -1,13 +1,41 @@
 {
   "info": {
-    "name": "京东APP仿站 - 阶段2 接口集合",
-    "description": "作者：于清华 学号：24002120419。先启动后端（npm start），再导入本集合逐个发送请求；登录后 token 自动写入集合变量。",
+    "name": "京东APP仿站 - 全接口测试集合",
+    "description": "作者：于清华 学号：24002120419。先启动后端（npm start），再导入集合并按顺序运行。管理员登录后自动保存 token；新增资源后自动保存 ID，后续修改、删除请求复用。知识库上传前需在 Body 中选择 TXT、MD 或 PDF 文件。",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:8419" },
     { "key": "token", "value": "" },
-    { "key": "productId", "value": "1" }
+    { "key": "productId", "value": "1" },
+    { "key": "categoryId", "value": "" },
+    { "key": "userId", "value": "" },
+    { "key": "sessionId", "value": "" },
+    { "key": "createdSessionId", "value": "" },
+    { "key": "documentId", "value": "" },
+    { "key": "testUsername", "value": "" },
+    { "key": "testPhone", "value": "" }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const unauthorizedCase = pm.info.requestName === '未登录访问后台（应 401）';",
+          "if (unauthorizedCase) {",
+          "  pm.test('未登录返回 HTTP 401', function () { pm.expect(pm.response.code).to.eql(401); });",
+          "} else {",
+          "  pm.test('HTTP 状态为 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
+          "  const contentType = pm.response.headers.get('Content-Type') || '';",
+          "  if (contentType.includes('application/json')) {",
+          "    const body = pm.response.json();",
+          "    pm.test('业务响应 code=0', function () { pm.expect(body.code).to.eql(0); });",
+          "  }",
+          "}"
+        ]
+      }
+    }
   ],
   "item": [
     {
@@ -34,7 +62,15 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{baseUrl}}/api/products/search?kw={{kw}}&page=1&size=5", "host": ["{{baseUrl}}"], "path": ["api", "products", "search"], "query": [{ "key": "kw", "value": "纸" }, { "key": "page", "value": "1" }, { "key": "size", "value": "5" }] }
+            "url": { "raw": "{{baseUrl}}/api/products/search?kw=纸&page=1&size=5", "host": ["{{baseUrl}}"], "path": ["api", "products", "search"], "query": [{ "key": "kw", "value": "纸" }, { "key": "page", "value": "1" }, { "key": "size", "value": "5" }] }
+          }
+        },
+        {
+          "name": "推荐商品",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/products/hot?limit=4", "host": ["{{baseUrl}}"], "path": ["api", "products", "hot"], "query": [{ "key": "limit", "value": "4" }] }
           }
         },
         {
@@ -57,7 +93,11 @@
               "listen": "test",
               "script": {
                 "type": "text/javascript",
-                "exec": ["var d = pm.response.json();", "if (d.code === 0) { pm.collectionVariables.set('token', d.data.token); }", "pm.test('登录成功', function () { pm.expect(d.code).to.eql(0); });"]
+                "exec": [
+                  "var d = pm.response.json();",
+                  "if (d.code === 0) { pm.collectionVariables.set('token', d.data.token); }",
+                  "pm.test('返回管理员 token', function () { pm.expect(d.data.token).to.be.a('string').and.not.empty; });"
+                ]
               }
             }
           ],
@@ -87,6 +127,156 @@
       ]
     },
     {
+      "name": "AI 对话",
+      "item": [
+        {
+          "name": "AI 对话（非流式，自动保存会话 ID）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var d = pm.response.json();",
+                  "if (d.code === 0) { pm.collectionVariables.set('sessionId', d.data.sessionId); }",
+                  "pm.test('返回回答、会话 ID 和引用', function () { pm.expect(d.data.sessionId).to.be.a('string').and.not.empty; pm.expect(d.data.content).to.be.a('string').and.not.empty; pm.expect(d.data.citations).to.be.an('array'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"退货政策是什么\",\n  \"stream\": false\n}" },
+            "url": { "raw": "{{baseUrl}}/api/ai/chat", "host": ["{{baseUrl}}"], "path": ["api", "ai", "chat"] }
+          }
+        },
+        {
+          "name": "AI 对话（SSE 流式）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('SSE 包含完成事件且无错误事件', function () { const text = pm.response.text(); pm.expect(text).to.include('\"type\":\"done\"'); pm.expect(text).not.to.include('\"type\":\"error\"'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "text/event-stream" }],
+            "body": { "mode": "raw", "raw": "{\n  \"sessionId\": \"{{sessionId}}\",\n  \"message\": \"请简要说明七天无理由退货条件\",\n  \"stream\": true\n}" },
+            "url": { "raw": "{{baseUrl}}/api/ai/chat", "host": ["{{baseUrl}}"], "path": ["api", "ai", "chat"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "知识库",
+      "item": [
+        {
+          "name": "上传知识库文件（自动保存文档 ID）",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var d = pm.response.json();",
+                  "if (d.code === 0) { pm.collectionVariables.set('documentId', d.data.id); }",
+                  "pm.test('文件解析完成', function () { pm.expect(d.data.id).to.be.a('string').and.not.empty; pm.expect(d.data.chunkCount).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "description": "发送前在 Body 的 file 行选择本地 TXT、MD 或 PDF 文件。",
+            "header": [],
+            "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": [] }] },
+            "url": { "raw": "{{baseUrl}}/api/kb/upload", "host": ["{{baseUrl}}"], "path": ["api", "kb", "upload"] }
+          }
+        },
+        {
+          "name": "知识库文档列表",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('列表包含上传文档', function () { const d = pm.response.json(); pm.expect(d.data.documents.some(function (x) { return x.id === pm.collectionVariables.get('documentId'); })).to.be.true; });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/kb/list", "host": ["{{baseUrl}}"], "path": ["api", "kb", "list"] }
+          }
+        },
+        {
+          "name": "知识库统计",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('返回文档和切片数量', function () { const d = pm.response.json(); pm.expect(d.data.documents).to.be.a('number'); pm.expect(d.data.chunks).to.be.a('number'); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/kb/stats", "host": ["{{baseUrl}}"], "path": ["api", "kb", "stats"] }
+          }
+        },
+        {
+          "name": "删除知识库文档",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/kb/{{documentId}}", "host": ["{{baseUrl}}"], "path": ["api", "kb", "{{documentId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "会话管理",
+      "item": [
+        {
+          "name": "会话列表",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('列表包含 AI 会话', function () { const d = pm.response.json(); pm.expect(d.data.some(function (x) { return x.id === pm.collectionVariables.get('sessionId'); })).to.be.true; });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/sessions", "host": ["{{baseUrl}}"], "path": ["api", "sessions"] }
+          }
+        },
+        {
+          "name": "AI 会话历史消息",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('历史消息包含用户和助手', function () { const d = pm.response.json(); pm.expect(d.data.length).to.be.at.least(2); pm.expect(d.data.some(function (x) { return x.role === 'user'; })).to.be.true; pm.expect(d.data.some(function (x) { return x.role === 'assistant'; })).to.be.true; });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/sessions/{{sessionId}}/messages", "host": ["{{baseUrl}}"], "path": ["api", "sessions", "{{sessionId}}", "messages"] }
+          }
+        },
+        {
+          "name": "创建空会话（自动保存会话 ID）",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["var d = pm.response.json();", "if (d.code === 0) { pm.collectionVariables.set('createdSessionId', d.data.id); }", "pm.test('返回新会话', function () { pm.expect(d.data.id).to.be.a('string').and.not.empty; });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Postman 接口测试会话\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/sessions", "host": ["{{baseUrl}}"], "path": ["api", "sessions"] }
+          }
+        },
+        {
+          "name": "删除新建空会话",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/sessions/{{createdSessionId}}", "host": ["{{baseUrl}}"], "path": ["api", "sessions", "{{createdSessionId}}"] }
+          }
+        },
+        {
+          "name": "删除 AI 测试会话（清理）",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/sessions/{{sessionId}}", "host": ["{{baseUrl}}"], "path": ["api", "sessions", "{{sessionId}}"] }
+          }
+        }
+      ]
+    },
+    {
       "name": "后台管理（需 token）",
       "item": [
         {
@@ -98,38 +288,133 @@
           }
         },
         {
-          "name": "后台商品列表（搜索 + 分页）",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": { "raw": "{{baseUrl}}/api/admin/products?page=1&size=10&kw=纸", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "10" }, { "key": "kw", "value": "纸" }] }
-          }
+          "name": "商品 CRUD",
+          "item": [
+            {
+              "name": "后台商品列表（搜索 + 分页）",
+              "request": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{baseUrl}}/api/admin/products?page=1&size=10&kw=纸", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "10" }, { "key": "kw", "value": "纸" }] }
+              }
+            },
+            {
+              "name": "新增商品（自动保存商品 ID）",
+              "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["var d = pm.response.json();", "if (d.code === 0) { pm.collectionVariables.set('productId', d.data.id); }"] } }],
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"title\": \"Postman 临时商品\",\n  \"price\": 9.9,\n  \"origin\": 19.9,\n  \"categoryId\": 1,\n  \"stock\": 10,\n  \"description\": \"Postman 测试\"\n}" },
+                "url": { "raw": "{{baseUrl}}/api/admin/products", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products"] }
+              }
+            },
+            {
+              "name": "修改商品 PUT /:id",
+              "request": {
+                "method": "PUT",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"title\": \"Postman 临时商品（已修改）\",\n  \"price\": 19.9,\n  \"categoryId\": 1,\n  \"stock\": 20\n}" },
+                "url": { "raw": "{{baseUrl}}/api/admin/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products", "{{productId}}"] }
+              }
+            },
+            {
+              "name": "删除商品 DELETE /:id",
+              "request": {
+                "method": "DELETE",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{baseUrl}}/api/admin/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products", "{{productId}}"] }
+              }
+            }
+          ]
         },
         {
-          "name": "新增商品",
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"title\": \"接口测试临时商品\",\n  \"price\": 9.9,\n  \"origin\": 19.9,\n  \"categoryId\": 1,\n  \"stock\": 10,\n  \"description\": \"Postman 测试\"\n}" },
-            "url": { "raw": "{{baseUrl}}/api/admin/products", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products"] }
-          }
+          "name": "分类完整 CRUD",
+          "item": [
+            {
+              "name": "分类列表（搜索 + 分页）",
+              "request": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{baseUrl}}/api/admin/categories?page=1&size=10&kw=手机", "host": ["{{baseUrl}}"], "path": ["api", "admin", "categories"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "10" }, { "key": "kw", "value": "手机" }] }
+              }
+            },
+            {
+              "name": "新增分类（自动保存分类 ID）",
+              "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["var d = pm.response.json();", "if (d.code === 0) { pm.collectionVariables.set('categoryId', d.data.id); }"] } }],
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman 临时分类\",\n  \"icon\": \"cube\",\n  \"desc\": \"用于完整 CRUD 测试\",\n  \"sort\": 99\n}" },
+                "url": { "raw": "{{baseUrl}}/api/admin/categories", "host": ["{{baseUrl}}"], "path": ["api", "admin", "categories"] }
+              }
+            },
+            {
+              "name": "修改分类 PUT /:id",
+              "request": {
+                "method": "PUT",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman 临时分类（已修改）\",\n  \"icon\": \"book\",\n  \"desc\": \"分类修改测试\",\n  \"sort\": 100\n}" },
+                "url": { "raw": "{{baseUrl}}/api/admin/categories/{{categoryId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "categories", "{{categoryId}}"] }
+              }
+            },
+            {
+              "name": "删除分类 DELETE /:id",
+              "request": {
+                "method": "DELETE",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{baseUrl}}/api/admin/categories/{{categoryId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "categories", "{{categoryId}}"] }
+              }
+            }
+          ]
         },
         {
-          "name": "修改商品 PUT /:id",
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"title\": \"接口测试临时商品（已修改）\",\n  \"price\": 19.9,\n  \"categoryId\": 1,\n  \"stock\": 20\n}" },
-            "url": { "raw": "{{baseUrl}}/api/admin/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products", "{{productId}}"] }
-          }
-        },
-        {
-          "name": "删除商品 DELETE /:id",
-          "request": {
-            "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": { "raw": "{{baseUrl}}/api/admin/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "products", "{{productId}}"] }
-          }
+          "name": "用户完整 CRUD",
+          "item": [
+            {
+              "name": "用户列表（搜索 + 分页）",
+              "request": {
+                "method": "GET",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{baseUrl}}/api/admin/users?page=1&size=10&kw=admin", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "10" }, { "key": "kw", "value": "admin" }] }
+              }
+            },
+            {
+              "name": "新增用户（自动保存用户 ID）",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": { "type": "text/javascript", "exec": ["const stamp = String(Date.now());", "pm.collectionVariables.set('testUsername', 'postman_' + stamp);", "pm.collectionVariables.set('testPhone', '137' + stamp.slice(-8));"] }
+                },
+                {
+                  "listen": "test",
+                  "script": { "type": "text/javascript", "exec": ["var d = pm.response.json();", "if (d.code === 0) { pm.collectionVariables.set('userId', d.data.id); }"] }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"phone\": \"{{testPhone}}\",\n  \"password\": \"test123456\",\n  \"nickname\": \"Postman 测试用户\",\n  \"role\": \"user\"\n}" },
+                "url": { "raw": "{{baseUrl}}/api/admin/users", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users"] }
+              }
+            },
+            {
+              "name": "修改用户 PUT /:id",
+              "request": {
+                "method": "PUT",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+                "body": { "mode": "raw", "raw": "{\n  \"nickname\": \"Postman 测试用户（已修改）\",\n  \"phone\": \"{{testPhone}}\",\n  \"password\": \"test654321\",\n  \"role\": \"user\"\n}" },
+                "url": { "raw": "{{baseUrl}}/api/admin/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users", "{{userId}}"] }
+              }
+            },
+            {
+              "name": "删除用户 DELETE /:id",
+              "request": {
+                "method": "DELETE",
+                "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+                "url": { "raw": "{{baseUrl}}/api/admin/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api", "admin", "users", "{{userId}}"] }
+              }
+            }
+          ]
         }
       ]
     }
