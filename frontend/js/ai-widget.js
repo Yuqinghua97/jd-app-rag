@@ -6,7 +6,7 @@
 
   const yqh_storagePos = 'yqh_ai_widget_pos';
   const yqh_storageSession = 'yqh_ai_session';
-  const yqh_apiBase = '/api';
+  const yqh_apiBase = (window.YQH_API_BASE || '') + '/api';
   const yqh_ballSize = 56;
 
   /* ---------- 注入样式 ---------- */

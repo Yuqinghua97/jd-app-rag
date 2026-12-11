@@ -119,7 +119,7 @@
       yqh_headers['Content-Type'] = 'application/json';
       yqh_body = JSON.stringify(yqh_body);
     }
-    const yqh_r = await fetch(`/api${yqh_path}`, {
+    const yqh_r = await fetch(`${window.YQH_API_BASE || ''}/api${yqh_path}`, {
       method: yqh_options.method || 'GET',
       headers: yqh_headers,
       body: yqh_body

@@ -1,7 +1,7 @@
 /* 姓名：于清华 | 学号：24002120419 | 时间：2026-12-09 | 大模型：Kimi-K3.1-Pro */
 (() => {
   'use strict';
-  const yqh_apiBase = '/api';
+  const yqh_apiBase = (window.YQH_API_BASE || '') + '/api';
   const yqh_allowed = ['txt', 'md', 'pdf'];
 
   const yqh_drop = document.getElementById('yqh_kb__drop');
